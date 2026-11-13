@@ -3,6 +3,8 @@
 
 .bf .net{max-width:1440px;margin:0 auto;padding-top:120px}
 .bf .net__in{background:var(--surface);border-radius:20px;padding:64px 56px 56px;color:var(--ink);overflow:hidden}
+/* Same content width as the case grid above (.sec > * is 1392 with 58px padding). */
+.bf .sec.net>.net__in{max-width:1276px;margin-left:auto;margin-right:auto}
 .bf .net h2{font-size:56px;letter-spacing:-.045em;line-height:1.05}
 .bf .net h2 b{font-weight:700;color:var(--head-b)}
 .bf .net h2 span{font-weight:300;color:var(--head-l)}
@@ -41,6 +43,7 @@
 @media (max-width:760px){
   .bf .net{padding-top:80px}
   .bf .net__in{padding:36px 20px;border-radius:16px}
+  .bf .sec.net>.net__in{margin-left:16px;margin-right:16px}
   .bf .net h2{font-size:34px}
   .bf .net__cats{grid-auto-columns:130px}
   .bf .net__legend span:last-child{display:none}
