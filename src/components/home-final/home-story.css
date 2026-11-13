@@ -1,7 +1,45 @@
-/* Homepage story (homeStory.ts). Every rule here hangs off .bf.story, which is
-   only set in the browser, so the prerendered HTML shows the finished state. */
+/* Homepage motion (homeStory.ts). Every rule hangs off .bf.story, which is only
+   set in the browser, so the prerendered HTML shows the finished page.
+   .story--full may move, scale and blur; .story--calm only fades. */
 
-/* Wall cells: one per stream, dark until that stream goes live. */
+/* Scroll reveals: opacity only, no slide-up. */
+.bf.story .reveal,.bf.story .reveal.in{transform:none}
+
+/* Word spans inside the bold half must not pick up the light half's `h2 span` rules. */
+.bf [data-words] b .w{font-weight:inherit;color:inherit;letter-spacing:inherit}
+
+/* Headings, word by word: out of blur in full motion, a plain fade in calm. */
+.bf.story .words .w{display:inline-block;opacity:0;transition:opacity .7s cubic-bezier(.2,.7,.2,1),filter .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 70ms)}
+.bf.story--full .words .w{filter:blur(10px)}
+.bf.story .words.in .w{opacity:1;filter:none}
+
+/* Hero: the spotlight closes in on the overlay, then the verified label. */
+.bf.story .hp-spot.armed .c{opacity:0;transition:opacity .4s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.bf.story--full .hp-spot.armed .tl{transform:translate(-22px,-22px)}
+.bf.story--full .hp-spot.armed .tr{transform:translate(22px,-22px)}
+.bf.story--full .hp-spot.armed .bl{transform:translate(-22px,22px)}
+.bf.story--full .hp-spot.armed .br{transform:translate(22px,22px)}
+.bf.story .hp-spot.armed.lock .c{opacity:1;transform:none}
+.bf.story .hp-spot.armed .hp-spot-l{opacity:0;transition:opacity .5s ease}
+.bf.story .hp-spot.armed.ok .hp-spot-l{opacity:1}
+
+/* Hero chat fills in line by line (replaces the three-line pop in home-final.css). */
+.bf.story .hp-msgs li{animation:none;transition:opacity .35s ease,transform .35s ease}
+.bf.story .hp-msgs li.wait{opacity:0}
+.bf.story--full .hp-msgs li.wait{transform:translateY(6px)}
+
+/* Builder: the preview waits for the overlay; command typed, answered; poll fills in. */
+.bf.story .panel--build .steps li{transition:color .3s ease}
+.bf.story .panel--build.armed .pv-ov{opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.bf.story--full .panel--build.armed .pv-ov{transform:scale(.9)}
+.bf.story .panel--build.armed.landed .pv-ov{opacity:1;transform:none}
+.bf .field.typing code:after{content:"";display:inline-block;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--ink)}
+.bf.story .panel--build.armed .reply{opacity:0;transition:opacity .45s ease}
+.bf.story .panel--build.armed.typed .reply{opacity:1}
+.bf.story .panel--build .opt,.bf.story .panel--build .field.q{transition:opacity .4s ease}
+.bf.story .panel--build .wait{opacity:0}
+
+/* Wall: one cell per stream, dark until that stream goes live. */
 .bf .wall-cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);pointer-events:none}
 .bf .wall-cells span{background:rgba(5,5,6,.78);opacity:0;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
 .bf.story .panel--live.armed .wall-cells span{opacity:1}
@@ -12,38 +50,10 @@
 .bf.story .v-list li.wait .ok{color:var(--ink-4)}
 .bf.story .v-list li.wait .ok:before{background:transparent;box-shadow:0 0 0 1.5px var(--ink-4) inset}
 
-/* Builder, Samsung variant: the hero's own stream, cropped clear of its overlay. */
-.bf .pv-bg--s25:not([data-defer]){background-image:url(/home/build-stream-bg-s25.webp)}
-
-/* Builder: the preview waits for the overlay; the command is typed, then answered. */
-.bf.story .panel--build .pv-ov{opacity:0;transition:opacity .25s ease}
-.bf.story .panel--build.landed .pv-ov{opacity:1}
-.bf.story--calm .panel--build .pv-ov{transition-duration:.7s}
-.bf .field.typing code:after{content:"";display:inline-block;width:1.5px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--ink)}
-.bf.story .panel--build .reply{opacity:0;transition:opacity .45s ease}
-.bf.story .panel--build.typed .reply{opacity:1}
-
-/* Report: scored chat rows arrive one at a time. */
+/* Report: scored chat rows arrive one at a time; numbers keep their width. */
 .bf.story .panel--report.armed .r-row:not(.r-th){opacity:0;transition:opacity .5s ease}
 .bf.story .panel--report.armed .r-row.in{opacity:1}
-.bf.story .r-num{font-variant-numeric:tabular-nums}
+.bf.story .r-num,.bf.story .case__n{font-variant-numeric:tabular-nums}
 
-/* Hero chat under reduced motion: the same timing as full motion, opacity only. */
-.bf.story--calm .hp-msgs .ask{animation:bf-fade .5s ease both 2.2s}
-.bf.story--calm .hp-msgs .answer{animation:bf-fade .5s ease both 3s}
-.bf.story--calm .hp-msgs .late{animation:bf-fade .5s ease both 4.2s}
-@keyframes bf-fade{from{opacity:0}to{opacity:1}}
-
-/* Hero, full motion: as the overlay lifts out, its slot in the stream dims. */
-.bf.story--full .hp-spot{background:rgba(6,6,8,calc(var(--k,0) * .7));border-radius:4px}
-.bf.story--full .hp-spot .c,.bf.story--full .hp-spot-l{opacity:calc(1 - var(--k,0))}
-
-/* The traveller: the overlay carried from the stream to the builder, inside
-   the spotlight's corner brackets. Position and size come from homeStory.ts. */
-.bf .story-fly{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;will-change:transform;transform-origin:50% 50%;--lift:0}
-.bf .story-fly img{display:block;width:100%;height:100%;filter:drop-shadow(0 calc(6px + 22px * var(--lift)) calc(10px + 26px * var(--lift)) rgba(0,0,0,calc(.25 + .3 * var(--lift))))}
-.bf .story-fly .c{position:absolute;width:10px;height:10px;border:1.5px solid rgba(255,255,255,.85);opacity:calc(1 - var(--lift) * 1.6)}
-.bf .story-fly .tl{left:0;top:0;border-right:0;border-bottom:0}
-.bf .story-fly .tr{right:0;top:0;border-left:0;border-bottom:0}
-.bf .story-fly .bl{left:0;bottom:0;border-right:0;border-top:0}
-.bf .story-fly .br{right:0;bottom:0;border-left:0;border-top:0}
+/* Full motion: the tour panels and the film grow into place (scale set from JS). */
+.bf.story--full .grow{transform-origin:50% 0;will-change:transform}

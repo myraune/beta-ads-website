@@ -54,15 +54,12 @@ const GloriousOnStream: React.FC<{ tag?: string }> = ({ tag }) => (
 /** lazyMedia holds the preview poster back until it nears the viewport (homepage,
     where the panel is below the fold). Off by default: /campaign-builder shows
     this panel in its hero. */
-/** campaign="samsung" swaps the format step (3) to the Galaxy S25 overlay from the
-    homepage hero, so the homepage follows one campaign from stream to report. */
-export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?: boolean; campaign?: "glorious" | "samsung" }> = ({ reveal = true, step = 3, lazyMedia = false, campaign = "glorious" }) => {
+export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?: boolean }> = ({ reveal = true, step = 3, lazyMedia = false }) => {
   const rv = reveal ? " reveal" : "";
-  const ss = campaign === "samsung" && step === 3;
   const pvRef = useRef<HTMLDivElement>(null);
   const pvNear = useNearViewport(pvRef, lazyMedia);
   return (
-    <div className={`panel panel--build dui${rv}`} role="img" aria-label={ss ? "Campaign builder on the format step: the animated Samsung Galaxy S25 overlay previewed on a stream, with the !samsung chat command and its reply." : `Campaign builder ${STEP_LABEL[step - 1]}`}>
+    <div className={`panel panel--build dui${rv}`} role="img" aria-label={`Campaign builder ${STEP_LABEL[step - 1]}`}>
       <div className="steps">
         <div className="steps-h">New campaign</div>
         <ol>
@@ -74,7 +71,7 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
       <div className="b-main">
         <div className="b-head">
           <div>
-            <div className="b-title">{ss ? "Galaxy S25" : "Glorious V3"}</div>
+            <div className="b-title">Glorious V3</div>
             <div className="b-k">{STEP_SUB[step - 1]}</div>
           </div>
           <span className={`r-btn${step === 5 ? " r-btn--go" : ""}`}>{step === 5 ? "Submit campaign" : "Next step"}</span>
@@ -132,9 +129,9 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
         {step === 3 && (
           <>
             <div className="preview">
-              <div className={`pv-bg${ss ? " pv-bg--s25" : ""}`} ref={pvRef} aria-hidden="true" data-defer={pvNear ? undefined : ""} />
-              <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster={ss ? "/home/samsung-s25-overlay.webp" : "/home/glorious-poster.webp"} aria-hidden="true" tabIndex={-1}>
-                <source src={ss ? "/home/samsung-s25-overlay.webm" : "/home/glorious-v3.webm"} type="video/webm" />
+              <div className="pv-bg" ref={pvRef} aria-hidden="true" data-defer={pvNear ? undefined : ""} />
+              <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster="/home/glorious-poster.webp" aria-hidden="true" tabIndex={-1}>
+                <source src="/home/glorious-v3.webm" type="video/webm" />
               </PosterVideo>
               <span className="pv-tag">Preview on stream</span>
             </div>
@@ -201,24 +198,11 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
             </div>
           </div>
         )}
-        {ss && (
+        {step === 3 && (
           <>
             <div className="bcard">
               <div className="bcard-h">Chat command</div>
-              <div className="field"><code data-type>!samsung</code></div>
-              <div className="reply"><b>beta ads</b>Sjekk ut nye Galaxy S25 Ultra <span className="url">samsung.com/no</span></div>
-            </div>
-            <div className="bcard">
-              <div className="bcard-h">Poll <span className="toggle" aria-hidden="true"><i /></span></div>
-              <div className="b-note">Optional. Ask chat a question while the overlay runs.</div>
-            </div>
-          </>
-        )}
-        {step === 3 && !ss && (
-          <>
-            <div className="bcard">
-              <div className="bcard-h">Chat command</div>
-              <div className="field"><code>!glorious</code></div>
+              <div className="field"><code data-type>!glorious</code></div>
               <div className="reply"><b>beta ads</b>Meet the new Glorious V3 <span className="url">gloriousgaming.com</span></div>
             </div>
             <div className="bcard">

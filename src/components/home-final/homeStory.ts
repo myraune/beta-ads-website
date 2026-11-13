@@ -1,29 +1,29 @@
 /**
- * The homepage follows one campaign (Samsung Galaxy S25) from the hero down:
+ * Homepage motion. Each section plays its own short scene once, when it is seen:
  *
- *   Hero    the overlay is spotlit inside a live stream
- *   Build   on scroll it lifts out of the stream, with its frame, and lands in
- *           the builder preview; then !samsung is typed and the bot reply shows
- *   Live    the same overlay goes live on the wall, stream by stream, and the
- *           verification list ticks over as each checked stream lights up
- *   Report  the completed views count up and the scored chat rows come in
+ *   Hero    on load: the headline comes in word by word, the spotlight locks
+ *           onto the overlay in the stream, it is marked verified, and the chat
+ *           fills in until a viewer types !samsung and the bot answers
+ *   Build   the steps tick through to Format, the Glorious overlay appears on
+ *           the preview, !glorious is typed and answered, the poll fills in
+ *   Live    the wall goes live stream by stream, the verification rows with it
+ *   Report  the completed views count up, the scored chat comes in row by row
+ *   Cases   each headline number counts up
+ *   All headings come in word by word; the big panels grow into place on scroll.
  *
- * "full"  everything, including the scroll-linked flight.
- * "calm"  prefers-reduced-motion: no travel or movement, only opacity, typing
- *         and counting. The overlay fades into the builder instead of flying.
- * "none"  prerender / no window: nothing runs, the static HTML is the end state.
+ * "full"  everything.
+ * "calm"  prefers-reduced-motion: only opacity, typing and counting. Nothing
+ *         moves, scales or blurs, and videos keep their poster (HomeFinal).
+ * "none"  prerender: nothing runs, so the static HTML is the finished page.
  *
- * Every armed state is set from here and undone in the returned cleanup, so the
- * markup and the prerendered HTML always hold the finished picture.
+ * Every armed state is set from here and undone in the returned cleanup.
  */
 export type MotionLevel = "full" | "calm" | "none";
 
-/* Order the 25 streams on the wall go live in: scattered, the way a campaign
-   start looks, ending with the last few at the edges. Index = row * 5 + col. */
+/* The order the 25 wall streams go live in (index = row * 5 + col). */
 const WALL_ORDER = [12, 3, 7, 18, 0, 22, 9, 15, 5, 20, 1, 24, 10, 13, 6, 19, 2, 23, 11, 16, 4, 21, 8, 14, 17];
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function startHomeStory(root: HTMLElement, level: MotionLevel): () => void {
@@ -47,101 +47,80 @@ export function startHomeStory(root: HTMLElement, level: MotionLevel): () => voi
     io.observe(el);
     cleanups.push(() => io.disconnect());
   };
-
-  /* ---------- Build: the overlay lands, then the command is typed ---------- */
-  const build = root.querySelector<HTMLElement>(".panel--build");
-  const pvOv = build?.querySelector<HTMLElement>(".pv-ov") ?? null;
-  const code = build?.querySelector<HTMLElement>("code[data-type]") ?? null;
-  const field = code?.parentElement ?? null;
-  const word = code?.textContent ?? "";
-  let typed = false;
-
-  if (code && field) {
-    code.textContent = "";
-    field.classList.add("typing");
-    cleanups.push(() => { code.textContent = word; field.classList.remove("typing"); });
-  }
-  const typeCommand = () => {
-    if (typed || !code || !field) return;
-    typed = true;
-    [...word].forEach((_, i) => later(() => { code.textContent = word.slice(0, i + 1); }, 380 + i * 75));
-    later(() => { field.classList.remove("typing"); build?.classList.add("typed"); }, 380 + word.length * 75 + 260);
+  /** Adds a class now and removes it on cleanup. */
+  const arm = (el: Element | null | undefined, cls: string) => {
+    if (!el) return;
+    el.classList.add(cls);
+    cleanups.push(() => el.classList.remove(cls));
   };
-  const land = (on: boolean) => {
-    build?.classList.toggle("landed", on);
-    if (on) typeCommand();
-  };
-
-  const spot = root.querySelector<HTMLElement>(".hp-spot");
-  let flying = false;
-  if (level === "full" && build && pvOv && spot) {
-    flying = true;
-    // The traveller: the overlay's still frame inside the same corner brackets
-    // as the hero spotlight, so it reads as the selection being carried down.
-    const fly = document.createElement("div");
-    fly.className = "story-fly";
-    fly.setAttribute("aria-hidden", "true");
-    fly.innerHTML = '<img src="/home/samsung-s25-overlay.webp" alt="" /><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>';
-    root.appendChild(fly);
-    cleanups.push(() => fly.remove());
-
-    let raf = 0;
-    const frame = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      const y = window.scrollY;
-      const a = spot.getBoundingClientRect();
-      const b = pvOv.getBoundingClientRect();
-      // Flight runs from when the spotlight passes 60% of the viewport height
-      // to when the builder preview sits at 55%. Both in page coordinates.
-      const sA = Math.max(0, a.top + a.height / 2 + y - vh * 0.6);
-      const sB = b.top + b.height / 2 + y - vh * 0.55;
-      if (sB - sA < 80) { fly.style.opacity = "0"; land(b.top < vh * 0.8); return; }
-      const p = clamp01((y - sA) / (sB - sA));
-      const t = easeInOut(p);
-      // The spotlight box is the start; a square on the overlay's height.
-      const aS = Math.min(a.width, a.height) * 1.08;
-      const ax = a.left + a.width / 2 - aS / 2, ay = a.top + a.height / 2 - aS / 2;
-      const size = aS + (b.width - aS) * t;
-      const x = ax + (b.left - ax) * t;
-      const top = ay + (b.top - ay) * t;
-      const moving = p > 0 && p < 1;
-      fly.style.opacity = moving ? "1" : "0";
-      fly.style.width = fly.style.height = size + "px";
-      // A short lift: the shadow deepens mid-flight and settles on landing.
-      const lift = Math.sin(Math.PI * p);
-      fly.style.transform = `translate3d(${x}px,${top}px,0) scale(${1 + 0.04 * lift})`;
-      fly.style.setProperty("--lift", lift.toFixed(3));
-      // The slot it left in the stream dims, and its frame goes with it.
-      spot.style.setProperty("--k", Math.min(1, p * 3).toFixed(3));
-      land(p >= 1);
+  /** Types el's text out, then calls done. The full text comes back on cleanup. */
+  const typer = (el: HTMLElement | null | undefined) => {
+    if (!el) return (_at: number, done?: () => void) => done?.();
+    const word = el.textContent ?? "";
+    const field = el.parentElement;
+    el.textContent = "";
+    field?.classList.add("typing");
+    cleanups.push(() => { el.textContent = word; field?.classList.remove("typing"); });
+    return (at: number, done?: () => void) => {
+      [...word].forEach((_, i) => later(() => { el.textContent = word.slice(0, i + 1); }, at + i * 75));
+      later(() => { field?.classList.remove("typing"); done?.(); }, at + word.length * 75 + 240);
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    frame();
-    cleanups.push(() => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-      spot.style.removeProperty("--k");
-      build.classList.remove("landed", "typed");
+  };
+
+  /* ---------- Headings: word by word ---------- */
+  root.querySelectorAll("[data-words]").forEach((h) => {
+    arm(h, "words");
+    if (h.tagName === "H1") later(() => h.classList.add("in"), 120);
+    else whenSeen(h, 0.6, () => h.classList.add("in"));
+    cleanups.push(() => h.classList.remove("in"));
+  });
+
+  /* ---------- Hero: spotlight locks on, chat fills in ---------- */
+  const spot = root.querySelector<HTMLElement>(".hp-spot");
+  arm(spot, "armed");
+  later(() => spot?.classList.add("lock"), 900);
+  later(() => spot?.classList.add("ok"), 1700);
+  cleanups.push(() => spot?.classList.remove("lock", "ok"));
+  const msgs = [...root.querySelectorAll<HTMLElement>(".hp-msgs li")];
+  msgs.forEach((m) => arm(m, "wait"));
+  // Small talk arrives quickly, then the command, the answer and a reaction.
+  const at = [400, 650, 950, 1250, 1500, 1800, 2100, 2900, 3700, 4900];
+  msgs.forEach((m, i) => later(() => m.classList.remove("wait"), at[i] ?? 4900 + (i - 9) * 400));
+
+  /* ---------- Build: steps tick through, overlay, command, poll ---------- */
+  const build = root.querySelector<HTMLElement>(".panel--build");
+  if (build) {
+    const steps = [...build.querySelectorAll<HTMLElement>(".steps li")];
+    const original = steps.map((s) => s.className);
+    steps.forEach((s, i) => { s.className = i === 0 ? "on" : ""; });
+    cleanups.push(() => steps.forEach((s, i) => { s.className = original[i]; }));
+    arm(build, "armed");
+    const type = typer(build.querySelector<HTMLElement>("code[data-type]"));
+    const opts = [...build.querySelectorAll<HTMLElement>(".opt, .field.q")];
+    opts.forEach((o) => arm(o, "wait"));
+    whenSeen(build, 0.35, () => {
+      original.forEach((cls, i) => later(() => {
+        steps[i].className = cls;
+        if (steps[i + 1] && original[i] === "done") steps[i + 1].className = "on";
+      }, 200 + i * 260));
+      later(() => build.classList.add("landed"), 900);
+      type(1300, () => {
+        build.classList.add("typed");
+        opts.forEach((o, i) => later(() => o.classList.remove("wait"), 500 + i * 260));
+      });
     });
-  }
-  if (!flying && pvOv) {
-    whenSeen(pvOv, 0.5, () => land(true));
-    cleanups.push(() => build?.classList.remove("landed", "typed"));
+    cleanups.push(() => build.classList.remove("landed", "typed"));
   }
 
   /* ---------- Live: streams go live one by one, rows verify with them ---------- */
   const live = root.querySelector<HTMLElement>(".panel--live");
   const cells = live ? [...live.querySelectorAll<HTMLElement>(".wall-cells span")] : [];
-  const count = live?.querySelector<HTMLElement>(".v-n") ?? null;
-  const rows = live ? [...live.querySelectorAll<HTMLElement>(".v-list li[data-cell]")] : [];
   if (live && cells.length === 25) {
+    const count = live.querySelector<HTMLElement>(".v-n");
+    const rows = [...live.querySelectorAll<HTMLElement>(".v-list li[data-cell]")];
+    const oks = rows.map((r) => r.querySelector<HTMLElement>(".ok"));
     live.classList.add("armed");
     if (count) count.textContent = "0";
-    const oks = rows.map((r) => r.querySelector<HTMLElement>(".ok"));
     oks.forEach((o) => { if (o) o.textContent = "Checking"; });
     rows.forEach((r) => r.classList.add("wait"));
     cleanups.push(() => {
@@ -164,32 +143,69 @@ export function startHomeStory(root: HTMLElement, level: MotionLevel): () => voi
     });
   }
 
-  /* ---------- Report: the views count up, the scored chat comes in ---------- */
-  const report = root.querySelector<HTMLElement>(".panel--report");
-  const num = report?.querySelector<HTMLElement>(".r-num") ?? null;
-  const chat = report ? [...report.querySelectorAll<HTMLElement>(".r-row:not(.r-th)")] : [];
-  if (report && num) {
-    const final = num.textContent ?? "";
-    const target = Number(final.replace(/\D/g, ""));
-    report.classList.add("armed");
-    num.textContent = "0";
+  /* ---------- Counting numbers: report total and case headlines ---------- */
+  const countUp = (node: Text | HTMLElement, dur: number) => {
+    const final = node.textContent ?? "";
+    const m = final.match(/^([\d,]+)(.*)$/);
+    if (!m) return () => {};
+    const target = Number(m[1].replace(/,/g, "")), tail = m[2];
+    const fmt = new Intl.NumberFormat("en-US");
+    node.textContent = "0" + tail;
     let raf = 0;
-    cleanups.push(() => {
-      cancelAnimationFrame(raf);
-      num.textContent = final;
-      report.classList.remove("armed");
-      chat.forEach((r) => r.classList.remove("in"));
-    });
-    whenSeen(report, 0.35, () => {
-      const t0 = performance.now(), dur = 1800;
-      const fmt = new Intl.NumberFormat("en-US");
+    cleanups.push(() => { cancelAnimationFrame(raf); node.textContent = final; });
+    return () => {
+      const t0 = performance.now();
       const tick = (now: number) => {
         const k = clamp01((now - t0) / dur);
-        num.textContent = fmt.format(Math.round(target * easeOut(k)));
+        node.textContent = fmt.format(Math.round(target * easeOut(k))) + tail;
         if (k < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
+    };
+  };
+
+  const report = root.querySelector<HTMLElement>(".panel--report");
+  const num = report?.querySelector<HTMLElement>(".r-num");
+  if (report && num) {
+    const go = countUp(num, 1800);
+    const chat = [...report.querySelectorAll<HTMLElement>(".r-row:not(.r-th)")];
+    arm(report, "armed");
+    cleanups.push(() => chat.forEach((r) => r.classList.remove("in")));
+    whenSeen(report, 0.35, () => {
+      go();
       chat.forEach((r, i) => later(() => r.classList.add("in"), 300 + i * 380));
+    });
+  }
+
+  const cases = root.querySelector("#samsung .cases");
+  const caseNums = cases ? [...cases.querySelectorAll<HTMLElement>(".case__n")] : [];
+  const starts = caseNums.map((n) => (n.firstChild instanceof Text ? countUp(n.firstChild, 1400) : () => {}));
+  whenSeen(cases, 0.25, () => starts.forEach((go, i) => later(go, i * 90)));
+
+  /* ---------- Full motion only: big surfaces grow into place on scroll ---------- */
+  if (level === "full") {
+    const grow = [...root.querySelectorAll<HTMLElement>(".tour .panel, .scfilm > video")];
+    grow.forEach((g) => arm(g, "grow"));
+    let raf = 0;
+    const frame = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      grow.forEach((g) => {
+        const top = g.getBoundingClientRect().top;
+        // From 0.94 when its top enters the screen to 1 when it reaches 45%.
+        const p = clamp01((vh - top) / (vh * 0.55));
+        g.style.transform = p >= 1 ? "" : `scale(${(0.94 + 0.06 * easeOut(p)).toFixed(4)})`;
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(frame); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    frame();
+    cleanups.push(() => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      grow.forEach((g) => { g.style.transform = ""; });
     });
   }
 

@@ -63,6 +63,14 @@ const motionLevel = (): MotionLevel => {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full";
 };
 
+/** A two-tone heading split into words, so homeStory.ts can bring them in one
+    by one (OpenAI-style). Plain text in the markup; the split is only spans. */
+const W: React.FC<{ b: string; l: string }> = ({ b, l }) => {
+  const bw = b.split(" "), lw = l.split(" ");
+  const w = (t: string, i: number) => <React.Fragment key={i}>{i ? " " : ""}<span className="w" style={{ "--i": i } as React.CSSProperties}>{t}</span></React.Fragment>;
+  return <><b>{bw.map((t, i) => w(t, i))}</b> <span>{lw.map((t, i) => w(t, bw.length + i))}</span></>;
+};
+
 export const HomeFinal: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -140,8 +148,8 @@ export const HomeFinal: React.FC = () => {
         <section className="hero">
           <div className="hero__wash" aria-hidden="true" />
           <div className="hero__copy">
-            <h1>
-              <b>The platform</b> <span>for livestream ads.</span>
+            <h1 data-words>
+              <W b="The platform" l="for livestream ads." />
             </h1>
             <p className="hero__sub">Find the streamers, launch the overlay and read the report. One login for Twitch, YouTube and Kick.</p>
             <div className="hero__cta">
@@ -249,18 +257,18 @@ export const HomeFinal: React.FC = () => {
         <div className="tour" id="tour">
           <section className="ch" id="build">
             <header className="ch__h reveal">
-              <h2><b>Build the campaign</b> <span>in one flow.</span></h2>
+              <h2 data-words><W b="Build the campaign" l="in one flow." /></h2>
               <div>
                 <p>Your creative becomes an animated overlay with its own chat command, so viewers type !yourbrand and get the link. Add a poll if you want one.</p>
                 <A className="qlink" href="/campaign-builder">Campaign builder <Arrow /></A>
               </div>
             </header>
-            <BuildPanel lazyMedia campaign="samsung" reveal={false} />
+            <BuildPanel lazyMedia reveal={false} />
           </section>
 
           <section className="ch" id="live">
             <header className="ch__h reveal">
-              <h2><b>Every stream</b> <span>checked on air.</span></h2>
+              <h2 data-words><W b="Every stream" l="checked on air." /></h2>
               <div>
                 <p>The overlay runs on all your streamers at once. Each stream is checked while it is live, and a play that did not happen is not billed.</p>
                 <A className="qlink" href="/campaign-compliance">Setup verification <Arrow /></A>
@@ -271,7 +279,7 @@ export const HomeFinal: React.FC = () => {
 
           <section className="ch" id="report">
             <header className="ch__h reveal">
-              <h2><b>A report</b> <span>you can forward.</span></h2>
+              <h2 data-words><W b="A report" l="you can forward." /></h2>
               <div>
                 <p>Live in your own dashboard while the campaign runs, and one PDF when it ends: views per streamer, clicks and every brand mention in chat.</p>
                 <div className="qlinks">
@@ -287,7 +295,7 @@ export const HomeFinal: React.FC = () => {
         {/* 4 CUSTOMERS */}
         <section className="sec" id="samsung" aria-label="Case studies">
           <div className="sec__h reveal">
-            <h2><b>Campaigns</b> <span>that ran.</span></h2>
+            <h2 data-words><W b="Campaigns" l="that ran." /></h2>
             <A className="qlink" href="/case-studies">All case studies <Arrow /></A>
           </div>
           <div className="cases reveal">
@@ -306,7 +314,7 @@ export const HomeFinal: React.FC = () => {
         {/* 4a RECAP FILMS: loops from the campaigns' recap films (poster only under reduced motion) */}
         <section className="sec" id="recap-films" aria-label="Campaign recap films">
           <div className="sec__h reveal">
-            <h2><b>Recap films</b> <span>from the streams.</span></h2>
+            <h2 data-words><W b="Recap films" l="from the streams." /></h2>
             <A className="qlink" href="/case-studies">All case studies <Arrow /></A>
           </div>
           <div className="cases reveal">
@@ -328,7 +336,7 @@ export const HomeFinal: React.FC = () => {
         {/* 4b FREE TOOL: sponsor checker launch film */}
         <section className="sec" id="sponsor-checker" aria-label="Free sponsorship checker">
           <div className="sec__h reveal">
-            <h2><b>See every sponsor</b> <span>before you book.</span></h2>
+            <h2 data-words><W b="See every sponsor" l="before you book." /></h2>
             <A className="qlink" href="/twitch-sponsorship-checker">Try the free checker <Arrow /></A>
           </div>
           <div className="scfilm reveal">
@@ -342,7 +350,7 @@ export const HomeFinal: React.FC = () => {
         {/* 5 BILLING */}
         <section className="sec" id="billing" aria-label="Billing and price">
           <div className="sec__h reveal">
-            <h2><b>Pay for views</b> <span>that played.</span></h2>
+            <h2 data-words><W b="Pay for views" l="that played." /></h2>
           </div>
           <div className="tcards tcards--2 reveal">
             <div className="tcard tcard--static">
@@ -360,7 +368,7 @@ export const HomeFinal: React.FC = () => {
 
         {/* 6 FAQ */}
         <section className="faq" id="faq" aria-label="Questions">
-          <h2><b>Questions</b> <span>buyers ask</span></h2>
+          <h2 data-words><W b="Questions" l="buyers ask" /></h2>
           <div className="faq__list">
             {finalFaqs.map((f, i) => (
               <details key={f.q} open={i === 0}>
@@ -374,7 +382,7 @@ export const HomeFinal: React.FC = () => {
         {/* 7 CLOSE */}
         <section className="close">
           <div className="close__in reveal">
-            <h2><b>Plan your first</b> <span>livestream campaign.</span></h2>
+            <h2 data-words><W b="Plan your first" l="livestream campaign." /></h2>
             <p>In 30 minutes we shortlist streamers for your market, show the overlay with your creative, and estimate delivery for your budget.</p>
             <div className="hero__cta">
               <BookDemo />
