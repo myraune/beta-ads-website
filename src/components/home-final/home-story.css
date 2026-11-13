@@ -18,7 +18,6 @@
 /* Hero chat fills in line by line (replaces the three-line pop in home-final.css). */
 .bf.story .hp-msgs li{animation:none;transition:opacity .35s ease,transform .35s ease}
 .bf.story .hp-msgs li.wait{opacity:0}
-.bf.story--full .hp-msgs li.wait{transform:translateY(6px)}
 
 /* Builder: the preview waits for the overlay; command typed, answered; poll fills in. */
 .bf.story .panel--build .steps li{transition:color .3s ease}
