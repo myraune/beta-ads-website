@@ -5,14 +5,6 @@
 /* Scroll reveals: opacity only, no slide-up. */
 .bf.story .reveal,.bf.story .reveal.in{transform:none}
 
-/* Word spans inside the bold half must not pick up the light half's `h2 span` rules. */
-.bf [data-words] b .w{font-weight:inherit;color:inherit;letter-spacing:inherit}
-
-/* Headings, word by word: out of blur in full motion, a plain fade in calm. */
-.bf.story .words .w{display:inline-block;opacity:0;transition:opacity .7s cubic-bezier(.2,.7,.2,1),filter .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * 70ms)}
-.bf.story--full .words .w{filter:blur(10px)}
-.bf.story .words.in .w{opacity:1;filter:none}
-
 /* Hero: the spotlight closes in on the overlay, then the verified label. */
 .bf.story .hp-spot.armed .c{opacity:0;transition:opacity .4s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .bf.story--full .hp-spot.armed .tl{transform:translate(-22px,-22px)}

@@ -1,7 +1,7 @@
 /**
  * Homepage motion. Each section plays its own short scene once, when it is seen:
  *
- *   Hero    on load: the headline comes in word by word, the spotlight locks
+ *   Hero    on load: the spotlight locks
  *           onto the overlay in the stream, it is marked verified, and the chat
  *           fills in until a viewer types !samsung and the bot answers
  *   Build   the steps tick through to Format, the Glorious overlay appears on
@@ -9,7 +9,7 @@
  *   Live    the wall goes live stream by stream, the verification rows with it
  *   Report  the completed views count up, the scored chat comes in row by row
  *   Cases   each headline number counts up
- *   All headings come in word by word; the big panels grow into place on scroll.
+ *   The big panels grow into place on scroll.
  *
  * "full"  everything.
  * "calm"  prefers-reduced-motion: only opacity, typing and counting. Nothing
@@ -66,14 +66,6 @@ export function startHomeStory(root: HTMLElement, level: MotionLevel): () => voi
       later(() => { field?.classList.remove("typing"); done?.(); }, at + word.length * 75 + 240);
     };
   };
-
-  /* ---------- Headings: word by word ---------- */
-  root.querySelectorAll("[data-words]").forEach((h) => {
-    arm(h, "words");
-    if (h.tagName === "H1") later(() => h.classList.add("in"), 120);
-    else whenSeen(h, 0.6, () => h.classList.add("in"));
-    cleanups.push(() => h.classList.remove("in"));
-  });
 
   /* ---------- Hero: spotlight locks on, chat fills in ---------- */
   const spot = root.querySelector<HTMLElement>(".hp-spot");
