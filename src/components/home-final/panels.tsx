@@ -131,7 +131,7 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
             <div className="preview">
               <div className="pv-bg" ref={pvRef} aria-hidden="true" data-defer={pvNear ? undefined : ""} />
               <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster="/home/glorious-poster.webp" aria-hidden="true" tabIndex={-1}>
-                <source src="/home/glorious-v3.webm" type="video/webm" />
+                <source src="/home/glorious-v3-loop.webm" type="video/webm" />
               </PosterVideo>
               <span className="pv-tag">Preview on stream</span>
             </div>
@@ -245,8 +245,8 @@ export const LivePanel: React.FC<{ reveal?: boolean; lazyMedia?: boolean }> = ({
     <div className={`panel panel--live dui${rv}`} role="img" aria-label="Live view: one overlay running across 25 streams at once, with a setup verification list beside it.">
       <div className="wall">
         <div className="wall-crop">
-          <PosterVideo lazy={lazyMedia} data-end="4.7" muted playsInline loop preload="none" poster="/home/samsung-s25-wall-1280.webp" aria-hidden="true" tabIndex={-1}>
-            <source src="/home/samsung-s25-wall.mp4" type="video/mp4" />
+          <PosterVideo lazy={lazyMedia} muted playsInline loop preload="none" poster="/home/samsung-s25-wall-loop-1280.webp" aria-hidden="true" tabIndex={-1}>
+            <source src="/home/samsung-s25-wall-loop.mp4" type="video/mp4" />
           </PosterVideo>
         </div>
         <div className="wall-grid" aria-hidden="true" />

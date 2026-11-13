@@ -131,3 +131,11 @@
 /* sponsor checker film */
 .bf.bf--home .scfilm video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0A0A0C;border:1px solid var(--line)}
 .bf.bf--home .scfilm p{margin-top:18px;max-width:640px;font-size:16px;color:var(--ink-2)}
+
+/* Hero player fills its row. The chat beside it is taller than a 1000:468
+   stream, which left a black band under the canvas (73px at 1440 wide). The
+   spacer keeps the stream's own ratio as the minimum height; the canvas covers
+   the whole player and heroPlayer.ts crops the frame to fit. */
+.bf.bf--home .hp-player:before{content:"";display:block;aspect-ratio:1000/468}
+.bf.bf--home #hp-stream{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+@media (max-width:760px){.bf.bf--home .hp-player:before{aspect-ratio:4/3}}

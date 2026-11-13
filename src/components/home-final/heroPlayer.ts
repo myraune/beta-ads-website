@@ -8,8 +8,11 @@
  */
 // 1280x720 WebP of the same frame as samsung-s25-stream-a.jpg (65 KB vs 128 KB).
 // It is the mobile LCP, so its weight is the LCP load time on a slow connection.
-export const HERO_POSTER = "/home/samsung-s25-stream-a-1280.webp";
-export const HERO_VIDEO = "/home/samsung-s25-stream-a.mp4";
+// The clip is a seamless loop (its last half second crossfades into its first
+// frame), and the poster is that first frame, so neither the start nor the
+// loop point jumps.
+export const HERO_POSTER = "/home/samsung-s25-stream-loop-1280.webp";
+export const HERO_VIDEO = "/home/samsung-s25-stream-loop.mp4";
 
 type G = { W: number; H: number; dx: number; dy: number; dw: number; dh: number; ox: number; oy: number; ow: number; oh: number };
 
@@ -30,6 +33,7 @@ export function startHeroPlayer(
   const OV = { x: 62, y: 398, w: 280, h: 262 }; // overlay (badge + phones) in the source frame
   let g: G | null = null;
   let alive = true;
+
 
   const source = (): CanvasImageSource | null =>
     motion && video.readyState >= 2 ? video : poster.complete && poster.naturalWidth ? poster : null;
@@ -85,7 +89,10 @@ export function startHeroPlayer(
   };
 
   poster.onload = () => { if (alive && g) draw(); };
-  window.addEventListener("resize", layout);
+  // The canvas follows its box (the chat beside it sets the row height), not
+  // just the window, so a late font or layout change never leaves a stale size.
+  const ro = new ResizeObserver(() => layout());
+  ro.observe(canvas);
   layout();
 
   let running = false;
@@ -116,7 +123,7 @@ export function startHeroPlayer(
     draw,
     destroy: () => {
       alive = false;
-      window.removeEventListener("resize", layout);
+      ro.disconnect();
       video.removeEventListener("playing", onPlaying);
       window.removeEventListener("load", begin);
       poster.onload = null;

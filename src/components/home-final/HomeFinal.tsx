@@ -110,15 +110,6 @@ export const HomeFinal: React.FC = () => {
       cleanups.push(player.destroy);
     }
 
-    // Trim clips to their clean part (the wall ends on a logo card).
-    root.querySelectorAll<HTMLVideoElement>("video[data-end]").forEach((v) => {
-      const e = Number(v.dataset.end);
-      const guard = () => { if (v.currentTime >= e) v.currentTime = 0; };
-      v.addEventListener("timeupdate", guard);
-      const t = window.setInterval(() => { if (!v.paused) guard(); }, 80);
-      cleanups.push(() => { v.removeEventListener("timeupdate", guard); window.clearInterval(t); });
-    });
-
     // Reduced motion: every video keeps its poster frame. Otherwise play only while on screen.
     root.querySelectorAll<HTMLVideoElement>("video:not(.hp-src)").forEach((v) => {
       if (!motion) { v.pause(); return; }
