@@ -54,12 +54,15 @@ const GloriousOnStream: React.FC<{ tag?: string }> = ({ tag }) => (
 /** lazyMedia holds the preview poster back until it nears the viewport (homepage,
     where the panel is below the fold). Off by default: /campaign-builder shows
     this panel in its hero. */
-export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?: boolean }> = ({ reveal = true, step = 3, lazyMedia = false }) => {
+/** campaign="samsung" swaps the format step (3) to the Galaxy S25 overlay from the
+    homepage hero, so the homepage follows one campaign from stream to report. */
+export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?: boolean; campaign?: "glorious" | "samsung" }> = ({ reveal = true, step = 3, lazyMedia = false, campaign = "glorious" }) => {
   const rv = reveal ? " reveal" : "";
+  const ss = campaign === "samsung" && step === 3;
   const pvRef = useRef<HTMLDivElement>(null);
   const pvNear = useNearViewport(pvRef, lazyMedia);
   return (
-    <div className={`panel panel--build dui${rv}`} role="img" aria-label={`Campaign builder ${STEP_LABEL[step - 1]}`}>
+    <div className={`panel panel--build dui${rv}`} role="img" aria-label={ss ? "Campaign builder on the format step: the animated Samsung Galaxy S25 overlay previewed on a stream, with the !samsung chat command and its reply." : `Campaign builder ${STEP_LABEL[step - 1]}`}>
       <div className="steps">
         <div className="steps-h">New campaign</div>
         <ol>
@@ -71,7 +74,7 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
       <div className="b-main">
         <div className="b-head">
           <div>
-            <div className="b-title">Glorious V3</div>
+            <div className="b-title">{ss ? "Galaxy S25" : "Glorious V3"}</div>
             <div className="b-k">{STEP_SUB[step - 1]}</div>
           </div>
           <span className={`r-btn${step === 5 ? " r-btn--go" : ""}`}>{step === 5 ? "Submit campaign" : "Next step"}</span>
@@ -129,9 +132,9 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
         {step === 3 && (
           <>
             <div className="preview">
-              <div className="pv-bg" ref={pvRef} aria-hidden="true" data-defer={pvNear ? undefined : ""} />
-              <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster="/home/glorious-poster.webp" aria-hidden="true" tabIndex={-1}>
-                <source src="/home/glorious-v3.webm" type="video/webm" />
+              <div className={`pv-bg${ss ? " pv-bg--s25" : ""}`} ref={pvRef} aria-hidden="true" data-defer={pvNear ? undefined : ""} />
+              <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster={ss ? "/home/samsung-s25-overlay.webp" : "/home/glorious-poster.webp"} aria-hidden="true" tabIndex={-1}>
+                <source src={ss ? "/home/samsung-s25-overlay.webm" : "/home/glorious-v3.webm"} type="video/webm" />
               </PosterVideo>
               <span className="pv-tag">Preview on stream</span>
             </div>
@@ -198,7 +201,20 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
             </div>
           </div>
         )}
-        {step === 3 && (
+        {ss && (
+          <>
+            <div className="bcard">
+              <div className="bcard-h">Chat command</div>
+              <div className="field"><code data-type>!samsung</code></div>
+              <div className="reply"><b>beta ads</b>Sjekk ut nye Galaxy S25 Ultra <span className="url">samsung.com/no</span></div>
+            </div>
+            <div className="bcard">
+              <div className="bcard-h">Poll <span className="toggle" aria-hidden="true"><i /></span></div>
+              <div className="b-note">Optional. Ask chat a question while the overlay runs.</div>
+            </div>
+          </>
+        )}
+        {step === 3 && !ss && (
           <>
             <div className="bcard">
               <div className="bcard-h">Chat command</div>
@@ -250,20 +266,21 @@ export const LivePanel: React.FC<{ reveal?: boolean; lazyMedia?: boolean }> = ({
           </PosterVideo>
         </div>
         <div className="wall-grid" aria-hidden="true" />
+        <div className="wall-cells" aria-hidden="true">{Array.from({ length: 25 }, (_, i) => <span key={i} />)}</div>
         <div className="wall-pick" aria-hidden="true"><Corners /></div>
       </div>
       <div className="verify">
         <div className="v-head">
           <span>Setup verification</span>
-          <span className="v-all"><i className="live-dot" />25 of 25</span>
+          <span className="v-all"><i className="live-dot" /><span className="v-n">25</span> of 25</span>
         </div>
         <ol className="v-list">
-          <li><span className="t">01</span>Overlay placed<span className="ok">Verified</span></li>
-          <li className="pick"><span className="t">08</span>Visible on stream<span className="ok">Verified</span></li>
-          <li><span className="t">11</span>Animation running<span className="ok">Verified</span></li>
-          <li><span className="t">14</span>Overlay placed<span className="ok">Verified</span></li>
-          <li><span className="t">21</span>Animation running<span className="ok">Verified</span></li>
-          <li><span className="t">25</span>Overlay placed<span className="ok">Verified</span></li>
+          <li data-cell="0"><span className="t">01</span>Overlay placed<span className="ok">Verified</span></li>
+          <li className="pick" data-cell="7"><span className="t">08</span>Visible on stream<span className="ok">Verified</span></li>
+          <li data-cell="10"><span className="t">11</span>Animation running<span className="ok">Verified</span></li>
+          <li data-cell="13"><span className="t">14</span>Overlay placed<span className="ok">Verified</span></li>
+          <li data-cell="20"><span className="t">21</span>Animation running<span className="ok">Verified</span></li>
+          <li data-cell="24"><span className="t">25</span>Overlay placed<span className="ok">Verified</span></li>
         </ol>
       </div>
     </div>
@@ -300,7 +317,7 @@ export const ReportPanel: React.FC<{ reveal?: boolean; compact?: boolean }> = ({
         <div className="r-table">
           <div className="r-row r-th"><span>Time</span><span>Message</span><span>Translation</span><span>Score</span></div>
           <div className="r-row"><span className="t">00:41:12</span><span>den nye S25 ser rå ut</span><span className="g">the new S25 looks sick</span><span><i className="sc">Positive</i></span></div>
-          <div className="r-row"><span className="t">00:58:30</span><span><code>!s25</code></span><span className="g">link requested, answered</span><span><i className="sc sc--hot">Intent</i></span></div>
+          <div className="r-row"><span className="t">00:58:30</span><span><code>!samsung</code></span><span className="g">link requested, answered</span><span><i className="sc sc--hot">Intent</i></span></div>
           <div className="r-row"><span className="t">01:15:03</span><span>hvor mye koster den?</span><span className="g">how much does it cost?</span><span><i className="sc sc--hot">Intent</i></span></div>
           <div className="r-row"><span className="t">01:33:20</span><span>kameraet er helt sinnssykt</span><span className="g">the camera is insane</span><span><i className="sc">Positive</i></span></div>
           <div className="r-row"><span className="t">02:19:36</span><span>trenger faktisk en ny tlf</span><span className="g">actually need a new phone</span><span><i className="sc sc--hot">Intent</i></span></div>

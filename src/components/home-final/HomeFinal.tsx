@@ -4,6 +4,8 @@ import { A, Arrow, BookDemo, FinalFooter, FinalNav, LOGO_DARK, LOGO_LIGHT } from
 import { HERO_POSTER, HERO_VIDEO, startHeroPlayer } from "./heroPlayer";
 import "./home-final.css";
 import "./home-fix.css";
+import "./home-story.css";
+import { startHomeStory, type MotionLevel } from "./homeStory";
 import { BuildPanel, Corners, LivePanel, ReportPanel } from "./panels";
 import { NearImg, PosterVideo } from "./lazyMedia";
 
@@ -52,12 +54,14 @@ const FILMS: { to: string; slug: string; b: string; t: string }[] = [
   { to: "/case-study/norstat", slug: "norstat", b: "Norstat", t: "A panel offer in front of 24,065 young men." },
 ];
 
-/** Motion is off under prefers-reduced-motion and for the build-time prerender
-    (headless Chrome reports navigator.webdriver), so the static HTML is complete. */
-const motionAllowed = () =>
-  typeof window !== "undefined" &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-  !navigator.webdriver;
+/** "none" for the build-time prerender (headless Chrome reports
+    navigator.webdriver), so the static HTML is the finished page. "calm" under
+    prefers-reduced-motion: the story still plays as fades, typing and counting,
+    but nothing travels and videos keep their poster. "full" otherwise. */
+const motionLevel = (): MotionLevel => {
+  if (typeof window === "undefined" || navigator.webdriver) return "none";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full";
+};
 
 export const HomeFinal: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -72,8 +76,9 @@ export const HomeFinal: React.FC = () => {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const motion = motionAllowed();
-    const cleanups: (() => void)[] = [];
+    const level = motionLevel();
+    const motion = level === "full";
+    const cleanups: (() => void)[] = [startHomeStory(root, level)];
 
     if (motion) {
       root.classList.add("js");
@@ -250,7 +255,7 @@ export const HomeFinal: React.FC = () => {
                 <A className="qlink" href="/campaign-builder">Campaign builder <Arrow /></A>
               </div>
             </header>
-            <BuildPanel lazyMedia />
+            <BuildPanel lazyMedia campaign="samsung" reveal={false} />
           </section>
 
           <section className="ch" id="live">
@@ -261,7 +266,7 @@ export const HomeFinal: React.FC = () => {
                 <A className="qlink" href="/campaign-compliance">Setup verification <Arrow /></A>
               </div>
             </header>
-            <LivePanel lazyMedia />
+            <LivePanel lazyMedia reveal={false} />
           </section>
 
           <section className="ch" id="report">
@@ -275,7 +280,7 @@ export const HomeFinal: React.FC = () => {
                 </div>
               </div>
             </header>
-            <ReportPanel />
+            <ReportPanel reveal={false} />
           </section>
         </div>
 
