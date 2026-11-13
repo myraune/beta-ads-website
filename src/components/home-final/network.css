@@ -1,0 +1,42 @@
+/* Network section (NetworkSection.tsx) and the hero background canvas (heroBg.ts). */
+.bf .hero__bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+
+.bf .net{max-width:1440px;margin:0 auto;padding-top:120px}
+.bf .net__in{background:var(--surface);border-radius:20px;padding:64px 56px 56px;color:var(--ink);overflow:hidden}
+.bf .net h2{font-size:56px;letter-spacing:-.045em;line-height:1.05}
+.bf .net h2 b{font-weight:700;color:var(--head-b)}
+.bf .net h2 span{font-weight:300;color:var(--head-l)}
+.bf .net__sub{margin-top:14px;font-size:17px;color:var(--ink-3);font-weight:500}
+.bf .net__grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;margin-top:36px;align-items:center}
+.bf .net__map svg{display:block;width:100%;height:auto}
+.bf .net__map path{fill:#1C1D22;stroke:#0E0F12;stroke-width:.6}
+.bf .net__map path.mk{fill:#7A2730;cursor:pointer;transition:fill .2s}
+.bf .net__map path.mk--case{fill:var(--sw)}
+.bf .net__map path.mk.on,.bf .net__map path.mk:hover{fill:#FF6070}
+.bf .net__ph{aspect-ratio:900/620}
+.bf .net__side{border:1px solid var(--line);border-radius:14px;padding:22px;min-height:230px;background:rgba(255,255,255,.02)}
+.bf .net__k{font-size:13px;color:var(--ink-3)}
+.bf .net__side h3{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.bf .net__side p{font-size:15px;color:var(--ink-2);margin-top:10px;line-height:1.5}
+.bf .net__side ul{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.bf .net__side li{font-size:13px;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.06)}
+.bf .net__legend{display:flex;justify-content:space-between;margin-top:14px;font-size:13.5px;color:var(--ink-3)}
+.bf .net__legend i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--sw);vertical-align:-1px;margin-right:8px}
+.bf .net__ch{margin-top:56px;font-size:15px;color:var(--ink-3)}
+.bf .net__ch b{color:var(--ink);font-weight:600;margin-right:10px}
+.bf .net__cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:16px}
+.bf .net__img{position:relative;border-radius:10px;overflow:hidden;background:#1b1c20;aspect-ratio:3/4}
+.bf .net__img>img{display:block;width:100%;height:100%;object-fit:cover}
+.bf .net__who{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:rgba(8,8,10,.72);color:#fff}
+.bf .net__av{position:absolute;right:10px;bottom:10px;display:flex}
+.bf .net__av img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid #0E0F12;margin-left:-8px;background:#222}
+.bf .net__cat>b{display:block;margin-top:10px;font-size:14.5px;font-weight:600}
+.bf .net__cat>span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-3);line-height:1.4}
+@media (max-width:1100px){.bf .net__grid{grid-template-columns:1fr}.bf .net__cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .bf .net{padding-top:80px}
+  .bf .net__in{padding:36px 20px;border-radius:16px}
+  .bf .net h2{font-size:34px}
+  .bf .net__cats{grid-template-columns:repeat(7,150px);overflow-x:auto;padding-bottom:8px}
+  .bf .net__legend span:last-child{display:none}
+}

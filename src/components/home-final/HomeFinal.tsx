@@ -6,6 +6,9 @@ import "./home-final.css";
 import "./home-fix.css";
 import "./home-story.css";
 import { startHomeStory, type MotionLevel } from "./homeStory";
+import { startHeroBg, type HeroBg } from "./heroBg";
+import { NetworkSection } from "./NetworkSection";
+import "./network.css";
 import { BuildPanel, Corners, LivePanel, ReportPanel } from "./panels";
 import { NearImg, PosterVideo } from "./lazyMedia";
 
@@ -70,6 +73,7 @@ export const HomeFinal: React.FC = () => {
   const spotRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const drawRef = useRef<() => void>(() => {});
+  const bgRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
 
   // Hero window rise, scroll reveals, hero player and the in-view videos.
@@ -119,6 +123,14 @@ export const HomeFinal: React.FC = () => {
     return () => cleanups.forEach((f) => f());
   }, []);
 
+  // Hero background candidates while we pick one: /?bg=1 ... /?bg=5.
+  useEffect(() => {
+    const level = motionLevel(), c = bgRef.current;
+    const bg = Number(new URLSearchParams(window.location.search).get("bg"));
+    if (level === "none" || !c || !(bg >= 1 && bg <= 5)) return;
+    return startHeroBg(c, bg as HeroBg, level === "calm", spotRef.current);
+  }, []);
+
   // The canvas redraws on theme switch (as in the design).
   useEffect(() => { drawRef.current(); }, [resolvedTheme]);
 
@@ -130,6 +142,7 @@ export const HomeFinal: React.FC = () => {
         {/* 1 HERO */}
         <section className="hero">
           <div className="hero__wash" aria-hidden="true" />
+          <canvas className="hero__bg" ref={bgRef} aria-hidden="true" />
           <div className="hero__copy">
             <h1>
               <b>The platform</b> <span>for livestream ads.</span>
@@ -293,6 +306,9 @@ export const HomeFinal: React.FC = () => {
             ))}
           </div>
         </section>
+
+        {/* 4' NETWORK: Streamer Explorer total, campaign markets, categories */}
+        <NetworkSection />
 
         {/* 4a RECAP FILMS: loops from the campaigns' recap films (poster only under reduced motion) */}
         <section className="sec" id="recap-films" aria-label="Campaign recap films">
