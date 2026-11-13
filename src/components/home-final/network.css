@@ -24,7 +24,12 @@
 .bf .net__scale i{display:inline-block;width:22px;height:8px;border-radius:2px}
 .bf .net__scale i:first-of-type{margin-left:8px}
 .bf .net__scale i:last-of-type{margin-right:8px}
-.bf .net__ch{margin-top:56px;font-size:15px;color:var(--ink-3)}
+.bf .net__ch{margin-top:56px;font-size:15px;color:var(--ink-3);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.bf .net__nav{display:flex;gap:8px}
+.bf .net__nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.bf .net__nav button:hover{background:rgba(255,255,255,.1)}
+.bf .net__nav button:first-child span{transform:scaleX(-1)}.bf .net__nav span{display:inline-block;font-size:16px;line-height:1}
+.bf .net__cats{scrollbar-width:none}.bf .net__cats::-webkit-scrollbar{display:none}
 .bf .net__ch b{color:var(--ink);font-weight:600;margin-right:10px}
 .bf .net__cats{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 14px * 7) / 8);gap:14px;margin-top:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
 .bf .net__cat{scroll-snap-align:start}

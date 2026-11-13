@@ -9,6 +9,8 @@ import { startHomeStory, type MotionLevel } from "./homeStory";
 import { startHeroBg, type HeroBg } from "./heroBg";
 import { NetworkSection } from "./NetworkSection";
 import "./network.css";
+import { TrustSection } from "./TrustSection";
+import "./trust.css";
 import { BuildPanel, Corners, LivePanel, ReportPanel } from "./panels";
 import { NearImg, PosterVideo } from "./lazyMedia";
 
@@ -287,6 +289,9 @@ export const HomeFinal: React.FC = () => {
             <ReportPanel reveal={false} />
           </section>
         </div>
+
+        {/* 3b VERIFICATION + BRAND SAFETY, side by side */}
+        <TrustSection />
 
         {/* 4 CUSTOMERS */}
         <section className="sec" id="samsung" aria-label="Case studies">

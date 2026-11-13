@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Arrow } from "./FinalChrome";
 import { useNearViewport } from "./lazyMedia";
 
 /* "Network" section: creators per market on a world map, and what they stream.
@@ -6,7 +7,7 @@ import { useNearViewport } from "./lazyMedia";
    Source: our partner LIVAD's site (livadstream.com, "A network of 75,000
    creators"), read 13 Nov 2026: creators, watch hours and potential views per
    month for 70 markets, and creators per category. Category art is LIVAD's
-   (public/home/games). The 70 markets add up to 21,499 creators; the rest of
+   (public/home/games, WebP of their /games/*.jpg). The 70 markets add up to 21,499 creators; the rest of
    the 75,000 have no country. The map paths are precomputed with the data in
    public/home/network-map.json (Natural Earth, 110m). */
 
@@ -35,6 +36,44 @@ const CATS: [string, string, number][] = [
   ["MECCHA CHAMELEON", "meccha-chameleon", 2096],
   ["Big Walk", "big-walk", 1999],
   ["Shift at Midnight", "shift-at-midnight", 1743],
+  ["PEAK", "peak", 1704],
+  ["Marvel Rivals", "marvel-rivals", 1680],
+  ["Dead by Daylight", "dead-by-daylight", 1676],
+  ["Art", "art", 1369],
+  ["Overwatch", "overwatch", 1299],
+  ["Apex Legends", "apex-legends", 1159],
+  ["Mistfall Hunter", "mistfall-hunter", 975],
+  ["Music", "music", 961],
+  ["Halo: Campaign Evolved", "halo-campaign-evolved", 957],
+  ["Call of Duty: Warzone", "call-of-duty-warzone", 928],
+  ["MARVEL TOKON: Fighting Souls", "marvel-tokon-fighting-souls", 905],
+  ["ROBLOX", "roblox", 902],
+  ["World of Warcraft", "world-of-warcraft", 855],
+  ["Project Zomboid", "project-zomboid", 837],
+  ["Escape from Tarkov", "escape-from-tarkov", 833],
+  ["EA Sports FC 26", "ea-sports-fc-26", 828],
+  ["Mortal Shell II", "mortal-shell-ii", 808],
+  ["FINAL FANTASY XIV ONLINE", "final-fantasy-xiv-online", 785],
+  ["Dota 2", "dota-2", 771],
+  ["Machine Party", "machine-party", 769],
+  ["Retro", "retro", 761],
+  ["Waterpark Simulator", "waterpark-simulator", 722],
+  ["Beast of Reincarnation", "beast-of-reincarnation", 718],
+  ["The Choicer Voicer", "the-choicer-voicer", 709],
+  ["DJs", "djs", 706],
+  ["PUBG: BATTLEGROUNDS", "pubg-battlegrounds", 677],
+  ["Photomaly", "photomaly", 662],
+  ["Assassin's Creed Black Flag Resynced", "assassin-s-creed-black-flag-resynced", 642],
+  ["Funnel Runners", "funnel-runners", 625],
+  ["Battlefield 6", "battlefield-6", 618],
+  ["Marbles on Stream", "marbles-on-stream", 589],
+  ["ELDEN RING", "elden-ring", 584],
+  ["Rocket League", "rocket-league", 583],
+  ["Genshin Impact", "genshin-impact", 519],
+  ["Phasmophobia", "phasmophobia", 513],
+  ["R.E.P.O.", "r-e-p-o", 507],
+  ["VRChat", "vrchat", 466],
+  ["Rust", "rust", 465],
 ];
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -44,6 +83,12 @@ export const NetworkSection: React.FC = () => {
   const near = useNearViewport(ref);
   const [map, setMap] = useState<MapData | null>(null);
   const [pick, setPick] = useState<number | null>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  /** Pages the category row by its visible width. */
+  const slide = (dir: 1 | -1) => {
+    const row = rowRef.current;
+    if (row) row.scrollBy({ left: dir * row.clientWidth * 0.9, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   useEffect(() => {
     if (near && !map) fetch("/home/network-map.json").then((r) => r.json()).then(setMap).catch(() => {});
   }, [near, map]);
@@ -89,11 +134,17 @@ export const NetworkSection: React.FC = () => {
           <span>Hover a market to see the detail.</span>
         </div>
 
-        <div className="net__ch"><b>What they stream</b> Top categories by creators</div>
-        <div className="net__cats">
+        <div className="net__ch">
+          <span><b>What they stream</b> Top 50 categories by creators</span>
+          <span className="net__nav">
+            <button type="button" aria-label="Previous categories" onClick={() => slide(-1)}><Arrow /></button>
+            <button type="button" aria-label="Next categories" onClick={() => slide(1)}><Arrow /></button>
+          </span>
+        </div>
+        <div className="net__cats" ref={rowRef}>
           {CATS.map(([g, slug, n]) => (
             <div className="net__cat" key={slug}>
-              <div className="net__img">{near && <img src={`/home/games/${slug}.jpg`} alt={g} width={285} height={380} loading="lazy" decoding="async" />}</div>
+              <div className="net__img">{near && <img src={`/home/games/${slug}.webp`} alt={g} width={285} height={380} loading="lazy" decoding="async" />}</div>
               <b>{g}</b>
               <span>{fmt(n)} creators</span>
             </div>
