@@ -15,8 +15,12 @@
 .bf.zoom .hero__copy{will-change:opacity,transform}
 
 @media (min-width:1101px){
-  .bf .tour{max-width:1500px}
-  .bf .tour .ch{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:112px 32px 72px}
+  /* Wider page below the hero (after enlacelabs.ai): content out to a 60px
+     gutter, up to 1800px, for the tour and every section after it. */
+  .bf.bf--home .tour{max-width:1800px}
+  .bf.bf--home .sec>*{max-width:1800px;padding-left:60px;padding-right:60px}
+  .bf.bf--home .sec.net>.net__in{max-width:1680px}
+  .bf .tour .ch{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:112px 60px 72px}
   .bf .tour .ch h2{font-size:68px;letter-spacing:-.048em}
   .bf .tour .ch__h{margin-bottom:44px}
   .bf .tour .ch__h p{font-size:18px}

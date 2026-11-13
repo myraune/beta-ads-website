@@ -1,71 +1,101 @@
-/* Verification + brand safety (TrustSection.tsx), in the /brand-safety style.
-   Static by default (prerender, reduced motion). With .armed.play (on screen,
-   motion allowed) both cards run the same 12 s loop, generated as one timeline:
-   0.5 to 2.6 s the scan finds the overlay and verifies it, 3.4 to 7.6 s the
-   transcript, translation, checks and rating come in; on the right the bars
-   grow, channel D is flagged at 8.2 s and removed at 9.2 s; all resets at 11 s. */
-.bf .trust{max-width:1392px;margin:0 auto}
-.bf .trust__grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch}
-.bf .trust__clip{min-width:0;display:flex}
-.bf .trust__clip>.panel{flex:1}
-.bf .trust__risk{padding:24px;display:flex;flex-direction:column}
-.bf .tr__h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
-.bf .tr__h>b{font-size:15px;font-weight:600}
-.bf .tr__key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-3)}
-.bf .tr__key span{display:inline-flex;align-items:center;gap:6px}
-.bf .tr__key i{width:9px;height:9px;border-radius:2px}
-.bf .trust i.b0{background:rgba(255,255,255,.16)}.bf .trust i.b1{background:rgba(255,255,255,.36)}.bf .trust i.b2{background:rgba(255,255,255,.7)}.bf .trust i.b3{background:var(--sw)}
-.bf .tr__rows{margin-top:20px;display:grid;gap:8px}
-.bf .tr__row{display:grid;grid-template-columns:96px minmax(0,1fr) 72px;gap:14px;align-items:center;padding:8px 10px;margin:0 -10px;border-radius:9px}
-.bf .tr__name{font-size:14px;font-weight:500;display:flex;flex-direction:column}
-.bf .tr__name small{font-size:11.5px;color:var(--ink-3);font-weight:500}
-.bf .tr__bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.06)}
-.bf .tr__bar i{height:100%}
-.bf .tr__state{position:relative;text-align:right;font-size:12.5px;font-weight:600}
-.bf .tr__state em{font-style:normal}
-.bf .tr__state .on{color:#4FD39A}
-.bf .tr__state .off{position:absolute;right:0;top:0;color:var(--sw-ink);opacity:0}
-.bf .tr__note{margin-top:16px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
-.bf .tr__note b{color:var(--ink);font-weight:600}
-.bf .tr__steps{margin-top:auto;padding-top:22px;display:grid;gap:12px}
-.bf .tr__steps li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;font-size:13.5px;line-height:1.45;padding-top:12px;border-top:1px solid var(--line-2)}
-.bf .tr__steps b{font-weight:600}
-.bf .tr__steps span{color:var(--ink-3)}
-.bf .tr__ex{margin-top:14px;font-size:11.5px;color:var(--ink-4)}
-@media (max-width:1100px){.bf .trust__grid{grid-template-columns:1fr}}
-/* Phone: the clip frame above the transcript, not squeezed beside it. */
-@media (max-width:760px){.bf .trust .pp-clip__body{grid-template-columns:1fr}.bf .trust .pp-clip__head{padding:18px 18px 0}.bf .trust .pp-meta{margin:14px 18px 0}.bf .trust .pp-clip__body{padding:14px 18px 18px}.bf .trust__risk{padding:20px}}
+/* Verification + brand safety (TrustSection.tsx): one dark full-screen scene,
+   laid out after enlacelabs.ai: content out to a 60px gutter, no card boxes,
+   a thin rule over each block. The frame runs one 12 s loop (generated at the
+   bottom): 0.5-2.6 s scan, 1.4-2.6 s the overlay is found, 2.9 s Verified,
+   3.4-5.4 s what was said and the record rows, 8.2 s channel D drifts, 9.2 s
+   removed; everything resets at 11 s. Static (finished state) for the
+   prerender, reduced motion and off screen. */
+.bf .trust{background:#0B0C0E;color:#F2F2F2;margin-top:144px;min-height:100vh;display:flex;align-items:center}
+.bf .trust__in{width:100%;max-width:1800px;margin:0 auto;padding:96px 60px}
+.bf .trust__h{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:60px;align-items:end}
+.bf .trust h2{font-size:64px;line-height:1.03;letter-spacing:-.048em}
+.bf .trust h2 b{font-weight:700;color:#fff}
+.bf .trust h2 span{font-weight:300;color:#8E9097}
+.bf .trust__h p{font-size:17px;line-height:1.55;color:#A6A8AE;font-weight:500}
+.bf .trust .qlinks{margin-top:16px}
+.bf .trust .qlink{color:#fff}
+.bf .trust__grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:60px;margin-top:48px;align-items:start}
+
+/* The frame */
+.bf .det{margin:0}
+.bf .det__frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#050506}
+.bf .det__frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf .det__scan{position:absolute;left:0;right:0;top:0;height:16%;opacity:0;pointer-events:none;border-bottom:2px solid var(--sw);background:linear-gradient(to bottom,rgba(232,57,74,0),rgba(232,57,74,.14))}
+/* The overlay sits at about x 9-28%, y 57-82% of this frame. */
+.bf .det__hit{position:absolute;left:8%;top:55%;width:21%;height:30%;border-radius:3px;box-shadow:0 0 0 2px var(--sw) inset}
+.bf .det__hit .c{position:absolute;width:12px;height:12px;border:2px solid #fff}
+.bf .det__hit .tl{left:-6px;top:-6px;border-right:0;border-bottom:0}.bf .det__hit .tr{right:-6px;top:-6px;border-left:0;border-bottom:0}
+.bf .det__hit .bl{left:-6px;bottom:-6px;border-right:0;border-top:0}.bf .det__hit .br{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.bf .det__hit em{position:absolute;left:0;bottom:calc(100% + 12px);white-space:nowrap;font-style:normal;font-size:13px;font-weight:600;color:#fff;padding:4px 10px;border-radius:6px;background:rgba(8,8,10,.8)}
+.bf .det__state{position:absolute;right:16px;top:16px;font-size:13px;font-weight:700;color:#fff;padding:5px 12px;border-radius:6px;background:var(--sw)}
+.bf .det__state:before{content:"Verified"}
+.bf .det__say{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 18px;text-align:center;display:grid;gap:4px;background:linear-gradient(to top,rgba(5,5,6,.88),rgba(5,5,6,0))}
+.bf .det__no{font-size:20px;line-height:1.4;color:#fff;font-weight:600;letter-spacing:-.01em}
+.bf .det__en{font-size:14.5px;line-height:1.5;color:#B9BBC0}
+.bf .det mark{background:rgba(232,57,74,.28);color:#fff;padding:0 4px;border-radius:4px}
+
+/* The side: no boxes, a rule over each block */
+.bf .tside{display:grid;gap:48px}
+.bf .tside__box{border-top:1px solid rgba(255,255,255,.18);padding-top:18px}
+.bf .tside__k{font-size:13px;color:#8E9097;font-weight:500}
+.bf .tside__t{display:block;margin-top:8px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.bf .tside__rec{margin-top:14px}
+.bf .tside__rec li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;color:#E4E4E6}
+.bf .tside__rec li em{margin-left:auto;font-style:normal;font-size:13.5px;color:#8E9097;font-variant-numeric:tabular-nums}
+.bf .tside__rec li i{width:16px;height:16px;border-radius:50%;background:var(--sw);position:relative;flex:none}
+.bf .tside__rec li i:after{content:"";position:absolute;left:5px;top:3.5px;width:4px;height:7px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.bf .tside__rows{margin-top:16px;display:grid;gap:12px}
+.bf .tside__row{display:grid;grid-template-columns:84px minmax(0,1fr) 70px;gap:14px;align-items:center;font-size:14px;color:#E4E4E6}
+.bf .tside__row .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.06)}
+.bf .tside__row .bar i{height:100%}
+.bf .trust i.b0{background:rgba(255,255,255,.18)}.bf .trust i.b1{background:rgba(255,255,255,.4)}.bf .trust i.b2{background:rgba(255,255,255,.72)}.bf .trust i.b3{background:var(--sw)}
+.bf .tside__row .st{position:relative;text-align:right;font-size:12.5px;font-weight:600}
+.bf .tside__row .st em{font-style:normal}
+.bf .tside__row .on{color:#4FD39A}
+.bf .tside__row .off{position:absolute;right:0;top:0;color:#FF7A80;opacity:0}
+.bf .tside__ex{margin-top:16px;font-size:13.5px;line-height:1.55;color:#8E9097}
+
+@media (max-width:1100px){
+  .bf .trust__h,.bf .trust__grid{grid-template-columns:1fr;gap:28px}
+  .bf .trust__in{padding:96px 32px}
+  .bf .trust h2{font-size:48px}
+}
+@media (max-width:760px){
+  .bf .trust{margin-top:88px;min-height:0}
+  .bf .trust__in{padding:72px 16px}
+  .bf .trust h2{font-size:34px}
+  .bf .det__no{font-size:15px}.bf .det__en{font-size:12.5px}.bf .det__say{padding:32px 12px 10px}
+  .bf .det__hit em{font-size:11.5px}
+}
 @media (prefers-reduced-motion:no-preference){
-@keyframes tsTx1{0%{opacity:0;}28.33%{opacity:0;}31.25%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsTx2{0%{opacity:0;}32.5%{opacity:0;}35.42%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsEn1{0%{opacity:0;}38.33%{opacity:0;}41.25%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsEn2{0%{opacity:0;}42.5%{opacity:0;}45.42%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsCk1{0%{opacity:0;}52.5%{opacity:0;}55.42%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsCk2{0%{opacity:0;}56.67%{opacity:0;}59.58%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsCat{0%{opacity:0;transform:scale(1.25)}63.33%{opacity:0;transform:scale(1.25)}66.25%{opacity:1;transform:none}91.67%{opacity:1;transform:none}95.0%{opacity:0;transform:none}100%{opacity:0;transform:scale(1.25)}}
-@keyframes tsMark{0%,45.83%{background:rgba(255,255,255,.12)}49.17%,91.67%{background:rgba(232,57,74,.35)}100%{background:rgba(255,255,255,.12)}}
-@keyframes tsBeam{0%,4.17%{transform:translateY(-100%);opacity:0}5.0%{opacity:1}21.67%{transform:translateY(560%);opacity:1}22.5%,100%{transform:translateY(560%);opacity:0}}
-@keyframes tsPick{0%,11.67%{opacity:0}13.33%{opacity:1}15.0%{opacity:.2}16.67%{opacity:1}18.33%{opacity:.2}21.67%{opacity:1;box-shadow:0 0 0 1px rgba(255,255,255,.22) inset}24.17%,91.67%{opacity:1;box-shadow:0 0 0 2px var(--sw) inset}95.0%,100%{opacity:0}}
-@keyframes tsState{0%,2.5%{opacity:0;content:"Analyzing"}4.17%{opacity:1;content:"Analyzing";background:rgba(8,8,10,.78)}24.17%{opacity:1;content:"Verified";background:var(--sw)}91.67%{opacity:1;content:"Verified";background:var(--sw)}95.0%,100%{opacity:0;content:"Verified";background:var(--sw)}}
-@keyframes tsBar{0%{transform:scaleX(0)}13.33%{transform:scaleX(1)}91.67%{transform:scaleX(1)}95.0%,100%{transform:scaleX(0)}}
-@keyframes tsNote{0%{opacity:0;}68.33%{opacity:0;}71.25%{opacity:1;}91.67%{opacity:1;}95.0%{opacity:0;}100%{opacity:0;}}
-@keyframes tsDrift{0%,68.33%{opacity:1;box-shadow:none}70.83%,76.67%{opacity:1;box-shadow:0 0 0 1px var(--sw)}80.0%,91.67%{opacity:.38;box-shadow:0 0 0 1px rgba(232,57,74,.35)}95.0%,100%{opacity:1;box-shadow:none}}
+@keyframes tsBeam{0%,4.17%{transform:translateY(-100%);opacity:0}5.0%{opacity:1}21.67%{transform:translateY(640%);opacity:1}22.5%,100%{transform:translateY(640%);opacity:0}}
+@keyframes tsHit{0%,11.67%{opacity:0}13.33%{opacity:1}15.0%{opacity:.15}16.67%{opacity:1}18.33%{opacity:.15}20.83%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsStateBox{0%,2.5%{opacity:0;background:rgba(8,8,10,.8)}4.17%{opacity:1;background:rgba(8,8,10,.8)}24.17%,91.67%{opacity:1;background:var(--sw)}95.0%,100%{opacity:0}}
+@keyframes tsStateTxt{0%,24.17%{content:"Analyzing"}24.58%,100%{content:"Verified"}}
+@keyframes tsNo{0%,28.33%{opacity:0}31.25%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsEn{0%,34.17%{opacity:0}37.08%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsR1{0%,8.33%{opacity:0}11.25%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsR2{0%,24.17%{opacity:0}27.08%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsR3{0%,34.17%{opacity:0}37.08%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsR4{0%,45.0%{opacity:0}47.92%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsEx{0%,70.0%{opacity:0}72.92%,91.67%{opacity:1}95.0%,100%{opacity:0}}
+@keyframes tsBar{0%{transform:scaleX(0)}13.33%,91.67%{transform:scaleX(1)}95.0%,100%{transform:scaleX(0)}}
+@keyframes tsDrift{0%,68.33%{opacity:1}76.67%{opacity:1}80.0%,91.67%{opacity:.35}95.0%,100%{opacity:1}}
 @keyframes tsOn{0%,76.67%{opacity:1}78.33%,95.0%{opacity:0}100%{opacity:1}}
 @keyframes tsOff{0%,76.67%{opacity:0}78.33%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-.bf .trust.armed.play .trust__clip .pp-tx:not(.pp-tx--en) p:nth-of-type(1){animation:tsTx1 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-tx:not(.pp-tx--en) p:nth-of-type(2){animation:tsTx2 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-tx--en p:nth-of-type(1){animation:tsEn1 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-tx--en p:nth-of-type(2){animation:tsEn2 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-checks li:nth-child(1){animation:tsCk1 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-checks li:nth-child(2){animation:tsCk2 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-meta .sc{display:inline-block;animation:tsCat 12.0s cubic-bezier(.2,.8,.2,1) infinite}
-.bf .trust.armed.play .trust__clip .pp-tx mark{animation:tsMark 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-shot:after{content:"";position:absolute;left:0;right:0;top:0;height:18%;z-index:3;pointer-events:none;border-bottom:2px solid var(--sw);background:linear-gradient(to bottom,rgba(232,57,74,0),rgba(232,57,74,.16));animation:tsBeam 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-pick{animation:tsPick 12.0s linear infinite}
-.bf .trust.armed.play .trust__clip .pp-shot:before{content:"Verified";position:absolute;right:10px;top:10px;z-index:4;font-size:12px;font-weight:700;color:#fff;padding:4px 10px;border-radius:6px;background:var(--sw);animation:tsState 12.0s steps(1,end) infinite}
-.bf .trust.armed.play .tr__bar{transform-origin:0 50%;animation:tsBar 12.0s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--n) * .25s)}
-.bf .trust.armed.play .tr__note{animation:tsNote 12.0s linear infinite}
-.bf .trust.armed.play .tr__row--drift{animation:tsDrift 12.0s linear infinite}
-.bf .trust.armed.play .tr__row--drift .tr__state .on{animation:tsOn 12.0s linear infinite}
-.bf .trust.armed.play .tr__row--drift .tr__state .off{opacity:0;animation:tsOff 12.0s linear infinite}
+.bf .trust.armed.play .det__scan{animation:tsBeam 12.0s linear infinite}
+.bf .trust.armed.play .det__hit{animation:tsHit 12.0s linear infinite}
+.bf .trust.armed.play .det__state{animation:tsStateBox 12.0s steps(1,end) infinite}
+.bf .trust.armed.play .det__state:before{animation:tsStateTxt 12.0s steps(1,end) infinite}
+.bf .trust.armed.play .det__no{animation:tsNo 12.0s linear infinite}
+.bf .trust.armed.play .det__en{animation:tsEn 12.0s linear infinite}
+.bf .trust.armed.play .tside__rec li:nth-child(1){animation:tsR1 12.0s linear infinite}
+.bf .trust.armed.play .tside__rec li:nth-child(2){animation:tsR2 12.0s linear infinite}
+.bf .trust.armed.play .tside__rec li:nth-child(3){animation:tsR3 12.0s linear infinite}
+.bf .trust.armed.play .tside__rec li:nth-child(4){animation:tsR4 12.0s linear infinite}
+.bf .trust.armed.play .tside__ex{animation:tsEx 12.0s linear infinite}
+.bf .trust.armed.play .tside__row .bar{transform-origin:0 50%;animation:tsBar 12.0s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--n) * .25s)}
+.bf .trust.armed.play .tside__row.drift{animation:tsDrift 12.0s linear infinite}
+.bf .trust.armed.play .tside__row.drift .on{animation:tsOn 12.0s linear infinite}
+.bf .trust.armed.play .tside__row.drift .off{animation:tsOff 12.0s linear infinite}
 }
