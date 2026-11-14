@@ -47,7 +47,9 @@ export function startHeroZoom(root: HTMLElement, hero: HTMLElement): () => void 
     const f = String(1 - clamp01(p * 2.2));
     fades.forEach((el) => { el.style.opacity = f; });
     win.style.borderRadius = `${14 * (1 - e)}px`;
-    pin.style.backgroundColor = `rgba(5,5,6,${clamp01((p - 0.25) / 0.6)})`;
+    const dark = clamp01((p - 0.25) / 0.6);
+    pin.style.backgroundColor = `rgba(5,5,6,${dark})`;
+    pin.style.setProperty("--dark", dark.toFixed(3));
     copy.style.opacity = String(1 - clamp01(p * 2.5));
     copy.style.transform = `translate3d(0,${-80 * e}px,0)`;
   };

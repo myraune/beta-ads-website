@@ -13,6 +13,7 @@ import { TrustSection } from "./TrustSection";
 import "./trust.css";
 import "./home-scenes.css";
 import { startHeroZoom } from "./heroZoom";
+import { fxChat, fxNetwork, fxParticles } from "./homeFx";
 import { BuildPanel, Corners, LivePanel, ReportPanel } from "./panels";
 import { NearImg, PosterVideo } from "./lazyMedia";
 
@@ -89,6 +90,9 @@ export const HomeFinal: React.FC = () => {
     const motion = level === "full";
     const cleanups: (() => void)[] = [startHomeStory(root, level)];
     if (motion && heroRef.current) cleanups.push(startHeroZoom(root, heroRef.current));
+    // Background action candidates while we pick: /?fx=1 network, 2 particles, 3 chat.
+    const fx = Number(new URLSearchParams(window.location.search).get("fx"));
+    if (motion && fx >= 1 && fx <= 3) cleanups.push([fxNetwork, fxParticles, fxChat][fx - 1](root));
 
     if (motion) {
       root.classList.add("js");

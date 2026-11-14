@@ -25,3 +25,12 @@
   .bf .tour .ch__h{margin-bottom:44px}
   .bf .tour .ch__h p{font-size:18px}
 }
+
+/* Background action candidates (homeFx.ts, ?fx=1..3) */
+.bf .fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.bf .trust{position:relative}
+.bf .trust__in{position:relative;z-index:1}
+.bf .fx-net--hero{opacity:var(--dark,0)}
+.bf .tour{position:relative}
+.bf .tour>.ch{position:relative;z-index:1}
+.fx-canvas.fx-particles{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:35}
