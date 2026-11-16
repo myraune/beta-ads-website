@@ -293,9 +293,14 @@ function saveHtml(route, html) {
   // Only chunks that are gated on purpose belong here. Preload hints for what a
   // page genuinely needs up front are worth keeping.
   const DEFERRED_CHUNKS = /\/assets\/(three\.module|wave-animation|animated-shader-background)[^"']*/;
+  // A page that declares its LCP image (data-lcp, the homepage hero poster)
+  // starts the app bundle only once that image has loaded (src/entry.ts). A
+  // preload hint for the bundle would put it back on the connection first.
+  const gated = /<link\b[^>]*rel="preload"[^>]*\bdata-lcp\b/i.test(clean);
+  const APP_BUNDLE = /\/assets\/main-[^"']*\.js/;
   clean = clean.replace(
     /<link\b[^>]*rel="modulepreload"[^>]*>/gi,
-    (tag) => (DEFERRED_CHUNKS.test(tag) ? "" : tag),
+    (tag) => (DEFERRED_CHUNKS.test(tag) || (gated && APP_BUNDLE.test(tag)) ? "" : tag),
   );
 
   if (route === "/") {
