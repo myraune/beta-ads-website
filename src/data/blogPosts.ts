@@ -959,7 +959,7 @@ Best Buy ran the first major test during the 2025 holiday season. The retailer [
 
 The pattern extends beyond retail. [Digiday reports](https://digiday.com/marketing/in-graphic-detail-heres-what-the-creator-economy-is-expected-to-look-like-in-2026/) that brands across CPG, automotive, and financial services are pulling creator content into programmatic display and retail media networks. A net 61% of marketers plan to increase their investment in creator content this year, and nearly two-thirds of that new spend is being reallocated from traditional paid and digital channels, not added as net-new budget. That means 60% of brand leaders are cutting print advertising investment, and 50% are reducing linear TV spend, to fund this shift.
 
-The economics are straightforward. Creator content is cheaper to produce than traditional commercial shoots. It performs comparably or better across engagement metrics. And it carries the implicit endorsement of a real person, which [research consistently shows](https://www.socialnative.com/articles/why-creator-marketing-is-the-2026-growth-engine-for-brands/) drives higher trust with audiences under 35. The average ROI on creator marketing spend sits at $5.78 per dollar invested, with top campaigns reaching $18.
+The economics are straightforward. Creator content is cheaper to produce than traditional commercial shoots. It performs comparably or better across engagement metrics. And it carries the implicit endorsement of a real person, which [research consistently shows](https://www.socialnative.com/articles/why-creator-marketing-is-the-2026-growth-engine-for-brands/) drives higher trust with audiences under 35.
 
 ## Why live stream content is built for this
 
@@ -7946,7 +7946,7 @@ Fellesnevneren er at tallene er verifisert på platformnivå, ikke hentet fra st
 ## Fem feil norske merker typisk gjør på Twitch
 
 1. **Oslo-sentrisk kampanjetenkning.** 56 % av Twitch-seingen i Norge skjer utenfor Oslo (kilde: Beta Ads plattformdata fra 2025-kampanjene). Rene "Østland 18–34"-targeting kutter bort halvparten av markedet.
-2. **Engelskspråklig kreativ på norske streams.** Overlay-tekst på norsk har konsekvent 20–40 % høyere CTR enn engelsk creative i våre kampanjer, selv når målgruppen er fullt engelsk-kompetent.
+2. **Engelskspråklig kreativ på norske streams.** Overlay-tekst på norsk treffer bedre enn engelsk creative, også når målgruppen forstår engelsk godt.
 3. **TV-målinger på digital native-format.** GRP og TRP er ikke definert for livestream-overlays. CTR, on-screen-tid og verifiserte klikk er det som finnes - bygg rapporteringen rundt det.
 4. **Å forhandle direkte med én streamer.** En enkeltavtale gir én kanal, ingen verifisert måling, og all kontraktrisiko hos merket. Et strukturert spor gir 15–50 streamere, platform-verifiserte tall og delte ressurser på kreativ produksjon.
 5. **Å skippe integrasjonen.** Native overlay har levert fra 0,50 % til 1,31 % CTR på tvers av våre publiserte caser. Toppdagen i Shure-kampanjen (9,12 %) er ingen tilfeldighet - detoo introduserte mikrofonen i løpet av streamen mens overlayen kjørte.
@@ -8048,7 +8048,7 @@ Resultatet är ett format där **0 % adblock-tapp** är en plattformsegenskap, i
 
 Det här är verkliga kampanjer Beta Ads levererat på den nordiska marknaden 2025, med verifierade siffror från Twitch-plattformen:
 
-- **Glorious V3 Mouse** - 137K+ visningar över 25 skapare i Sverige, Norge och Finland med Rich Media-overlays. [Hela analysen](/case-study/glorious).
+- **Glorious Model O3** - 137K+ visningar över 25 skapare i Sverige, Norge och Finland med Rich Media-overlays. [Hela analysen](/case-study/glorious).
 - **Samsung Galaxy S25 Ultra + Z Fold7** - 800 185 fullbordade livevisningar över 43 + 28 streamer-slots, noll adblock-påverkan. [Samsung-caset](/case-study/samsung).
 - **Shure MV6** - 182 554 visningar på 2 kanaler (inklusive Norges största streamer detoo), 1,31 % verifierad CTR, 9,12 % peak-day CTR. [Shure-caset](/case-study/shure).
 - **Komplett retail** - 151 278 visningar över Twitch + Kick, 4,48 % peak-day CTR, 34 skapare. [Komplett-caset](/case-study/komplett).
@@ -8060,7 +8060,7 @@ Den gemensamma nämnaren: siffrorna är plattformsverifierade, inte hämtade fr�
 ## Fem vanliga misstag svenska varumärken gör
 
 1. **Stockholm-centrerad kampanjtänkning.** En stor del av svensk Twitch-tittande sker utanför Storstockholm. Ren "Stockholm 18–34"-targeting kapar bort halva marknaden.
-2. **Engelskspråkigt kreativt på svenska streams.** Overlay-text på svenska har konsekvent 20–40 % högre CTR än engelska creatives i våra kampanjer, även när målgruppen är fullt engelska-kompetent.
+2. **Engelskspråkigt kreativt på svenska streams.** Overlay-text på svenska träffar bättre än engelska creatives, även när målgruppen förstår engelska bra.
 3. **TV-mätningar på digital native-format.** GRP och TRP är inte definierade för livestream-overlays. CTR, on-screen-tid och verifierade klick är det som finns - bygg rapporteringen kring det.
 4. **Att förhandla direkt med en streamer.** Ett enskilt avtal ger en kanal, ingen verifierad mätning och all kontraktsrisk hos varumärket. Ett strukturerat spår ger 15–50 streamers och plattformsverifierade siffror.
 5. **Att skippa integrationen.** Native overlay har levererat från 0,50 % till 1,31 % CTR i våra publicerade case. Shure-kampanjens bästa dag (9,12 %) kom när streamern nämnde mikrofonen muntligt.
@@ -8156,7 +8156,7 @@ Overlay-formaatti ratkaisee ongelman teknisesti. Overlay renderöityy itse video
 
 Nämä ovat todellisia kampanjoita Beta Ads on toteuttanut pohjoismaisilla markkinoilla vuonna 2025, varmistetuilla luvuilla Twitch-alustalta:
 
-- **Glorious V3 Mouse** - 137K+ katselukertaa 25 striimaajan verkostossa Suomessa, Norjassa ja Ruotsissa. [Katso kampanja-analyysi](/case-study/glorious).
+- **Glorious Model O3** - 137K+ katselukertaa 25 striimaajan verkostossa Suomessa, Norjassa ja Ruotsissa. [Katso kampanja-analyysi](/case-study/glorious).
 - **Samsung Galaxy S25 Ultra + Z Fold7** - 800 185 katsottua live-näyttöä 43 + 28 striimaaja-slotin yli, nolla adblock-vaikutusta. [Samsung-case](/case-study/samsung).
 - **Shure MV6** - 182 554 katselukertaa, 1,31 % varmistettu CTR, 9,12 % CTR huippupäivänä. [Shure-case](/case-study/shure).
 - **Saily eSIM** - 102 794 katselukertaa, 0,50 % varmistettu CTR. [Saily-case](/case-study/saily).
@@ -8166,7 +8166,7 @@ Yhteinen nimittäjä: luvut ovat alustatasolla varmistettuja, eivät striimaajie
 ## Viisi yleisintä virhettä suomalaisilta brändeiltä
 
 1. **Helsinki-keskeinen kampanjan suunnittelu.** Merkittävä osa Suomen Twitch-katselusta tapahtuu pääkaupunkiseudun ulkopuolella. Pelkkä "Helsinki 18–34" kohdennus poistaa puolet markkinasta.
-2. **Englanninkielinen creative suomalaisilla streameilla.** Overlay-teksti suomeksi tuottaa kampanjoissamme 20–40 % korkeamman CTR:n kuin englanninkielinen creative, myös kun yleisö on täysin englannintaitoista.
+2. **Englanninkielinen creative suomalaisilla streameilla.** Overlay-teksti suomeksi osuu paremmin kuin englanninkielinen creative, myös kun yleisö osaa englantia hyvin.
 3. **TV-mittarit digitaalisesti-natiiveihin formaatteihin.** GRP ja TRP eivät ole määritelty live-stream overlaylle. CTR, on-screen -aika ja varmistetut klikkaukset ovat raportointimittarit.
 4. **Suora neuvottelu yhden striimaajan kanssa.** Yksittäinen sopimus antaa yhden kanavan, ei varmistettua mittausta ja kaiken sopimusriskin brändille.
 5. **Integraation ohittaminen.** Native overlay on tuottanut 0,50 %:sta 1,31 %:iin CTR:n julkaistuissa caseissamme. Shure-kampanjan paras päivä (9,12 %) osui päivään, jona striimaaja mainitsi mikrofonin suullisesti.
@@ -8471,7 +8471,7 @@ For a pan-Nordic campaign, a reasonable 2026 allocation framework - adjusted by 
 
 1. **Don't treat "Nordic" as a single market.** Each country has distinct creator conventions, audience composition, and category mix. A Stockholm-centric pan-Nordic plan under-performs.
 2. **Budget Sweden as primary reach, not equally across markets.** Sweden has the depth; weight accordingly unless your product-market fit is Finland-concentrated (gaming) or Norway-concentrated (travel, outdoors).
-3. **Use country-specific landing content.** Norwegian campaigns perform 20–40 % better with Norwegian-language overlays even for fully English-competent audiences per Beta Ads campaign data.
+3. **Use country-specific landing content.** Norwegian-language overlays land better with Norwegian viewers, even when the audience is fluent in English.
 4. **Schedule against Nordic esports calendar events.** ESL Nordic, BLAST Premier, EA FC season launches all produce predictable per-country viewership lifts.
 5. **Book pan-Nordic campaigns through single-source platforms.** Coordinating 15+ creators across 4 markets without unified reporting is operationally brittle. [Beta Ads' platform](/case-studies) consolidates creator sourcing, creative deployment, and verified reporting across all four Nordic markets.
 
@@ -8755,7 +8755,7 @@ Three recurring reasons:
 2. **Language gating.** Swedish-language streams appear "small" to non-Swedish-speaking media planners who default to English-language channel size as the proxy for reach.
 3. **Category assumption.** Gaming-only positioning misses Sweden's strong IRL and variety tiers.
 
-In practice, Sweden-native Twitch campaigns consistently deliver competitive CTR and brand-safety metrics against pan-European benchmarks. Beta Ads' [Glorious V3 Mouse campaign](/case-study/glorious) included Swedish creators in a 25-creator Nordic activation and delivered **137K+ completed views across Finland, Norway, and Sweden**.
+In practice, Sweden-native Twitch campaigns consistently deliver competitive CTR and brand-safety metrics against pan-European benchmarks. Beta Ads' [Glorious Model O3 campaign](/case-study/glorious) included Swedish creators in a 25-creator Nordic activation and delivered **137K+ completed views across Finland, Norway, and Sweden**.
 
 ## How Beta Ads Handles Swedish Creator Selection
 

@@ -323,7 +323,7 @@ const TwitchAdvertising: React.FC = () => {
                   muted
                   loop
                   playsInline
-                  aria-label="Glorious V3 overlay creative as displayed on Nordic Twitch streams"
+                  aria-label="Glorious Model O3 overlay creative as displayed on Nordic Twitch streams"
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
@@ -332,9 +332,9 @@ const TwitchAdvertising: React.FC = () => {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Glorious V3 Mouse - Nordic Gaming Campaign</h3>
+                <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Glorious Model O3 - Nordic Gaming Campaign</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                  Localised rich media overlays promoting the V3 mouse across Finland, Norway and Sweden during peak gaming hours.
+                  Localised rich media overlays promoting the Model O3 mouse across Finland, Norway and Sweden during peak gaming hours.
                 </p>
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
                   <div>

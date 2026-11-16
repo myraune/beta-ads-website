@@ -607,7 +607,7 @@ const CASE_STUDIES = [
     route: "/case-study/glorious",
     title: "Glorious Gaming Case Study | Beta Ads",
     description:
-      "How Glorious used rich media overlays to promote the V3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden.",
+      "How Glorious used rich media overlays to promote the Model O3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden.",
     locale: "en",
     datePublished: "2025-04-01",
     image: "/og/og-home.jpg",

@@ -41,7 +41,7 @@ const CASES: { to: string; img: string; b: string; n: string; t: string }[] = [
   { to: "/case-study/kristiania", img: "/lovable-uploads/home-case-kristiania.webp", b: "Høyskolen Kristiania", n: "599K+", t: "Two parallel Twitch campaigns, 31 streamers." },
   { to: "/case-study/shure", img: "/lovable-uploads/home-case-shure.webp", b: "Shure", n: "182K+", t: "A custom overlay for the MV6 creator launch." },
   { to: "/case-study/komplett", img: "/lovable-uploads/home-case-komplett.webp", b: "Komplett", n: "151K+", t: "Månedens Gaming Deal across 34 streamers." },
-  { to: "/case-study/glorious", img: "/lovable-uploads/case-glorious-poster.webp", b: "Glorious", n: "137K+", t: "The V3 mouse with 25 creators in three markets." },
+  { to: "/case-study/glorious", img: "/lovable-uploads/case-glorious-poster.webp", b: "Glorious", n: "137K+", t: "The Model O3 mouse with 25 creators in three markets." },
   { to: "/case-study/saily", img: "/lovable-uploads/home-case-saily.webp", b: "Saily", n: "102K+", t: "A travel intent eSIM campaign, 22 streamers." },
 ];
 
