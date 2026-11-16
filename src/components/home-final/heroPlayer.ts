@@ -6,9 +6,13 @@
  *
  * Returns { draw, destroy } so the page can redraw on theme change and clean up.
  */
-// 1280x720 WebP of the same frame as samsung-s25-stream-a.jpg (65 KB vs 128 KB).
+// 1280x720 AVIF of the same frame as samsung-s25-stream-a.jpg (43 KB, against
+// 65 KB for the WebP and 128 KB for the JPEG, at about the WebP's quality).
 // It is the mobile LCP, so its weight is the LCP load time on a slow connection.
-export const HERO_POSTER = "/home/samsung-s25-stream-a-1280.webp";
+// A browser without AVIF (Safari before 16.4) skips the typed preload, and the
+// canvas falls back to the WebP; the <video> under the canvas is never seen.
+export const HERO_POSTER = "/home/samsung-s25-stream-a-1280.avif";
+export const HERO_POSTER_WEBP = "/home/samsung-s25-stream-a-1280.webp";
 export const HERO_VIDEO = "/home/samsung-s25-stream-a.mp4";
 
 type G = { W: number; H: number; dx: number; dy: number; dw: number; dh: number; ox: number; oy: number; ow: number; oh: number };
@@ -25,6 +29,7 @@ export function startHeroPlayer(
   if (!ctx || !octx) return { draw: () => {}, destroy: () => {} };
 
   const poster = new Image();
+  poster.onerror = () => { poster.onerror = null; poster.src = HERO_POSTER_WEBP; };
   poster.src = HERO_POSTER;
   const SRC_W = 1280, SRC_H = 720;
   const OV = { x: 62, y: 398, w: 280, h: 262 }; // overlay (badge + phones) in the source frame
