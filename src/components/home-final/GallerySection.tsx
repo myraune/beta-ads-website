@@ -28,7 +28,7 @@ const COLS: Tile[][] = [
   ],
   [
     { to: "/case-study/kristiania", b: "Høyskolen Kristiania", w: 0.85, vid: "/home/gal-kristiania" },
-    { to: "/case-study/samsung", b: "Samsung Galaxy S25", w: 1.15, vid: "/home/samsung-s25-stream-a" },
+    { to: "/case-study/samsung", b: "Samsung Galaxy S25", n: "On stream", w: 1.15, vid: "/home/samsung-s25-stream-a" },
     { to: "/case-study/kristiania", b: "Høyskolen Kristiania", n: "599K+ views", w: 1.0, img: "/lovable-uploads/home-case-kristiania.webp" },
   ],
 ];
