@@ -5,10 +5,10 @@
    3.4-5.4 s what was said and the record rows, 8.2 s channel D drifts, 9.2 s
    removed; everything resets at 11 s. Static (finished state) for the
    prerender, reduced motion and off screen. */
-.bf .trust{background:#0B0C0E;color:#F2F2F2;margin-top:144px;min-height:100vh;display:flex;align-items:center}
+.bf .trust{background:#0B0C0E;color:#F2F2F2;margin-top:144px}
 .bf .trust__in{width:100%;max-width:1800px;margin:0 auto;padding:96px 60px}
 .bf .trust__h{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:60px;align-items:end}
-.bf .trust h2{font-size:64px;line-height:1.03;letter-spacing:-.048em}
+.bf .trust h2{font-size:48px;line-height:1.03;letter-spacing:-.048em}
 .bf .trust h2 b{font-weight:700;color:#fff}
 .bf .trust h2 span{font-weight:300;color:#8E9097}
 .bf .trust__h p{font-size:17px;line-height:1.55;color:#A6A8AE;font-weight:500}

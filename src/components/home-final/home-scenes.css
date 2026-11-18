@@ -1,29 +1,27 @@
-/* Full-screen presentation (after enlacelabs.ai / epiminds.com).
-   1. Hero zoom (heroZoom.ts): .zoom is set in the browser on wide screens with
-      full motion. The hero gets one extra screen of height; its content is
-      pinned for it while the stream grows to fill the screen (0.7 screen of
-      zoom, then a short hold).
-   2. The tour chapters (Build, Live, Report) are one screen each, with bigger
-      headings and a wider surface. Static layout, no motion needed. */
-
-.bf.zoom .hero{padding-top:0;overflow:clip;height:calc(100vh + 90vh)}
-.bf.zoom .hero__pin{position:sticky;top:0;height:100vh;padding-top:72px;overflow:clip}
-.bf.zoom .hp-stage{will-change:transform}
-/* The stage's entrance rise animates transform; here transform is driven by
-   scroll, so only the fade of the rise is kept. */
-.bf.zoom .hp-stage.rise,.bf.zoom .hp-stage.rise.in{transition:opacity 1s ease!important}
-.bf.zoom .hero__copy{will-change:opacity,transform}
-
+/* Wide layout below the hero (after enlacelabs.ai). The extra width is used
+   to put more side by side, not to make things bigger:
+   - content out to a 60px gutter, up to 1800px
+   - Build, Live and Report: the copy in a column beside its panel
+   - all six cases in one row
+   - the sponsor checker film and billing in one row (.duo in HomeFinal) */
 @media (min-width:1101px){
-  /* Wider page below the hero (after enlacelabs.ai): content out to a 60px
-     gutter, up to 1800px, for the tour and every section after it. */
   .bf.bf--home .tour{max-width:1800px}
   .bf.bf--home .sec>*{max-width:1800px;padding-left:60px;padding-right:60px}
   .bf.bf--home .sec.net>.net__in{max-width:1680px}
-  .bf .tour .ch{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:112px 60px 72px}
-  .bf .tour .ch h2{font-size:68px;letter-spacing:-.048em}
-  .bf .tour .ch__h{margin-bottom:44px}
-  .bf .tour .ch__h p{font-size:18px}
+
+  .bf.bf--home .tour .ch{display:grid;grid-template-columns:minmax(280px,.62fr) minmax(0,2fr);gap:60px;align-items:center;padding:120px 60px 0}
+  .bf.bf--home .tour .ch__h{display:block;margin:0}
+  .bf.bf--home .tour .ch__h>div{margin-top:20px}
+  .bf.bf--home .tour .ch h2{font-size:44px}
+  .bf.bf--home .tour .ch h2 b,.bf.bf--home .tour .ch h2 span{display:block}
+
+  .bf.bf--home .duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:60px;max-width:1800px;margin:0 auto;padding:0 60px}
+  .bf.bf--home .duo>.sec{padding:0}
+  .bf.bf--home .duo>.sec>*{padding-left:0;padding-right:0;max-width:none}
+  .bf.bf--home .duo .tcards--2{grid-template-columns:1fr;gap:28px;padding-bottom:0;border-bottom:0}
+}
+@media (min-width:1400px){
+  .bf.bf--home #samsung .cases{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 }
 
 /* Background action candidates (homeFx.ts, ?fx=1..3) */

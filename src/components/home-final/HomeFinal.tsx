@@ -12,7 +12,6 @@ import "./network.css";
 import { TrustSection } from "./TrustSection";
 import "./trust.css";
 import "./home-scenes.css";
-import { startHeroZoom } from "./heroZoom";
 import { fxChat, fxNetwork, fxParticles } from "./homeFx";
 import { BuildPanel, Corners, LivePanel, ReportPanel } from "./panels";
 import { NearImg, PosterVideo } from "./lazyMedia";
@@ -79,7 +78,6 @@ export const HomeFinal: React.FC = () => {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const drawRef = useRef<() => void>(() => {});
   const bgRef = useRef<HTMLCanvasElement>(null);
-  const heroRef = useRef<HTMLElement>(null);
   const { resolvedTheme } = useTheme();
 
   // Hero window rise, scroll reveals, hero player and the in-view videos.
@@ -89,7 +87,6 @@ export const HomeFinal: React.FC = () => {
     const level = motionLevel();
     const motion = level === "full";
     const cleanups: (() => void)[] = [startHomeStory(root, level)];
-    if (motion && heroRef.current) cleanups.push(startHeroZoom(root, heroRef.current));
     // Background action candidates while we pick: /?fx=1 network, 2 particles, 3 chat.
     const fx = Number(new URLSearchParams(window.location.search).get("fx"));
     if (motion && fx >= 1 && fx <= 3) cleanups.push([fxNetwork, fxParticles, fxChat][fx - 1](root));
@@ -150,7 +147,7 @@ export const HomeFinal: React.FC = () => {
 
       <main id="main-content">
         {/* 1 HERO */}
-        <section className="hero" ref={heroRef}>
+        <section className="hero">
           <div className="hero__pin">
           <div className="hero__wash" aria-hidden="true" />
           <canvas className="hero__bg" ref={bgRef} aria-hidden="true" />
@@ -347,6 +344,8 @@ export const HomeFinal: React.FC = () => {
           </div>
         </section>
 
+        {/* 4b + 5: the sponsor checker film and billing side by side on wide screens */}
+        <div className="duo">
         {/* 4b FREE TOOL: sponsor checker launch film */}
         <section className="sec" id="sponsor-checker" aria-label="Free sponsorship checker">
           <div className="sec__h reveal">
@@ -379,6 +378,8 @@ export const HomeFinal: React.FC = () => {
             </div>
           </div>
         </section>
+
+        </div>
 
         {/* 6 FAQ */}
         <section className="faq" id="faq" aria-label="Questions">
