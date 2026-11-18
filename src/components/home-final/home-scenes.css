@@ -3,11 +3,15 @@
    - content out to a 60px gutter, up to 1800px
    - Build, Live and Report: the copy in a column beside its panel
    - all six cases in one row
-   - the sponsor checker film and billing in one row (.duo in HomeFinal) */
+   - recap films and the sponsor checker in one row of four
+   - billing, questions and the closing call to action in one row (.trio) */
 @media (min-width:1101px){
   .bf.bf--home .tour{max-width:1800px}
+  .bf.bf--home .sec{padding-left:0;padding-right:0}
   .bf.bf--home .sec>*{max-width:1800px;padding-left:60px;padding-right:60px}
-  .bf.bf--home .sec.net>.net__in{max-width:1680px}
+  /* The network card's outer edge on the same line as every other section. */
+  .bf.bf--home .sec.net{max-width:none}
+  .bf.bf--home .sec.net>.net__in{max-width:none;margin-left:max(60px,calc((100% - 1680px) / 2));margin-right:max(60px,calc((100% - 1680px) / 2));padding-left:56px;padding-right:56px}
 
   .bf.bf--home .tour .ch{display:grid;grid-template-columns:minmax(280px,.62fr) minmax(0,2fr);gap:60px;align-items:center;padding:120px 60px 0}
   .bf.bf--home .tour .ch__h{display:block;margin:0}
@@ -15,10 +19,25 @@
   .bf.bf--home .tour .ch h2{font-size:44px}
   .bf.bf--home .tour .ch h2 b,.bf.bf--home .tour .ch h2 span{display:block}
 
-  .bf.bf--home .duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:60px;max-width:1800px;margin:0 auto;padding:0 60px}
-  .bf.bf--home .duo>.sec{padding:0}
-  .bf.bf--home .duo>.sec>*{padding-left:0;padding-right:0;max-width:none}
-  .bf.bf--home .duo .tcards--2{grid-template-columns:1fr;gap:28px;padding-bottom:0;border-bottom:0}
+  .bf.bf--home #recap-films .cases{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bf.bf--home .case--tool .qlink{margin-top:8px}
+
+  /* Billing | Questions | Plan your first campaign */
+  .bf.bf--home .trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:60px;align-items:start;max-width:1800px;margin:0 auto;padding:120px 60px 120px}
+  .bf.bf--home .trio>.sec,.bf.bf--home .trio>.faq,.bf.bf--home .trio>.close{padding:0;margin:0;max-width:none}
+  .bf.bf--home .trio>.sec>*{padding-left:0;padding-right:0;max-width:none}
+  .bf.bf--home .trio .sec__h{padding-top:0;margin-bottom:28px}
+  .bf.bf--home .trio h2{font-size:36px}
+  .bf.bf--home .trio .tcards--2{grid-template-columns:1fr;gap:28px;padding-bottom:0;border-bottom:0}
+  .bf.bf--home .trio>.faq{display:block}
+  .bf.bf--home .trio>.faq h2{padding:0 0 28px;border-bottom:0}
+  .bf.bf--home .trio>.faq h2 b{display:inline}
+  .bf.bf--home .trio .faq__list{padding:0;border-bottom:0}
+  .bf.bf--home .trio .faq details p{padding-right:0}
+  .bf.bf--home .trio>.close{text-align:left}
+  .bf.bf--home .trio .close__in{padding:40px 36px;border-radius:16px}
+  .bf.bf--home .trio .close h2 b,.bf.bf--home .trio .close h2 span{display:block}
+  .bf.bf--home .trio .hero__cta{justify-content:flex-start;flex-wrap:wrap}
 }
 @media (min-width:1400px){
   .bf.bf--home #samsung .cases{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}

@@ -341,25 +341,22 @@ export const HomeFinal: React.FC = () => {
                 <em>Watch the recap <i aria-hidden="true">&rarr;</i></em>
               </A>
             ))}
+            {/* The free sponsor checker: its launch film as the fourth card in the row. */}
+            <div className="case case--tool" id="sponsor-checker">
+              <span className="case__img">
+                <PosterVideo controls playsInline preload="none" poster="/videos/sponsor-checker-poster.webp" width={1920} height={1080}>
+                  <source src="/videos/sponsor-checker.mp4" type="video/mp4" />
+                </PosterVideo>
+              </span>
+              <b>Sponsorship checker</b>
+              <span>Type a Twitch channel and see every brand that streamer has worked with. Free, no login.</span>
+              <A className="qlink" href="/twitch-sponsorship-checker">Try the free checker <Arrow /></A>
+            </div>
           </div>
         </section>
 
-        {/* 4b + 5: the sponsor checker film and billing side by side on wide screens */}
-        <div className="duo">
-        {/* 4b FREE TOOL: sponsor checker launch film */}
-        <section className="sec" id="sponsor-checker" aria-label="Free sponsorship checker">
-          <div className="sec__h reveal">
-            <h2><b>See every sponsor</b> <span>before you book.</span></h2>
-            <A className="qlink" href="/twitch-sponsorship-checker">Try the free checker <Arrow /></A>
-          </div>
-          <div className="scfilm reveal">
-            <PosterVideo controls playsInline preload="none" poster="/videos/sponsor-checker-poster.webp" width={1920} height={1080}>
-              <source src="/videos/sponsor-checker.mp4" type="video/mp4" />
-            </PosterVideo>
-            <p>Type a Twitch channel and get every brand that streamer has worked with, with the stream title or chat command that proves it and when it ran. Free, no login.</p>
-          </div>
-        </section>
-
+        {/* 5-7: billing, questions and the closing call to action side by side on wide screens */}
+        <div className="trio">
         {/* 5 BILLING */}
         <section className="sec" id="billing" aria-label="Billing and price">
           <div className="sec__h reveal">
@@ -378,8 +375,6 @@ export const HomeFinal: React.FC = () => {
             </div>
           </div>
         </section>
-
-        </div>
 
         {/* 6 FAQ */}
         <section className="faq" id="faq" aria-label="Questions">
@@ -405,6 +400,7 @@ export const HomeFinal: React.FC = () => {
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       <FinalFooter />
