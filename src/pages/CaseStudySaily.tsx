@@ -6,7 +6,7 @@ const CaseStudySaily: React.FC = () => {
   return (
     <>
       <SEO
-        title="Saily eSIM Case Study | Beta Ads"
+        title="Saily eSIM Twitch Case Study: 102,794 Completed Views | Beta Ads"
         description="Saily on Norwegian Twitch: 102,794 completed views, 518 verified clicks, 0.50% CTR across 22 streamers. 53,229 unique viewers in peak travel season."
         canonical="/case-study/saily"
         ogType="article"

@@ -18,7 +18,7 @@ const CaseStudyNorstat: React.FC = () => {
   return (
     <>
       <SEO
-        title="Norstat Case Study | Beta Ads"
+        title="Norstat Twitch Case Study: 70,083 Completed Views | Beta Ads"
         description="How Norstat put its survey panel in front of young Norwegian men on Twitch: 20 streamers, 70,083 completed views and a 100% male audience, 76% aged 18 to 24."
         canonical="/case-study/norstat"
         ogType="article"

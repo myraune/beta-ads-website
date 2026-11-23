@@ -9,7 +9,7 @@ const CaseStudyGokstad: React.FC = () => {
   return (
     <>
       <SEO
-        title="Gokstad Akademiet Case Study | Beta Ads"
+        title="Gokstad Akademiet Twitch Case Study | Beta Ads"
         description="How Gokstad Akademiet recruited IT students through native Twitch overlays with 22 creators, 100K+ views, and 1.22% CTR across 49 categories."
         canonical="/case-study/gokstad"
         ogType="article"

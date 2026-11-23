@@ -6,7 +6,7 @@ const CaseStudyShure: React.FC = () => {
   return (
     <>
       <SEO
-        title="Shure MV6 Case Study | Beta Ads"
+        title="Shure MV6 Twitch Case Study: 182,554 Completed Views | Beta Ads"
         description="Shure MV6 on Norwegian Twitch with one creator, detoo: 182,554 completed views, 2,378 verified clicks and a 9.12% peak-day CTR. 48,617 unique viewers."
         canonical="/case-study/shure"
         ogType="article"

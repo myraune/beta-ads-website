@@ -25,7 +25,7 @@ const CaseStudySurfsharkFinland: React.FC = () => {
         }}
       />
       <SEO
-        title="Surfshark VPN Finland Case Study | Beta Ads"
+        title="Surfshark Finland Twitch Case Study: 119,041 Completed Views | Beta Ads"
         description="Surfshark VPN on Finnish Twitch: 100,000 views bought and 119,041 completed views delivered across 14 creators. 1,281 clicks and 2,833 poll votes."
         canonical="/case-study/surfshark-finland"
         ogType="article"

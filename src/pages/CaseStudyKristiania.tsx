@@ -6,7 +6,7 @@ const CaseStudyKristiania: React.FC = () => {
   return (
     <>
       <SEO
-        title="Høyskolen Kristiania Case Study | Beta Ads"
+        title="Høyskolen Kristiania Twitch Case Study: ~600K Display Views | Beta Ads"
         description="Høyskolen Kristiania on Twitch: two parallel campaigns, ~600K display views, ~6,000 verified clicks across 31 Norwegian streamers over 5 weeks."
         canonical="/case-study/kristiania"
         ogType="article"

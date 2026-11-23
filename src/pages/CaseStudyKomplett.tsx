@@ -6,7 +6,7 @@ const CaseStudyKomplett: React.FC = () => {
   return (
     <>
       <SEO
-        title="Komplett Månedens Gaming Deal Case Study | Beta Ads"
+        title="Komplett Twitch Case Study: 151,278 Display Views | Beta Ads"
         description="Komplett's tactical retail campaign hit a 4.48% peak-day CTR across 34 Norwegian gaming streamers. 151,278 display views, 1,768 verified clicks in 17 days."
         canonical="/case-study/komplett"
         ogType="article"

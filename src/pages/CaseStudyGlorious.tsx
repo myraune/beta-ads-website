@@ -6,7 +6,7 @@ const CaseStudyGlorious: React.FC = () => {
   return (
     <>
       <SEO
-        title="Glorious Gaming Case Study | Beta Ads"
+        title="Glorious Gaming Twitch Case Study | Beta Ads"
         description="How Glorious used rich media overlays to promote the Model O3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden."
         canonical="/case-study/glorious"
         ogType="article"

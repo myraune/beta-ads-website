@@ -13,7 +13,7 @@ const CaseStudySamsungFold7: React.FC = () => {
   return (
     <>
       <SEO
-        title="Samsung Galaxy Z Fold7 Case Study | Beta Ads"
+        title="Samsung Z Fold7 Twitch Case Study: 300,054 Completed Views | Beta Ads"
         description="Samsung Galaxy Z Fold7 on Norwegian Twitch: 300,054 completed views across 28 Norwegian streamers. Zero adblock impact."
         canonical="/case-study/samsung-fold7"
         ogType="article"
