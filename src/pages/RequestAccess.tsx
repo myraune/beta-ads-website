@@ -2,12 +2,12 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { track } from "@vercel/analytics";
 import { SEO } from "@/components/SEO";
-import { supabase } from "@/integrations/supabase/client";
+import { submitLead } from "@/lib/submitLead";
 import "@/components/home-final/home-final.css";
 
 /* /login: where "Login > Brand or agency" lands. Logins are given out by hand,
-   so new agencies request access here (delivered like /demo, through
-   notify-demo-request). Clients who already have a login go straight on to the
+   so new agencies request access here (saved like /demo, through
+   api/creatives.ts with source "request-access"). Clients who already have a login go straight on to the
    LIVAD dashboard from the side card. Layout borrows the Opinari waitlist:
    one centred headline, a form card with tile pickers, a short side card. */
 
@@ -51,6 +51,7 @@ const Tiles: React.FC<{
 
 const RequestAccess: React.FC = () => {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
   const [buy, setBuy] = useState<string[]>(["Self-serve"]);
   const [dsp, setDsp] = useState<string[]>([]);
   const [markets, setMarkets] = useState<string[]>([]);
@@ -70,15 +71,16 @@ const RequestAccess: React.FC = () => {
     ].filter(Boolean);
     setState("sending");
     try {
-      const { error } = await supabase.functions.invoke("notify-demo-request", {
-        body: { name: s("name"), email: s("email"), company, message: lines.join("\n"), website: s("website") },
+      await submitLead({
+        source: "request-access", name: s("name"), email: s("email"), company, message: lines.join("\n"), website: s("website"),
+        role: s("role"), wants: buy.join(", "), dsp: buy.includes("Programmatic") ? dsp.join(", ") : "", markets: markets.join(", "),
       });
-      if (error) throw error;
       const payload = { path: "/login", buy: buy.join(","), role: s("role") };
       track("access_request_submit", payload);
       (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "access_request_submit", payload);
       setState("sent");
-    } catch {
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "");
       setState("error");
     }
   };
@@ -162,7 +164,7 @@ const RequestAccess: React.FC = () => {
                   <button type="submit" disabled={state === "sending"} className="mt-7 inline-flex items-center h-12 px-7 rounded-full bg-[#0F1012] text-white text-[15px] font-semibold disabled:opacity-60">
                     {state === "sending" ? "Sending..." : "Request access"}
                   </button>
-                  {state === "error" && <p className="mt-3 mb-0 text-sm text-[#E23A3C]">Something went wrong. Email sales@beta-ads.no instead.</p>}
+                  {state === "error" && <p role="alert" className="mt-3 mb-0 text-sm text-[#E23A3C]">{error || "Something went wrong. Email sales@beta-ads.no instead."}</p>}
                 </form>
               )}
 

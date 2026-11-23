@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { track } from "@vercel/analytics";
-import { supabase } from "@/integrations/supabase/client";
+import { submitLead } from "@/lib/submitLead";
 import {
   Form,
   FormControl,
@@ -74,6 +74,7 @@ const Demo: React.FC<DemoProps> = ({ t: tProp }) => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const honeypot = useRef<HTMLInputElement>(null);
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -93,14 +94,8 @@ const Demo: React.FC<DemoProps> = ({ t: tProp }) => {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
-      const { error } = await supabase.functions.invoke("notify-demo-request", { body: data });
-      if (error) throw error;
-      // Also keep it as a lead for /admin. Best-effort: the mail above already went out.
-      fetch("/api/creatives", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...data, source: "demo", referrer: document.referrer }),
-      }).catch(() => {});
+      // Saved as a lead for /admin and the CRM (api/creatives.ts); throws unless it was stored.
+      await submitLead({ ...data, source: "demo", website: honeypot.current?.value || "" });
       // Highest-intent conversion on the site. It is a form submit, not a link
       // click, so ConversionTracker's delegated listener never sees it - track
       // it explicitly so the SEO-test scoreboard counts real demo requests.
@@ -111,7 +106,7 @@ const Demo: React.FC<DemoProps> = ({ t: tProp }) => {
       form.reset();
     } catch (error) {
       console.error("Error submitting form:", error);
-      toast({ title: "Error", description: t.somethingWentWrong, variant: "destructive" });
+      toast({ title: "Error", description: error instanceof Error && error.message ? error.message : t.somethingWentWrong, variant: "destructive" });
     } finally {
       setIsSubmitting(false);
     }
@@ -247,6 +242,8 @@ const Demo: React.FC<DemoProps> = ({ t: tProp }) => {
               <h2 className="text-xl font-semibold tracking-tight m-0 mb-5">Send a message</h2>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                  {/* Honeypot, hidden from people and screen readers. */}
+                  <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   <div className="grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
                     <FormField control={form.control} name="name" render={({ field: f }) => (
                       <FormItem>

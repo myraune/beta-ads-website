@@ -8,9 +8,13 @@ import { adminFetch } from "./shared";
 
 export type Lead = { name?: string; email: string; company?: string; country?: string; at: string; referrer?: string; source?: string; message?: string };
 
-export const SOURCES = { "creative-library": "Library", "sponsorship-checker": "Checker", demo: "Demo" } as const;
+export const SOURCES = { "creative-library": "Library", "sponsorship-checker": "Checker", demo: "Demo", "request-access": "Login request", compare: "Compare" } as const;
 export type Source = keyof typeof SOURCES;
-export const sourceOf = (l: Lead): Source => (l.source && l.source in SOURCES ? (l.source as Source) : "creative-library");
+/** compare-<slug> (one per /compare page) is grouped as "compare". */
+export const sourceOf = (l: Lead): Source =>
+  l.source?.startsWith("compare-") ? "compare" : l.source && l.source in SOURCES ? (l.source as Source) : "creative-library";
+/** Forms where someone asked to be contacted, so the row gets a Reply link. */
+const isSales = (s: Source) => s === "demo" || s === "request-access" || s === "compare";
 
 /** A ready email Andreas sends himself (mailto opens his own mail app), never sent by the site. */
 const accessMail = (l: Lead) => {
@@ -71,11 +75,11 @@ const LeadsPanel: React.FC<{ leads: Lead[]; approved: string[]; setApproved: (a:
             <li key={l.at + l.email} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
               <span className="min-w-0">
                 <span className="block truncate">{l.name ? <>{l.name} · </> : null}<b className="font-medium">{l.email}</b>{l.company ? <span className="text-muted-foreground"> · {l.company}</span> : null}</span>
-                <span className="block text-muted-foreground tabular-nums text-xs mt-0.5">{SOURCES[s]} · {l.country ? `${l.country} · ` : ""}{new Date(l.at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
+                <span className="block text-muted-foreground tabular-nums text-xs mt-0.5">{SOURCES[s]}{s === "compare" ? ` (${l.source!.slice(8)})` : ""} · {l.country ? `${l.country} · ` : ""}{new Date(l.at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</span>
                 {l.message && <span className="block mt-1.5 text-[13px] whitespace-pre-line">{l.message}</span>}
               </span>
               <span className="shrink-0 flex items-center gap-2">
-                {s === "demo" && <a href={`mailto:${l.email}?subject=${encodeURIComponent("Re: your demo request")}`} className="h-8 px-3 inline-flex items-center rounded-lg border border-border text-xs font-semibold">Reply</a>}
+                {isSales(s) && <a href={`mailto:${l.email}?subject=${encodeURIComponent(s === "request-access" ? "Re: your Beta Ads login" : s === "compare" ? "Re: your campaign plan" : "Re: your demo request")}`} className="h-8 px-3 inline-flex items-center rounded-lg border border-border text-xs font-semibold">Reply</a>}
                 {isOk(l) ? (
                   <>
                     <a href={accessMail(l)} className="h-8 px-3 inline-flex items-center rounded-lg border border-border text-xs font-semibold">Email them</a>
