@@ -754,7 +754,7 @@ function loadStreamerProfiles() {
         handle: c.handle,
         locale: roundup.seoLocale,
         image: c.image || null,
-        title: creatorSeoTitle(c, roundup.noun),
+        title: creatorSeoTitle(c, roundup.seoLocale),
         description: creatorSeoDescription(c),
       });
     }

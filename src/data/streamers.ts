@@ -203,11 +203,42 @@ const SEO_TITLE_MAX = 60;
 const SEO_DESC_MAX = 155;
 const SEO_DESC_MIN = 120;
 
-type SeoCreator = Pick<CreatorProfile, "name" | "realName" | "meta" | "blurb" | "seoDescription">;
+type SeoCreator = Pick<CreatorProfile, "name" | "realName" | "meta" | "blurb" | "seoDescription" | "twitchStats">;
+type SeoLocale = (typeof MARKET_ROUNDUP)[MarketCode]["seoLocale"];
 
-export function creatorSeoTitle(c: SeoCreator, noun: string): string {
-  const full = `${c.name}${c.realName ? ` (${c.realName})` : ""} | ${noun} | Beta Ads`;
-  return full.length <= SEO_TITLE_MAX ? full : `${c.name} | ${noun} | Beta Ads`;
+// Most search clicks land on full-name queries ("yacine laghmari"), so the
+// title leads with the full name and gives a reason to click: who they are
+// and the Twitch follower count shown on the page.
+const SEO_WHO: Record<SeoLocale, { kind: string; followers: string }> = {
+  no: { kind: "norsk streamer", followers: "følgere" },
+  sv: { kind: "svensk streamer", followers: "följare" },
+  da: { kind: "dansk streamer", followers: "følgere" },
+  fi: { kind: "suomalainen striimaaja", followers: "seuraajaa" },
+};
+
+/** Rounded down so the title never claims more than the page shows: 2,8M · 188k · 7 800. */
+function compactFollowers(n: number): string {
+  if (n >= 1_000_000) return `${(Math.floor(n / 100_000) / 10).toString().replace(".", ",")}M`;
+  if (n >= 10_000) return `${Math.floor(n / 1000)}k`;
+  return (Math.floor(n / 100) * 100).toLocaleString("nb-NO");
+}
+
+export function creatorSeoTitle(c: SeoCreator, locale: SeoLocale): string {
+  const w = SEO_WHO[locale];
+  // A real name is worth leading with only when it is a full name ("Olivia" or "Lykke og Rasmus" is not).
+  const fullName = c.realName && /\S\s+\S/.test(c.realName) && !/\s(og|och)\s/.test(c.realName) ? c.realName : null;
+  const count = c.twitchStats?.followers ? `${compactFollowers(c.twitchStats.followers)} ${w.followers}` : null;
+  // Longest first. The channel name is often what people search ("mrsavage", "laeppa"),
+  // so "norsk streamer" is dropped before the channel name is.
+  const tails = count ? [`${w.kind}, ${count}`, count] : [w.kind];
+  const squash = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const heads = fullName
+    ? [squash(fullName) === squash(c.name) ? fullName : `${fullName} (${c.name})`, fullName]
+    : [c.name];
+  for (const head of heads)
+    for (const tail of tails)
+      for (const t of [`${head}: ${tail} | Beta Ads`, `${head}: ${tail}`]) if (t.length <= SEO_TITLE_MAX) return t;
+  return `${heads[heads.length - 1]}: ${w.kind}`;
 }
 
 function fitSentences(head: string, text: string): string {
