@@ -242,32 +242,32 @@ export const HomeFinal: React.FC = () => {
 
         {/* 3 PRODUCT: one full-width picture, then the screens behind tabs (light band) */}
         <div className="band band--light band--paper band--from-page">
-          <ThreadMarks spots={[[1.6, 6, .08], [46, 3, .12], [98.4, 9, .06], [1.6, 38, .1], [98.4, 44, .14], [1.6, 71, .05], [98.4, 79, .09], [1.6, 95, .07]]} />
+          <ThreadMarks spots={[[1.6, 16, .08], [98.4, 22, .06], [1.6, 38, .1], [98.4, 46, .12], [1.6, 60, .05], [98.4, 70, .09], [1.6, 82, .07], [98.4, 92, .1]]} />
           <EngineSection />
           <ShowSection />
         </div>
 
         {/* 3b VERIFICATION + BRAND SAFETY (dark band) */}
         <div className="band band--trust">
-          <ThreadMarks spots={[[30, 5, .1], [72, 4, .06], [98.4, 46, .12], [1.6, 74, .08]]} />
+          <ThreadMarks spots={[[98.4, 24, .1], [1.6, 40, .06], [98.4, 62, .12], [1.6, 80, .08]]} />
           <TrustSection />
         </div>
 
         {/* 4 CAMPAIGNS: masonry wall of real frames and recap loops (light band) */}
         <div className="band band--light band--paper band--from-dark">
-          <ThreadMarks spots={[[1.6, 10, .1], [96, 5, .07], [98.4, 55, .12], [1.6, 82, .06], [48, 4, .09]]} />
+          <ThreadMarks spots={[[1.6, 28, .1], [98.4, 36, .07], [1.6, 58, .12], [98.4, 74, .06], [1.6, 90, .09]]} />
           <GallerySection />
         </div>
 
         {/* 4' NETWORK: Streamer Explorer total, campaign markets, categories */}
         <div className="band band--dark band--ink band--from-paper">
-          <ThreadMarks spots={[[1.6, 8, .1], [70, 4, .08], [98.4, 88, .12], [1.6, 70, .07]]} />
+          <ThreadMarks spots={[[1.6, 30, .1], [98.4, 44, .08], [1.6, 66, .12], [98.4, 86, .07]]} />
           <NetworkSection />
         </div>
 
         {/* 5-7: billing, questions and the closing call to action side by side on wide screens */}
         <div className="band band--light band--sand band--from-dark">
-        <ThreadMarks spots={[[96, 8, .08], [1.6, 80, .1], [60, 95, .06], [34, 6, .1]]} />
+        <ThreadMarks spots={[[98.4, 30, .08], [1.6, 46, .1], [98.4, 66, .06], [1.6, 86, .1]]} />
         <div className="trio">
         {/* 5 BILLING */}
         <section className="sec" id="billing" aria-label="Billing and price">

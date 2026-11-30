@@ -41,6 +41,8 @@
   .bf.bf--home .hp-stage{max-width:min(1640px,100%);padding:0 var(--gut)}
   .bf.bf--home .logos{max-width:none;padding:56px var(--gut) 0}
   .bf.bf--home .lg{padding:0}
+  .bf.bf--home .foot{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+  .bf.bf--home .foot__top{padding-left:0;padding-right:0}
 }
 
 /* ---------- Engine ---------- */

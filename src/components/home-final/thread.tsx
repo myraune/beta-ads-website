@@ -16,7 +16,7 @@ type Spot = [number, number, number];
 export const ThreadMarks: React.FC<{ spots: Spot[] }> = ({ spots }) => (
   <div className="thread" aria-hidden="true">
     {spots.map(([x, y, d], i) => (
-      <span className={`tm ok${x > 3 && x < 97 ? " tm--mid" : ""}`} key={i} style={{ left: `${x}%`, top: `${y}%` }} data-d={d}>
+      <span className={`tm ok${x > 3 && x < 97 ? " tm--mid" : ""}`} key={i} style={{ left: `${x}%`, top: `max(${y}%, 300px)` }} data-d={d}>
         <svg viewBox="0 0 12 12"><path className="tm__q" d="M4.4 4.4a1.7 1.7 0 1 1 2.5 1.5c-.6.3-.9.7-.9 1.3M6 8.9v.1" /><path className="tm__v" d="m3.2 6.2 1.9 1.9 3.8-4.1" /></svg>
       </span>
     ))}
@@ -45,7 +45,7 @@ export function startThread(root: HTMLElement, level: MotionLevel): () => void {
       const ok = top < vh * 0.55;
       m.classList.toggle("ok", ok);
       if (!ok) open++;
-      if (drift) m.style.transform = `translate3d(0,${((top - vh / 2) * -Number(m.dataset.d)).toFixed(1)}px,0)`;
+      if (drift) m.style.transform = `translate3d(0,${Math.max(-36, Math.min(36, (top - vh / 2) * -Number(m.dataset.d) * 0.4)).toFixed(1)}px,0)`;
     });
     if (num && label && open !== last) {
       last = open;
