@@ -43,7 +43,7 @@ export const TrustSection: React.FC = () => {
         <div className="trust__grid">
           <figure className="det" role="img" aria-label="A frame from a Norwegian Samsung Galaxy S25 stream: the overlay is found and verified, the streamer says he switched to the S25 and the camera is insane, rated no risk.">
             <div className="det__frame">
-              <img src="/home/samsung-s25-stream-a.webp" alt="" width={960} height={540} loading="lazy" decoding="async" />
+              <img src="/home/samsung-s25-stream-a-1280.webp" alt="" width={1280} height={720} loading="lazy" decoding="async" />
               <span className="det__scan" />
               <span className="det__hit"><i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" /><em>Overlay found · 0:14</em></span>
               <span className="det__state" />
