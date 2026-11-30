@@ -54,15 +54,15 @@ const MarketsSection: React.FC<MarketsSectionProps> = ({ marketsRef, marketsVisi
 
       <div
         ref={marketsRef}
-        className={`max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32 transition-all duration-1000 ease-out ${
+        className={`max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-32 transition-all duration-1000 ease-out ${
           marketsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left - text */}
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-4 font-light">
-              Our Markets
+            <p className="text-sm font-semibold tracking-tight text-[#E8394A] mb-4">
+              Our markets
             </p>
             <h2
               className="text-3xl lg:text-4xl font-light tracking-tight text-foreground mb-6"

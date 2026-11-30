@@ -92,35 +92,35 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
       <section className="relative">
         <div
           ref={heroRef}
-          className={`max-w-7xl mx-auto px-6 lg:px-12 pt-32 lg:pt-44 pb-20 lg:pb-28 transition-all duration-1000 ease-out ${
+          className={`max-w-7xl mx-auto px-6 lg:px-12 pt-24 lg:pt-44 pb-14 lg:pb-28 transition-all duration-1000 ease-out ${
             heroVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-8'
           }`}
         >
-          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-6 font-semibold">
+          <p className="text-sm tracking-tight text-[#E8394A] mb-6 font-semibold">
             About
           </p>
           <h1
-            className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tight text-foreground mb-10 max-w-4xl"
+            className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.04] tracking-tight text-foreground mb-6 lg:mb-10 max-w-4xl"
           >
             Ads that feel like content,
             <br className="hidden md:block" /> <span className="hl">not interruption.</span>
           </h1>
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 lg:gap-16 max-w-5xl">
-            <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
+            <p className="text-base lg:text-xl text-muted-foreground leading-relaxed">
               Beta Ads is a native advertising platform for live streaming.
               We place sponsored overlays inside Twitch, Kick and YouTube
               streams across the Nordics, so brands reach audiences that
               other media formats can't.
             </p>
-            <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
+            <p className="text-base lg:text-xl text-muted-foreground leading-relaxed">
               Brands get verified reach. Streamers get paid to keep making
               what their audience already tunes in for. Viewers get ads
               that respect their attention - and that survive ad-block.
             </p>
           </div>
-          <div className="mt-12 flex items-center gap-5">
+          <div className="mt-8 lg:mt-12 flex items-center gap-5">
             <a
               href="https://calendar.app.google/coW5NLQJtLxfRer19"
               target="_blank"
@@ -141,9 +141,9 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
 
       {/* ── Mascot ── */}
       <section className="relative">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-16 lg:pb-24">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pb-12 lg:pb-24">
           <div className="rounded-3xl overflow-hidden border border-border bg-card grid md:grid-cols-2 items-stretch">
-            <div className="relative min-h-[320px] overflow-hidden bg-muted">
+            <div className="relative min-h-[220px] md:min-h-[320px] overflow-hidden bg-muted">
               <img
                 src="/lovable-uploads/beta-mascot-cut-pointing.webp"
                 alt="Beta, the Beta Ads mascot"
@@ -153,9 +153,9 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
                 loading="lazy"
               />
             </div>
-            <div className="p-10 md:p-14 flex flex-col justify-center">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-3 font-semibold">Meet Beta</span>
-              <p className="text-foreground text-xl md:text-2xl font-light leading-relaxed max-w-md">
+            <div className="p-7 md:p-14 flex flex-col justify-center">
+              <span className="text-sm tracking-tight text-[#E8394A] mb-3 font-semibold">Meet Beta</span>
+              <p className="text-foreground text-lg md:text-2xl leading-relaxed max-w-md">
                 Our mascot, and the friendly face of native advertising that streamers and viewers actually welcome.
               </p>
             </div>
@@ -167,15 +167,15 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
       <section className="relative border-t border-foreground/[0.06]">
         <div
           ref={storyRef}
-          className={`max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32 transition-all duration-1000 ease-out ${
+          className={`max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-32 transition-all duration-1000 ease-out ${
             storyVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-8'
           }`}
         >
-          <div className="grid lg:grid-cols-[minmax(0,360px)_1fr] gap-12 lg:gap-24 items-start">
+          <div className="grid lg:grid-cols-[minmax(0,360px)_1fr] gap-6 lg:gap-24 items-start">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 font-semibold">
+              <p className="text-sm tracking-tight text-[#E8394A] mb-4 font-semibold">
                 Why we exist
               </p>
               <h2
@@ -221,17 +221,17 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
       <section className="relative border-t border-foreground/[0.06]">
         <div
           ref={principlesRef}
-          className={`max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32 transition-all duration-1000 ease-out ${
+          className={`max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-32 transition-all duration-1000 ease-out ${
             principlesVisible
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 translate-y-8'
           }`}
         >
-          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 font-semibold">
+          <p className="text-sm tracking-tight text-[#E8394A] mb-4 font-semibold">
             How we work
           </p>
           <h2
-            className="text-3xl lg:text-4xl font-light tracking-tight text-foreground mb-14 max-w-2xl"
+            className="text-3xl lg:text-4xl font-light tracking-tight text-foreground mb-10 lg:mb-14 max-w-2xl"
           >
             Three principles, in order of priority
           </h2>
@@ -239,7 +239,7 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
             {principles.map((p, i) => (
               <div
                 key={p.title}
-                className="flex gap-8 pb-10 border-b border-foreground/[0.06] last:border-b-0 last:pb-0"
+                className="flex gap-5 lg:gap-8 pb-8 lg:pb-10 border-b border-foreground/[0.06] last:border-b-0 last:pb-0"
               >
                 <div
                   className="text-3xl lg:text-4xl font-light text-head-light tabular-nums shrink-0 w-12 pt-1 tracking-tight"
@@ -264,9 +264,9 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
       <section className="relative border-t border-foreground/[0.06]">
         <div
           ref={locRef}
-          className="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32"
+          className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-32"
         >
-          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 font-semibold">
+          <p className="text-sm tracking-tight text-[#E8394A] mb-4 font-semibold">
             Where we are
           </p>
           <h2
@@ -292,7 +292,7 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
             </div>
             <div className="flex items-baseline justify-between mt-4">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Headquarters
                 </p>
                 <p className="text-xl text-foreground mt-0.5">
@@ -311,10 +311,10 @@ const AboutUs: React.FC<AboutUsProps> = ({ t }) => {
 
       {/* ── Final CTA ── */}
       <section className="relative border-t border-foreground/[0.06]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-32">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-2xl">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 font-semibold">
+              <p className="text-sm tracking-tight text-[#E8394A] mb-4 font-semibold">
                 Start a campaign
               </p>
               <h2
