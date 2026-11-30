@@ -27,12 +27,31 @@
   .bf .nav__burger{margin-right:-4px}
 }
 
-/* ---- footer grid with the Nordics column ---- */
-@media (min-width:1101px){
-  .bf .foot__cols{grid-template-columns:repeat(6,minmax(0,1fr))}
+/* ---- footer: brand + demo, four groups, one line of platform and market pages ---- */
+.bf .foot .foot__cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bf .foot__cols details>summary{list-style:none;cursor:default}
+.bf .foot__cols details>summary::-webkit-details-marker{display:none}
+.bf .foot__cols details>summary h4{margin:0}
+.bf .foot__cols details>a{display:block}
+.bf .foot__cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:22px}
+.bf .foot__btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--canvas)!important;font-weight:600;font-size:13.5px}
+.bf .foot__cta a:not(.foot__btn){color:var(--ink-2)}
+.bf .foot__markets{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:20px 34px;border-top:1px solid var(--line);font-size:13px}
+.bf .foot__markets span{color:var(--ink-2);font-weight:600;margin-right:6px}
+.bf .foot__markets a{color:var(--ink-3)}
+.bf .foot__markets a:hover{color:var(--ink)}
+@media (max-width:1100px){
+  .bf .foot .foot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (min-width:761px) and (max-width:1100px){
-  .bf .foot__cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){
+  .bf .foot .foot__cols{grid-template-columns:1fr;gap:0}
+  .bf .foot__cols details{border-top:1px solid var(--line)}
+  .bf .foot__cols details>summary{display:flex;justify-content:space-between;align-items:center;padding:16px 0;cursor:pointer}
+  .bf .foot__cols details>summary:after{content:"+";font-size:18px;color:var(--ink-3)}
+  .bf .foot__cols details[open]>summary:after{content:"−"}
+  .bf .foot__cols details>a{padding:7px 0}
+  .bf .foot__cols details[open]{padding-bottom:12px}
+  .bf .foot__markets{padding:20px 0;gap:6px 14px}
 }
 
 /* ---- chrome on routes other than "/" (Layout wraps nav and footer in .bf) ---- */

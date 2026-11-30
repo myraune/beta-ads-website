@@ -1,5 +1,6 @@
+import { Chapter } from "./Chapter";
 import React, { useEffect, useRef, useState } from "react";
-import { Arrow } from "./FinalChrome";
+import { A, Arrow } from "./FinalChrome";
 import { useNearViewport } from "./lazyMedia";
 
 /* "Network" section: creators per market on a world map, and what they stream.
@@ -98,8 +99,16 @@ export const NetworkSection: React.FC = () => {
   return (
     <section className="sec net" id="network" aria-label="Creator network">
       <div className="net__in dui" ref={ref}>
-        <h2><b>A network of 75,000 creators</b></h2>
-        <p className="net__sub">Broadcasting across Twitch, YouTube Live, Kick and TikTok.</p>
+        <header className="wide-h">
+          <div>
+            <Chapter n="02" t="Streamers" />
+            <h2><b>A network of 75,000 creators</b> <span>across Twitch, YouTube Live, Kick and TikTok.</span></h2>
+          </div>
+          <div>
+            <p className="net__sub">Pick by market, platform, category and language. You approve every name before the campaign goes live.</p>
+            <A className="pbtn" href="/streamer-explorer">See it in the platform <Arrow /></A>
+          </div>
+        </header>
         <div className="net__grid">
           <div className="net__map" onMouseLeave={() => setPick(null)}>
             {map ? (

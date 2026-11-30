@@ -1,5 +1,6 @@
 import React from "react";
 import { A, Arrow } from "./FinalChrome";
+import { Chapter } from "./Chapter";
 import { NearImg, PosterVideo } from "./lazyMedia";
 
 /* Campaigns as one calm grid: four across, every tile the same 16:9 frame
@@ -21,7 +22,7 @@ const TILES: Tile[] = [
   { to: "/case-study/samsung-fold7", b: "Samsung Z Fold7", n: "Recap film", vid: "/home/gal-fold7" },
   { to: "/case-study/nki", b: "NKI", n: "Recap film", vid: "/home/gal-nki" },
   { to: "/case-study/gokstad", b: "Gokstad Akademiet", n: "Recap film", vid: "/home/gal-gokstad" },
-  { to: "/case-study/kristiania", b: "Høyskolen Kristiania", n: "Recap film", vid: "/home/gal-kristiania" },
+  { to: "/case-study/surfshark-finland", b: "Surfshark Finland", n: "2,833 poll answers", vid: "/videos/home-recap-surfshark-finland" },
   { to: "/twitch-sponsorship-checker", b: "Sponsorship checker", n: "Free tool", tool: true },
 ];
 
@@ -37,10 +38,13 @@ const Media: React.FC<{ t: Tile }> = ({ t }) =>
 export const GallerySection: React.FC = () => (
   <section className="gal" id="samsung" aria-label="Case studies">
     <header className="wide-h">
-      <h2><b>Campaigns</b> <span>that ran.</span></h2>
+      <div>
+        <Chapter n="05" t="Results" />
+        <h2><b>Campaigns</b> <span>that ran.</span></h2>
+      </div>
       <div>
         <p>Real overlays on real streams. Open any of them for the numbers, the streamers and the full recap film.</p>
-        <A className="qlink" href="/case-studies">All case studies <Arrow /></A>
+        <A className="pbtn" href="/case-studies">All case studies <Arrow /></A>
       </div>
     </header>
     <div className="gal__grid">

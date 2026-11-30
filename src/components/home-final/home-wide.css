@@ -10,6 +10,14 @@
 @media (min-width:761px){.bf.bf--home{--gut:32px}}
 @media (min-width:1101px){.bf.bf--home{--gut:clamp(40px,3.4vw,88px)}}
 
+/* The homepage has one fixed look (dark hero and chrome, then the bands), so
+   it ignores the site's light/dark switch and hides it. */
+.bf.bf--home{color-scheme:dark;--canvas:#08080A; --surface:#0E0F12; --surface-2:#0C0D10; --surface-3:#0B0C0F; --sunk:#16171B; --chrome:#0B0C0F; --ink:#F6F6F6; --ink-2:#C3C6CC; --ink-3:#8A8F98; --ink-4:#5D616B; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.05); --card-line:rgba(255,255,255,.075); --edge:rgba(255,255,255,.14); --head-b:#F6F6F6; --head-l:#8A8F98; --head-l2:#8A8F98; --num:#F6F6F6; --sw:#E23A3C; --sw-ink:#FF7A80; --sw-tint:rgba(226,58,60,.14); --sw-line:rgba(226,58,60,.3); --on-ink:#08080A; --btn-h:#FFFFFF; --ctrl:rgba(255,255,255,.16); --tog-off:#3A3D44; --mono-bg:#1A1B20; --scene:#060607; --scene-dash:rgba(255,255,255,.12); --logo-filter:brightness(0) invert(1); --logo-op:.5; --nav-bg:rgba(8,8,10,.82); --cb-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.4' fill='none' stroke='%2308080a' stroke-width='1.6'/%3E%3C/svg%3E"); --shadow-sm:none; --shadow-mini:inset 0 1px 0 rgba(255,255,255,.04),0 24px 48px -24px rgba(0,0,0,.7); --shadow-panel:inset 0 1px 0 rgba(255,255,255,.06),0 -20px 70px -30px rgba(220,226,240,.12),0 40px 120px rgba(0,0,0,.6); --shadow-win:inset 0 1px 0 rgba(255,255,255,.06),0 -20px 70px -30px rgba(220,226,240,.12),0 40px 120px rgba(0,0,0,.6); --toplight:radial-gradient(42% 50% at 50% 62%,rgba(220,226,240,.10),rgba(255,255,255,0) 72%); --wash:none; --hover:rgba(255,255,255,.06);;color:var(--ink);background:var(--canvas)}
+.bf.bf--home .theme{visibility:hidden;pointer-events:none}
+.bf.bf--home .for-light{display:none!important}
+.bf.bf--home .for-dark{display:revert!important}
+.bf.bf--home .dui .for-dark{display:revert!important}
+
 /* Light and dark tokens per band, whatever the site theme is. */
 .bf .band--light{color-scheme:light;--canvas:#FBFBFA; --surface:#FFFFFF; --surface-2:#FCFCFB; --surface-3:#FAFAF9; --sunk:#F5F5F3; --chrome:#F3F3F1; --ink:#0F1012; --ink-2:#4B5059; --ink-3:#6B7079; --ink-4:#B4B8BF; --line:#E8E8E6; --line-2:#EFEFED; --card-line:#E8E8E6; --edge:#E8E8E6; --head-b:#0F1012; --head-l:#868B94; --head-l2:#868B94; --num:#0F1012; --sw:#E8394A; --sw-ink:#C8243A; --sw-tint:#FDEEEF; --sw-line:#F8D3D8; --on-ink:#FFFFFF; --btn-h:#2A2C31; --ctrl:#CFD1D4; --tog-off:#DADAD7; --mono-bg:#F0F0EE; --scene:#EFEFEC; --scene-dash:#CFCFCB; --logo-filter:brightness(0); --logo-op:.82; --nav-bg:rgba(251,251,250,.86); --cb-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.4' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E"); --shadow-sm:0 1px 2px rgba(15,16,18,.03); --shadow-mini:0 1px 2px rgba(15,16,18,.03),0 16px 32px -24px rgba(15,16,18,.14); --shadow-panel:0 1px 2px rgba(15,16,18,.03),0 24px 48px -28px rgba(15,16,18,.12); --shadow-win:0 0 0 1px rgba(15,16,18,.06),0 1px 2px rgba(15,16,18,.04),0 12px 24px -8px rgba(15,16,18,.08),0 40px 80px -24px rgba(15,16,18,.14); --toplight:radial-gradient(46% 50% at 50% 62%,rgba(15,16,18,.035),rgba(15,16,18,0) 72%); --wash:linear-gradient(180deg,rgba(251,251,250,0) 0%,rgba(244,238,234,.55) 55%,rgba(251,251,250,0) 100%); --hover:rgba(15,16,18,.05); --r-sm:6px;--r:10px;--r-lg:14px;}
 .bf .band--dark{color-scheme:dark;--canvas:#08080A; --surface:#0E0F12; --surface-2:#0C0D10; --surface-3:#0B0C0F; --sunk:#16171B; --chrome:#0B0C0F; --ink:#F6F6F6; --ink-2:#C3C6CC; --ink-3:#8A8F98; --ink-4:#5D616B; --line:rgba(255,255,255,.075); --line-2:rgba(255,255,255,.05); --card-line:rgba(255,255,255,.075); --edge:rgba(255,255,255,.14); --head-b:#F6F6F6; --head-l:#8A8F98; --head-l2:#8A8F98; --num:#F6F6F6; --sw:#E23A3C; --sw-ink:#FF7A80; --sw-tint:rgba(226,58,60,.14); --sw-line:rgba(226,58,60,.3); --on-ink:#08080A; --btn-h:#FFFFFF; --ctrl:rgba(255,255,255,.16); --tog-off:#3A3D44; --mono-bg:#1A1B20; --scene:#060607; --scene-dash:rgba(255,255,255,.12); --logo-filter:brightness(0) invert(1); --logo-op:.5; --nav-bg:rgba(8,8,10,.82); --cb-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.4' fill='none' stroke='%2308080a' stroke-width='1.6'/%3E%3C/svg%3E"); --shadow-sm:none; --shadow-mini:inset 0 1px 0 rgba(255,255,255,.04),0 24px 48px -24px rgba(0,0,0,.7); --shadow-panel:inset 0 1px 0 rgba(255,255,255,.06),0 -20px 70px -30px rgba(220,226,240,.12),0 40px 120px rgba(0,0,0,.6); --shadow-win:inset 0 1px 0 rgba(255,255,255,.06),0 -20px 70px -30px rgba(220,226,240,.12),0 40px 120px rgba(0,0,0,.6); --toplight:radial-gradient(42% 50% at 50% 62%,rgba(220,226,240,.10),rgba(255,255,255,0) 72%); --wash:none; --hover:rgba(255,255,255,.06);}
@@ -19,7 +27,7 @@
 .bf .band--paper{background:var(--paper) radial-gradient(rgba(15,16,18,.085) 1px,transparent 1.3px) 0 0/24px 24px}
 .bf .band--sand{background:var(--sand)}
 .bf .band--ink,.bf .band--trust{background:var(--ink-bg);color:#F2F2F2}
-.bf .band:before{content:"";position:absolute;left:0;right:0;top:0;height:240px;pointer-events:none;z-index:0;background:linear-gradient(to bottom,var(--from,transparent),transparent)}
+.bf .band:before{content:"";position:absolute;left:0;right:0;top:0;height:160px;pointer-events:none;z-index:0;background:linear-gradient(to bottom,var(--from,transparent),transparent)}
 .bf .band--from-page{--from:var(--page);padding-top:170px}
 .bf .band--from-dark{--from:var(--ink-bg);padding-top:180px}
 .bf .band--from-paper,.bf .band--trust{--from:var(--paper);padding-top:180px}
@@ -30,7 +38,7 @@
 .bf .wide-h h2{font-size:clamp(40px,3.6vw,64px);line-height:1.04;letter-spacing:-.045em}
 .bf .wide-h h2 b{display:block;font-weight:700;color:var(--head-b)}
 .bf .wide-h h2 span{display:block;font-weight:300;color:var(--head-l)}
-.bf .wide-h>div{justify-self:end;max-width:440px}
+.bf .wide-h>div:last-child{justify-self:end;max-width:440px}
 .bf .wide-h p{font-size:16.5px;line-height:1.55;color:var(--ink-2);font-weight:500}
 .bf .wide-h .qlinks,.bf .wide-h>div>.qlink{margin-top:16px}
 .bf .wide-h .qlinks{display:flex;gap:20px;flex-wrap:wrap}
@@ -43,6 +51,7 @@
   .bf.bf--home .lg{padding:0}
   .bf.bf--home .foot{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
   .bf.bf--home .foot__top{padding-left:0;padding-right:0}
+  .bf.bf--home .foot__markets{padding-left:0;padding-right:0}
 }
 
 /* ---------- Engine ---------- */
@@ -61,7 +70,9 @@
 .bf .eng__line{position:absolute;left:0;right:0;top:32px;border-top:1.5px dotted var(--ink-4)}
 .bf .eng__step{position:relative;padding-top:19px}
 .bf .eng__dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-style:normal;font-size:12px;font-weight:700;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
-.bf .eng__step>b{display:block;margin-top:20px;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.bf .eng__t{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.bf .eng__t svg{opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.bf .eng__t:hover svg{opacity:1;transform:none}
 .bf .eng__step>span{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--ink-3);font-weight:500}
 .bf .eng__step ul{margin-top:16px}
 .bf .eng__step li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);font-weight:500}
@@ -91,7 +102,7 @@
 .bf .prod{padding:0 var(--gut) 130px}
 /* The panel stops at 1120px: its stream art is 960px wide and goes soft when
    stretched further. Extra width goes to the tab column. */
-.bf .prod__grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1120px);gap:72px;margin-top:64px;align-items:start}
+.bf .prod__grid{display:grid;grid-template-columns:minmax(280px,440px) minmax(0,1120px);justify-content:space-between;gap:72px;margin-top:64px;align-items:start}
 .bf .prod__tab{position:relative;border-top:1px solid var(--line)}
 .bf .prod__tab:last-child{border-bottom:1px solid var(--line)}
 .bf .prod__tab button{position:relative;display:block;width:100%;text-align:left;padding:20px 0;font:inherit;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink-3);background:none;border:0;cursor:pointer}
@@ -111,11 +122,11 @@
 @keyframes prodBar{from{width:0}to{width:100%}}
 
 /* ---------- Verification band ---------- */
-.bf .band--trust .trust{margin-top:0;background:transparent}
-.bf .band--trust .trust__in{max-width:none;padding:0 var(--gut) 120px}
-.bf .band--trust .trust h2{font-size:clamp(40px,3.6vw,64px)}
+.bf .band--trust .trust,.bf .band--ink .trust{margin-top:0;background:transparent}
+.bf .band--trust .trust__in,.bf .band--ink .trust__in{max-width:none;padding:0 var(--gut) 140px}
+.bf .band--trust .trust h2,.bf .band--ink .trust h2{font-size:clamp(40px,3.6vw,64px)}
 /* Same for the frame: the still is 960px wide, so it stops at 1120px. */
-@media (min-width:1101px){.bf .band--trust .trust__grid{grid-template-columns:minmax(0,1120px) minmax(320px,1fr)}}
+@media (min-width:1101px){.bf .band--ink .trust__grid,.bf .band--trust .trust__grid{grid-template-columns:minmax(0,1120px) minmax(320px,1fr)}}
 
 /* ---------- Campaign grid ---------- */
 .bf .gal{padding:0 var(--gut) 110px}
@@ -193,7 +204,7 @@
 }
 @media (max-width:1100px){
   .bf .wide-h{grid-template-columns:1fr;gap:20px}
-  .bf .wide-h>div{justify-self:start}
+  .bf .wide-h>div:last-child{justify-self:start}
   /* What you bring and where it plays side by side, the four steps under them */
   .bf .eng__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:56px}
   .bf .eng__grid>.eng__col:first-child{grid-column:1;grid-row:1}
@@ -208,6 +219,7 @@
   .bf .band--from-page,.bf .band--from-dark,.bf .band--from-paper,.bf .band--trust{padding-top:140px}
   .bf .band--trust .trust__in{padding:0 var(--gut) 110px}
   .bf .tm--mid{display:none}
+  .bf .band:before{height:120px}
 }
 @media (max-width:760px){
   .bf .eng__grid{grid-template-columns:1fr;gap:32px}
@@ -224,4 +236,83 @@
   .bf .tm{display:none}
   .bf .tcount{left:16px;right:auto;bottom:16px}
   .bf .band--from-page,.bf .band--from-dark,.bf .band--from-paper,.bf .band--trust{padding-top:110px}
+  .bf .band:before{height:90px}
 }
+
+/* ---------- The red thread: chapter marks, the chapter bar, platform buttons ---------- */
+.bf .chap{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.bf .band--ink .chap{color:#F2F2F2}
+.bf .chap i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sw);color:#fff;font-style:normal;font-size:12px;font-weight:700}
+.bf .wide-h h2 span{display:block}
+.bf .band--ink .wide-h h2 b{color:#fff}
+.bf .band--ink .wide-h h2 span{color:#8E9097}
+.bf .band--ink .wide-h p{color:#A6A8AE}
+
+.bf .pbtn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--canvas);font-size:14.5px;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:background .2s}
+.bf .pbtn:hover{background:var(--sw);color:#fff}
+.bf .band--ink .pbtn{background:#fff;color:#0B0C0E}
+.bf .band--ink .pbtn:hover{background:var(--sw);color:#fff}
+.bf .qlinks .pbtn{margin-top:0}
+.bf .qlinks{align-items:center}
+
+.bf .cnav{position:sticky;top:64px;z-index:19;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bf .cnav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:46px;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none}
+.bf .cnav__in::-webkit-scrollbar{display:none}
+.bf .cnav ol{display:flex;align-items:center;gap:28px;margin:0;padding:0;list-style:none}
+.bf .cnav a{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--ink-3);text-decoration:none;transition:color .2s}
+.bf .cnav a:hover,.bf .cnav a.on{color:var(--ink)}
+.bf .cnav ol i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--ink-4);font-style:normal;font-size:10.5px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.bf .cnav a.done i{border-color:var(--ink-3);color:var(--ink-2)}
+.bf .cnav a.on i{background:var(--sw);border-color:var(--sw);color:#fff}
+.bf .cnav__end{color:var(--ink-2)!important}
+.bf .cnav__fill{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sw);transform:scaleX(0);transform-origin:0 50%}
+
+/* ---------- 01 Formats ---------- */
+.bf .fmt{padding:0 var(--gut) 150px}
+.bf .fmt__grid{display:grid;grid-template-columns:minmax(260px,440px) minmax(0,1120px);justify-content:space-between;gap:72px;margin-top:64px;align-items:start}
+.bf .fmt__list{display:grid;border-top:1px solid var(--line)}
+.bf .fmt__list button{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--ink-3);text-align:left;cursor:pointer}
+.bf .fmt__list button:hover,.bf .fmt__list button.on{color:var(--ink)}
+.bf .fmt__list em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink-4);font-variant-numeric:tabular-nums}
+.bf .fmt__list button.on em{color:var(--sw)}
+.bf .fmt__list small{margin-left:auto;font-size:11px;font-weight:700;color:#fff;background:var(--sw);padding:3px 7px;border-radius:5px}
+.bf .fmt__bar{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.bf .fmt__bar i{display:block;height:100%;width:0;background:var(--ink)}
+.bf .fmt__list button.on .fmt__bar i{width:48px}
+@media (prefers-reduced-motion:no-preference){.bf .fmt.ticking .fmt__list button.on .fmt__bar i{animation:prodBar 7s linear forwards}}
+.bf .fmt__pane[hidden]{display:none}
+.bf .fmt__head{display:flex;align-items:center;gap:14px}
+.bf .fmt__head b{font-size:28px;font-weight:700;letter-spacing:-.03em}
+.bf .fmt__fun{font-size:12px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+.bf .fmt__d{margin-top:10px;max-width:640px;font-size:16px;line-height:1.55;color:var(--ink-3);font-weight:500}
+.bf .fmt__media{position:relative;margin:24px 0 0;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0B0C0E;box-shadow:0 1px 2px rgba(15,16,18,.06),0 30px 60px -34px rgba(15,16,18,.45)}
+.bf .fmt__media>video,.bf .fmt__media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf .fmt__media figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:600;color:#fff;background:rgba(8,8,10,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:5px 9px;border-radius:6px}
+.bf .fmt__facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0 0}
+.bf .fmt__facts>div{border-top:1px solid var(--line);padding-top:12px}
+.bf .fmt__facts dt{font-size:12.5px;font-weight:600;color:var(--sw-ink)}
+.bf .fmt__facts dd{margin:6px 0 0;font-size:15px;font-weight:500;color:var(--ink)}
+.bf .fmt__facts dd+dd{margin-top:2px;color:var(--ink-3)}
+
+/* Network now opens the dark band, verification follows it */
+.bf .band--ink .net .wide-h{margin-bottom:8px}
+.bf .band--ink .net__sub{margin-top:0}
+
+@media (max-width:1100px){
+  .bf .fmt__grid{grid-template-columns:1fr;gap:24px}
+  .bf .fmt__list{display:flex;overflow-x:auto;gap:8px;border-top:0;scrollbar-width:none}
+  .bf .fmt__list::-webkit-scrollbar{display:none}
+  .bf .fmt__list button{flex:none;width:auto;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+  .bf .fmt__list button.on{border-color:var(--ink);background:var(--ink);color:var(--canvas)}
+  .bf .fmt__list button.on em{color:inherit}
+  .bf .fmt__bar{display:none}
+  .bf .fmt__list small{margin-left:0}
+}
+@media (max-width:760px){
+  .bf .fmt{padding-bottom:110px}
+  .bf .fmt__head b{font-size:22px}
+  .bf .fmt__facts{grid-template-columns:1fr;gap:14px}
+  .bf .cnav ol{gap:20px}
+  .bf .cnav__end{display:none}
+}
+.bf #how,.bf #formats,.bf #network,.bf #verification,.bf #tour,.bf #samsung,.bf #billing{scroll-margin-top:124px}

@@ -434,42 +434,64 @@ export const FinalNav: React.FC = () => {
   );
 };
 
+/* Four short groups people look for, then every platform and market page on
+   one compact line (they matter for search, not for scanning). On phones the
+   groups fold shut so the footer is not a 40-link wall; the prerendered HTML
+   has them open. */
 const FOOT_COLS: { h: string; links: [string, string][] }[] = [
-  { h: "Product", links: [["Campaign builder", "/campaign-builder"], ["Virtual product placement", "/virtual-product-placement"], ["Streamer Explorer", "/streamer-explorer"], ["Sponsor checker", "/twitch-sponsorship-checker"], ["Pricing", "/pricing"], ["Setup verification", "/campaign-compliance"], ["Brand safety", "/brand-safety"], ["Chat tracking", "/livestream-chat-engagement"], ["Reporting", "/reporting"], ["Programmatic", "/programmatic"]] },
-  { h: "Platforms", links: [["Twitch", "/twitch-advertising"], ["YouTube", "/youtube-advertising"], ["Kick", "/kick-advertising"], ["TikTok LIVE", "/tiktok-live-advertising"], ["Kick pricing", "/kick-advertising-cost"], ["Nordics", "/nordic-livestream-advertising"]] },
+  { h: "Platform", links: [["Campaign builder", "/campaign-builder"], ["Virtual product placement", "/virtual-product-placement"], ["Streamer Explorer", "/streamer-explorer"], ["Setup verification", "/campaign-compliance"], ["Brand safety", "/brand-safety"], ["Chat tracking", "/livestream-chat-engagement"], ["Reporting", "/reporting"], ["Programmatic", "/programmatic"]] },
   { h: "Customers", links: [["Case studies", "/case-studies"], ["Creative library", "/creative-library"], ["Samsung", "/case-study/samsung"], ["Kristiania", "/case-study/kristiania"], ["Shure", "/case-study/shure"], ["Komplett", "/case-study/komplett"], ["Glorious", "/case-study/glorious"]] },
-  { h: "Nordics", links: [["Norge", "/norge"], ["Twitch agency Norway", "/twitch-agency-norway"], ["Twitch-byrå Norge", "/twitch-byra-norge"], ["Twitch-annonsering pris", "/twitch-annonsering-pris"], ["Kick Norge", "/kick-annonsering"], ["Kick Sverige", "/kick-annonsering-sverige"], ["Kick Danmark", "/kick-annoncering"], ["Kick Suomi", "/kick-mainonta"]] },
-  { h: "Company", links: [["About", "/about"], ["Press", "/press"], ["Blog", "/blog"], ["Working with us", "/working-with-us"], ["Managed campaigns", "/managed-campaigns"], ["Self-serve for agencies", "/self-serve"], ["For marketing executives", "/for-marketing-executives"], ...(COMPARE_VISIBLE ? [["Compare", "/compare"] as [string, string]] : []), ["Contact", "/contact"], ["For streamers", "/streamers"], ["Kick streamers", "/kick-streamer-advertising"]] },
+  { h: "Buy", links: [["Pricing", "/pricing"], ["Working with us", "/working-with-us"], ["Managed campaigns", "/managed-campaigns"], ["Self-serve for agencies", "/self-serve"], ["For marketing executives", "/for-marketing-executives"], ...(COMPARE_VISIBLE ? [["Compare", "/compare"] as [string, string]] : []), ["Sponsor checker", "/twitch-sponsorship-checker"]] },
+  { h: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Press", "/press"], ["Blog", "/blog"], ["For streamers", "/streamers"], ["Kick streamers", "/kick-streamer-advertising"]] },
 ];
 
-export const FinalFooter: React.FC = () => (
-  <footer className="foot">
-    <div className="foot__top">
-      <div className="foot__brand">
-        <img className="for-light" src={LOGO_LIGHT} alt="Beta Ads" width={86} height={21} loading="lazy" />
-        <img className="for-dark" src={LOGO_DARK} alt="Beta Ads" width={86} height={21} loading="lazy" />
-        <p>The platform for animated brand overlays inside live streams on Twitch, YouTube and Kick.</p>
-      </div>
-      <nav className="foot__cols" aria-label="Footer">
-        {FOOT_COLS.map((c) => (
-          <div key={c.h}>
-            <h4>{c.h}</h4>
-            {c.links.map(([label, to]) => (
-              <Link key={label} to={to}>
-                {label}
-              </Link>
-            ))}
+const FOOT_MARKETS: [string, string][] = [["Twitch", "/twitch-advertising"], ["YouTube", "/youtube-advertising"], ["Kick", "/kick-advertising"], ["TikTok LIVE", "/tiktok-live-advertising"], ["Kick pricing", "/kick-advertising-cost"], ["Nordics", "/nordic-livestream-advertising"], ["Norge", "/norge"], ["Twitch agency Norway", "/twitch-agency-norway"], ["Twitch-byrå Norge", "/twitch-byra-norge"], ["Twitch-annonsering pris", "/twitch-annonsering-pris"], ["Kick Norge", "/kick-annonsering"], ["Kick Sverige", "/kick-annonsering-sverige"], ["Kick Danmark", "/kick-annoncering"], ["Kick Suomi", "/kick-mainonta"]];
+
+export const FinalFooter: React.FC = () => {
+  const ref = React.useRef<HTMLElement>(null);
+  React.useEffect(() => {
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    ref.current?.querySelectorAll("details").forEach((d) => d.removeAttribute("open"));
+  }, []);
+  return (
+    <footer className="foot" ref={ref}>
+      <div className="foot__top">
+        <div className="foot__brand">
+          <img className="for-light" src={LOGO_LIGHT} alt="Beta Ads" width={86} height={21} loading="lazy" />
+          <img className="for-dark" src={LOGO_DARK} alt="Beta Ads" width={86} height={21} loading="lazy" />
+          <p>The platform for brand formats inside live streams on Twitch, YouTube and Kick.</p>
+          <div className="foot__cta">
+            <BookDemo className="foot__btn" />
+            <a href="mailto:sales@beta-ads.no">sales@beta-ads.no</a>
           </div>
+        </div>
+        <nav className="foot__cols" aria-label="Footer">
+          {FOOT_COLS.map((c) => (
+            <details key={c.h} open>
+              <summary><h4>{c.h}</h4></summary>
+              {c.links.map(([label, to]) => (
+                <Link key={label} to={to}>
+                  {label}
+                </Link>
+              ))}
+            </details>
+          ))}
+        </nav>
+      </div>
+      <nav className="foot__markets" aria-label="Platforms and markets">
+        <span>Platforms and markets</span>
+        {FOOT_MARKETS.map(([label, to]) => (
+          <Link key={label} to={to}>{label}</Link>
         ))}
       </nav>
-    </div>
-    <div className="foot__bot">
-      <span>Beta Agency AS</span>
-      <span>Org.nr 933 303 136</span>
-      <span>Oslo, Norway</span>
-      <Link to="/privacy">Privacy</Link>
-      <Link to="/terms">Terms</Link>
-      <span className="foot__mark">BETAADS&trade;</span>
-    </div>
-  </footer>
-);
+      <div className="foot__bot">
+        <span>Beta Agency AS</span>
+        <span>Org.nr 933 303 136</span>
+        <span>Oslo, Norway</span>
+        <Link to="/privacy">Privacy</Link>
+        <Link to="/terms">Terms</Link>
+        <span className="foot__mark">BETAADS&trade;</span>
+      </div>
+    </footer>
+  );
+};

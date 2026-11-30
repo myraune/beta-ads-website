@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { A, Arrow } from "./FinalChrome";
+import { Chapter } from "./Chapter";
 import { BuildPanel, LivePanel, ReportPanel } from "./panels";
 
 /* Build, Live and Report as one section with tabs (after "One layer underneath
@@ -43,9 +44,13 @@ export const ShowSection: React.FC = () => {
   return (
     <section className="prod" id="tour" ref={ref}>
       <header className="wide-h">
-        <h2><b>The screens</b> <span>your team logs into.</span></h2>
+        <div>
+          <Chapter n="04" t="Report" />
+          <h2><b>The screens</b> <span>your team logs into.</span></h2>
+        </div>
         <div>
           <p>Build the overlay, watch every stream go live and forward the report when it ends. Pick a step, or let it run.</p>
+          <A className="pbtn" href="/reporting">See it in the platform <Arrow /></A>
         </div>
       </header>
       <div className="prod__grid">

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { A, Arrow } from "./FinalChrome";
+import { Chapter } from "./Chapter";
 
 /* Verification and brand safety: one dark full-screen scene. A real frame
    from the Samsung Galaxy S25 campaign is scanned, the overlay is found and
@@ -30,11 +31,14 @@ export const TrustSection: React.FC = () => {
     <section className="trust" id="verification" aria-label="Verification and brand safety" ref={ref}>
       <div className="trust__in">
         <header className="trust__h">
-          <h2><b>Every play checked.</b> <span>Every word around it rated.</span></h2>
+          <div>
+            <Chapter n="03" t="Verify" />
+            <h2><b>Every play checked.</b> <span>Every word around it rated.</span></h2>
+          </div>
           <div>
             <p>Each ad play is clipped and checked on screen. The speech around it is transcribed, translated into English and rated for risk, play by play and channel by channel.</p>
             <div className="qlinks">
-              <A className="qlink" href="/campaign-compliance">Setup verification <Arrow /></A>
+              <A className="pbtn" href="/campaign-compliance">See it in the platform <Arrow /></A>
               <A className="qlink" href="/brand-safety">Brand safety <Arrow /></A>
             </div>
           </div>

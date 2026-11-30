@@ -16,6 +16,8 @@ import { EngineSection } from "./EngineSection";
 import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
 import { ThreadMarks, startThread } from "./thread";
+import { FormatsSection } from "./FormatsSection";
+import { ChapterNav } from "./ChapterNav";
 import "./home-wide.css";
 
 /* Homepage "31 Final / Platform" (approved static design in
@@ -126,6 +128,7 @@ export const HomeFinal: React.FC = () => {
   return (
     <div className="bf bf--home" ref={rootRef}>
       <FinalNav />
+      <ChapterNav />
 
       <main id="main-content">
         {/* 1 HERO */}
@@ -240,34 +243,31 @@ export const HomeFinal: React.FC = () => {
           </p>
         </section>
 
-        {/* 3 PRODUCT: one full-width picture, then the screens behind tabs (light band) */}
+        {/* The campaign in five chapters, each band one stretch of it:
+            paper  overview, 01 Format
+            ink    02 Streamers, 03 Verify
+            paper  04 Report, 05 Results
+            sand   pricing, questions, book a demo */}
         <div className="band band--light band--paper band--from-page">
-          <ThreadMarks spots={[[1.6, 16, .08], [98.4, 22, .06], [1.6, 38, .1], [98.4, 46, .12], [1.6, 60, .05], [98.4, 70, .09], [1.6, 82, .07], [98.4, 92, .1]]} />
+          <ThreadMarks spots={[[1.6, 16, .08], [98.4, 24, .06], [1.6, 40, .1], [98.4, 52, .12], [1.6, 66, .05], [98.4, 80, .09], [1.6, 92, .07]]} />
           <EngineSection />
-          <ShowSection />
+          <FormatsSection />
         </div>
 
-        {/* 3b VERIFICATION + BRAND SAFETY (dark band) */}
-        <div className="band band--trust">
-          <ThreadMarks spots={[[98.4, 24, .1], [1.6, 40, .06], [98.4, 62, .12], [1.6, 80, .08]]} />
+        <div className="band band--dark band--ink band--from-paper">
+          <ThreadMarks spots={[[98.4, 14, .1], [1.6, 26, .06], [98.4, 40, .12], [1.6, 54, .08], [98.4, 68, .1], [1.6, 82, .07], [98.4, 94, .09]]} />
+          <NetworkSection />
           <TrustSection />
         </div>
 
-        {/* 4 CAMPAIGNS: masonry wall of real frames and recap loops (light band) */}
         <div className="band band--light band--paper band--from-dark">
-          <ThreadMarks spots={[[1.6, 28, .1], [98.4, 36, .07], [1.6, 58, .12], [98.4, 74, .06], [1.6, 90, .09]]} />
+          <ThreadMarks spots={[[1.6, 18, .1], [98.4, 30, .07], [1.6, 46, .12], [98.4, 60, .06], [1.6, 74, .09], [98.4, 88, .08]]} />
+          <ShowSection />
           <GallerySection />
         </div>
 
-        {/* 4' NETWORK: Streamer Explorer total, campaign markets, categories */}
-        <div className="band band--dark band--ink band--from-paper">
-          <ThreadMarks spots={[[1.6, 30, .1], [98.4, 44, .08], [1.6, 66, .12], [98.4, 86, .07]]} />
-          <NetworkSection />
-        </div>
-
-        {/* 5-7: billing, questions and the closing call to action side by side on wide screens */}
-        <div className="band band--light band--sand band--from-dark">
-        <ThreadMarks spots={[[98.4, 30, .08], [1.6, 46, .1], [98.4, 66, .06], [1.6, 86, .1]]} />
+        <div className="band band--light band--sand band--from-paper">
+        <ThreadMarks spots={[[98.4, 30, .08], [1.6, 46, .1], [98.4, 66, .06], [1.6, 86, .1], [98.4, 92, .07]]} />
         <div className="trio">
         {/* 5 BILLING */}
         <section className="sec" id="billing" aria-label="Billing and price">
@@ -316,7 +316,6 @@ export const HomeFinal: React.FC = () => {
         </div>
       </main>
 
-      <div className="tcount" aria-hidden="true"><i /><b>25</b> <span>streams checking</span></div>
 
       <FinalFooter />
     </div>

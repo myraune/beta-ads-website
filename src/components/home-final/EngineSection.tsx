@@ -10,15 +10,17 @@ import { KickMark, TwitchMark, YouTubeMark } from "./marks";
    and reduced motion get the finished picture. Glorious figures are from its
    case page (25 creators, 137K+ views). */
 
-const STEPS: { t: string; d: string; li: string[] }[] = [
-  { t: "Build", d: "Your creative becomes an animated overlay.", li: ["Overlay and !command", "Poll if you want one"] },
-  { t: "Book", d: "Pick the streamers for your market.", li: ["39,000+ in Streamer Explorer", "Approve the list first"] },
-  { t: "Verify", d: "Every stream is checked on air.", li: ["Overlay found on screen", "Each play clipped", "Speech rated for risk"] },
-  { t: "Report", d: "Live dashboard, then one PDF.", li: ["Completed views", "Clicks and chat mentions"] },
+/* The four steps are also the chapters of the page: each one links down to
+   its section, and the same numbered dot marks that section. */
+const STEPS: { t: string; d: string; li: string[]; href: string }[] = [
+  { t: "Format", d: "Pick one of seven formats inside the stream.", li: ["Overlay, VPP, sidebar, snipe", "Video, polls and trivia"], href: "#formats" },
+  { t: "Streamers", d: "Pick the streamers for your market.", li: ["39,000+ in Streamer Explorer", "Approve the list first"], href: "#network" },
+  { t: "Verify", d: "Every stream is checked on air.", li: ["Overlay found on screen", "Each play clipped", "Speech rated for risk"], href: "#verification" },
+  { t: "Report", d: "Live dashboard, then one PDF.", li: ["Completed views", "Clicks and chat mentions"], href: "#tour" },
 ];
 
 const STATUS = [
-  "Building the Glorious V3 overlay with !glorious",
+  "Format: a Glorious V3 overlay with !glorious",
   "Booked on 25 creators in three markets",
   "Stream 14 of 25: overlay found, play clipped",
   "Report ready: 137K+ completed views",
@@ -43,7 +45,7 @@ export const EngineSection: React.FC = () => {
         <div>
           <p>Find the streamers, launch the overlay and read the report. One login for Twitch, YouTube and Kick.</p>
           <div className="qlinks">
-            <A className="qlink" href="/campaign-builder">Campaign builder <Arrow /></A>
+            <A className="pbtn" href="/campaign-builder">See it in the platform <Arrow /></A>
             <A className="qlink" href="/streamer-explorer">Streamer Explorer <Arrow /></A>
           </div>
         </div>
@@ -71,7 +73,7 @@ export const EngineSection: React.FC = () => {
             {STEPS.map((s, i) => (
               <div className="eng__step" key={s.t} style={{ "--i": i } as React.CSSProperties}>
                 <i className="eng__dot">{i + 1}</i>
-                <b>{s.t}</b>
+                <a className="eng__t" href={s.href}>{s.t} <Arrow /></a>
                 <span>{s.d}</span>
                 <ul>{s.li.map((l) => <li key={l}>{l}</li>)}</ul>
               </div>
