@@ -605,7 +605,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/glorious",
-    title: "Glorious Gaming Twitch Case Study | Beta Ads",
+    title: "Glorious Gaming Twitch Case Study: 137K+ Total Views | Beta Ads",
     description:
       "How Glorious used rich media overlays to promote the Model O3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden.",
     locale: "en",
@@ -614,7 +614,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/gokstad",
-    title: "Gokstad Akademiet Twitch Case Study | Beta Ads",
+    title: "Gokstad Akademiet Twitch Case Study: 100K+ Completed Views | Beta Ads",
     description:
       "How Gokstad Akademiet recruited IT students through native Twitch overlays with 22 creators, 100K+ views, and 1.22% CTR across 49 categories.",
     locale: "en",
