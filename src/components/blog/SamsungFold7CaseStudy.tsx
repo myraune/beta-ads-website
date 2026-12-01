@@ -291,22 +291,6 @@ const SamsungFold7CaseStudy: React.FC = () => {
             </li>
           ))}
         </ul>
-
-        {/* Second overlay video */}
-        <div className="rounded-xl overflow-hidden bg-black border border-border">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full aspect-square object-cover"
-          >
-            <source src="/lovable-uploads/overlay-samsung.webm" type="video/webm" />
-          </video>
-          <div className="px-5 py-3 border-t border-border">
-            <p className="text-xs text-muted-foreground">Samsung Galaxy Z Fold7 overlay running live on a Norwegian Twitch stream</p>
-          </div>
-        </div>
       </section>
 
     </div>
