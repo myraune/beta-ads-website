@@ -267,8 +267,7 @@ const SamsungFold7CaseStudy: React.FC = () => {
         <p className="text-muted-foreground leading-relaxed text-lg">
           The rich media overlays rendered as browser sources inside OBS - not as external ads served by a
           third-party network. Every impression was a genuine view by an engaged live audience, undetectable
-          by adblock software. At a verified CPC of approximately 76 NOK, the campaign delivered qualified
-          traffic at a fraction of the cost of traditional digital channels.
+          by adblock software.
         </p>
       </section>
 
