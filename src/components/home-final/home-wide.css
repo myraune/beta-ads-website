@@ -1,5 +1,5 @@
 /* The homepage below the hero, after enlacelabs.ai and epiminds.com:
-   - content runs out to a small gutter (--gut) on every screen, no max width
+   - content runs out to a small gutter (--gut), capped at 1600 px wide and centred
    - the sections sit on bands that change colour, faded into each other:
      page (theme) > paper (light) > ink (dark) > paper > ink > sand
    - a thread of 25 stream markers in the band backgrounds (thread.tsx)
@@ -8,7 +8,10 @@
      (GallerySection.tsx). */
 .bf.bf--home{--gut:16px;--page:var(--canvas);--paper:#F5F4F1;--sand:#F3ECE4;--ink-bg:#0B0C0E}
 @media (min-width:761px){.bf.bf--home{--gut:32px}}
-@media (min-width:1101px){.bf.bf--home{--gut:clamp(40px,3.4vw,88px)}}
+/* Above ~1780 px the gutter grows so content stays 1600 px wide and centred:
+   bands, nav and footer still run edge to edge, but text, video and grids
+   keep the proportions of a laptop screen instead of blowing up on 27 inch. */
+@media (min-width:1101px){.bf.bf--home{--gut:max(clamp(40px,3.4vw,88px),calc((100vw - 1600px) / 2))}}
 
 /* The homepage has one fixed look (dark hero and chrome, then the bands), so
    it ignores the site's light/dark switch and hides it. */
@@ -46,7 +49,7 @@
 /* ---------- Full width: nav, hero window, logos ---------- */
 @media (min-width:1101px){
   .bf.bf--home .nav__in{max-width:none;padding:0 var(--gut)}
-  .bf.bf--home .hp-stage{max-width:min(1640px,100%);padding:0 var(--gut)}
+  .bf.bf--home .hp-stage{max-width:none;padding:0 var(--gut)}
   .bf.bf--home .logos{max-width:none;padding:56px var(--gut) 0}
   .bf.bf--home .lg{padding:0}
   .bf.bf--home .foot{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
@@ -273,15 +276,15 @@
 .bf .fmt__grid{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:56px;margin-top:64px;align-items:start}
 /* One block, no void: the list, then the video filling the width, then the
    facts in a column of their own on the right (same width as the header copy
-   above it). Narrower screens put the facts under the video. */
-.bf .fmt__pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);grid-template-areas:"media head" "media d" "media facts" "media .";grid-template-rows:auto auto auto 1fr;column-gap:56px}
+   above it). Below 1300 px the facts go under the video. */
+.bf .fmt__pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,360px);grid-template-areas:"media head" "media d" "media facts" "media .";grid-template-rows:auto auto auto 1fr;column-gap:56px}
 .bf .fmt__head{grid-area:head}
 .bf .fmt__d{grid-area:d}
 .bf .fmt__media{grid-area:media}
 .bf .fmt__facts{grid-area:facts}
 .bf .fmt__pane .fmt__media{margin:0}
 .bf .fmt__pane .fmt__facts{grid-template-columns:1fr;gap:16px;margin-top:28px}
-@media (max-width:1600px){
+@media (max-width:1300px){
   .bf .fmt__pane{grid-template-columns:1fr;grid-template-areas:"head" "d" "media" "facts";grid-template-rows:none}
   .bf .fmt__pane .fmt__media{margin-top:24px}
   .bf .fmt__pane .fmt__facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
