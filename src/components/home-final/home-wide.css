@@ -102,7 +102,8 @@
 .bf .prod{padding:0 var(--gut) 130px}
 /* The panel stops at 1120px: its stream art is 960px wide and goes soft when
    stretched further. Extra width goes to the tab column. */
-.bf .prod__grid{display:grid;grid-template-columns:minmax(280px,440px) minmax(0,1120px);justify-content:space-between;gap:72px;margin-top:64px;align-items:start}
+.bf .prod__grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1600px);gap:72px;margin-top:64px;align-items:start}
+.bf .prod__tabs{max-width:560px}
 .bf .prod__tab{position:relative;border-top:1px solid var(--line)}
 .bf .prod__tab:last-child{border-bottom:1px solid var(--line)}
 .bf .prod__tab button{position:relative;display:block;width:100%;text-align:left;padding:20px 0;font:inherit;font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink-3);background:none;border:0;cursor:pointer}
@@ -269,7 +270,22 @@
 
 /* ---------- 01 Formats ---------- */
 .bf .fmt{padding:0 var(--gut) 150px}
-.bf .fmt__grid{display:grid;grid-template-columns:minmax(260px,440px) minmax(0,1120px);justify-content:space-between;gap:72px;margin-top:64px;align-items:start}
+.bf .fmt__grid{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:56px;margin-top:64px;align-items:start}
+/* One block, no void: the list, then the video filling the width, then the
+   facts in a column of their own on the right (same width as the header copy
+   above it). Narrower screens put the facts under the video. */
+.bf .fmt__pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);grid-template-areas:"media head" "media d" "media facts" "media .";grid-template-rows:auto auto auto 1fr;column-gap:56px}
+.bf .fmt__head{grid-area:head}
+.bf .fmt__d{grid-area:d}
+.bf .fmt__media{grid-area:media}
+.bf .fmt__facts{grid-area:facts}
+.bf .fmt__pane .fmt__media{margin:0}
+.bf .fmt__pane .fmt__facts{grid-template-columns:1fr;gap:16px;margin-top:28px}
+@media (max-width:1600px){
+  .bf .fmt__pane{grid-template-columns:1fr;grid-template-areas:"head" "d" "media" "facts";grid-template-rows:none}
+  .bf .fmt__pane .fmt__media{margin-top:24px}
+  .bf .fmt__pane .fmt__facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+}
 .bf .fmt__list{display:grid;border-top:1px solid var(--line)}
 .bf .fmt__list button{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--ink-3);text-align:left;cursor:pointer}
 .bf .fmt__list button:hover,.bf .fmt__list button.on{color:var(--ink)}
@@ -280,8 +296,8 @@
 .bf .fmt__bar i{display:block;height:100%;width:0;background:var(--ink)}
 .bf .fmt__list button.on .fmt__bar i{width:48px}
 @media (prefers-reduced-motion:no-preference){.bf .fmt.ticking .fmt__list button.on .fmt__bar i{animation:prodBar 7s linear forwards}}
-.bf .fmt__pane[hidden]{display:none}
-.bf .fmt__head{display:flex;align-items:center;gap:14px}
+.bf .fmt__pane[hidden]{display:none!important}
+.bf .fmt__head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .bf .fmt__head b{font-size:28px;font-weight:700;letter-spacing:-.03em}
 .bf .fmt__fun{font-size:12px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
 .bf .fmt__d{margin-top:10px;max-width:640px;font-size:16px;line-height:1.55;color:var(--ink-3);font-weight:500}
@@ -311,7 +327,7 @@
 @media (max-width:760px){
   .bf .fmt{padding-bottom:110px}
   .bf .fmt__head b{font-size:22px}
-  .bf .fmt__facts{grid-template-columns:1fr;gap:14px}
+  .bf .fmt__pane .fmt__facts{grid-template-columns:1fr;gap:14px}
   .bf .cnav ol{gap:20px}
   .bf .cnav__end{display:none}
 }
