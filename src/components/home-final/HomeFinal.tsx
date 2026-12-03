@@ -17,7 +17,6 @@ import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
 import { ThreadMarks, startThread } from "./thread";
 import { FormatsSection } from "./FormatsSection";
-import { ChapterNav } from "./ChapterNav";
 import "./home-wide.css";
 
 /* Homepage "31 Final / Platform" (approved static design in
@@ -128,7 +127,6 @@ export const HomeFinal: React.FC = () => {
   return (
     <div className="bf bf--home" ref={rootRef}>
       <FinalNav />
-      <ChapterNav />
 
       <main id="main-content">
         {/* 1 HERO */}

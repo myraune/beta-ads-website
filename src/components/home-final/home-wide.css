@@ -259,6 +259,7 @@
 .bf .qlinks .pbtn{margin-top:0}
 .bf .qlinks{align-items:center}
 
+/* ChapterNav (.cnav) is no longer rendered on the homepage. */
 .bf .cnav{position:sticky;top:64px;z-index:19;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .bf .cnav__in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:46px;padding:0 var(--gut);overflow-x:auto;scrollbar-width:none}
 .bf .cnav__in::-webkit-scrollbar{display:none}
@@ -334,7 +335,7 @@
   .bf .cnav ol{gap:20px}
   .bf .cnav__end{display:none}
 }
-.bf #how,.bf #formats,.bf #network,.bf #verification,.bf #tour,.bf #samsung,.bf #billing{scroll-margin-top:124px}
+.bf #how,.bf #formats,.bf #network,.bf #verification,.bf #tour,.bf #samsung,.bf #billing{scroll-margin-top:80px}
 
 /* Formats as a line-up (after apple.com/iphone): 4 × 2, all seven at once, the eighth books a demo.
    No card box: the picture is the card, the text sits on the page under it. */
