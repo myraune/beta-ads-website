@@ -20,7 +20,7 @@ const STEPS: { t: string; d: string; li: string[]; href: string }[] = [
 ];
 
 const STATUS = [
-  "Format: a Glorious V3 overlay with !glorious",
+  "Format: a Glorious Model O3 overlay with !glorious",
   "Booked on 25 creators in three markets",
   "Stream 14 of 25: overlay found, play clipped",
   "Report ready: 137K+ completed views",

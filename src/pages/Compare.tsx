@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { track } from "@vercel/analytics";
 import { SEO } from "@/components/SEO";
-import { supabase } from "@/integrations/supabase/client";
+import { submitLead } from "@/lib/submitLead";
 import {
   BETA_PROFILE, BETA_SCORE, CAPS, competitors, competitorRoute,
   type Competitor, type Mark,
@@ -86,9 +86,10 @@ const MarkIcon: React.FC<{ m: Mark }> = ({ m }) => {
 
 const BUDGETS = ["Under 100,000 NOK", "100,000 to 200,000 NOK", "200,000 to 400,000 NOK", "Over 400,000 NOK", "Not sure yet"];
 
-/** Lead form in the hero. Same delivery as /demo (notify-demo-request), tagged with the comparison. */
-const LeadForm: React.FC<{ vs: string }> = ({ vs }) => {
+/** Lead form in the hero. Same delivery as /demo (api/creatives.ts), tagged compare-<slug>. */
+const LeadForm: React.FC<{ vs: string; slug: string }> = ({ vs, slug }) => {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
@@ -98,15 +99,16 @@ const LeadForm: React.FC<{ vs: string }> = ({ vs }) => {
     const budget = String(f.get("budget") || "");
     setState("sending");
     try {
-      const { error } = await supabase.functions.invoke("notify-demo-request", {
-        body: { name: company || email, email, company, message: `Comparison page: Beta Ads vs ${vs}. Type: ${type}. Budget: ${budget}.` },
+      await submitLead({
+        source: `compare-${slug}`, email, company, type, budget, website: String(f.get("website") || ""),
+        message: `Comparison page: Beta Ads vs ${vs}. Type: ${type}. Budget: ${budget || "Not given"}.`,
       });
-      if (error) throw error;
       const payload = { path: "/compare", vs, type, budget };
       track("compare_form_submit", payload);
       (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "compare_form_submit", payload);
       setState("sent");
-    } catch {
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "");
       setState("error");
     }
   };
@@ -149,7 +151,9 @@ const LeadForm: React.FC<{ vs: string }> = ({ vs }) => {
       <button type="submit" disabled={state === "sending"} className="mt-6 inline-flex items-center h-12 px-7 rounded-full bg-[#0F1012] text-white text-[15px] font-semibold disabled:opacity-60">
         {state === "sending" ? "Sending..." : "Get my plan"}
       </button>
-      {state === "error" && <p className="mt-3 mb-0 text-sm text-[#E23A3C]">Something went wrong. Email sales@beta-ads.no instead.</p>}
+      {/* Honeypot, hidden from people and screen readers. */}
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      {state === "error" && <p role="alert" className="mt-3 mb-0 text-sm text-[#E23A3C]">{error || "Something went wrong. Email sales@beta-ads.no instead."}</p>}
     </form>
   );
 };
@@ -197,7 +201,7 @@ const Compare: React.FC = () => {
                   <span>Nordic streamers</span>
                 </div>
               </div>
-              <LeadForm vs={c.name} />
+              <LeadForm vs={c.name} slug={c.slug} />
             </div>
           </section>
         </div>

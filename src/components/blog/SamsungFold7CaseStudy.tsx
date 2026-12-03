@@ -1,4 +1,5 @@
 import React from "react";
+import { RecapFilm, RecapFilmLink } from "@/components/blog/RecapFilm";
 
 const topStreamers = [
   { name: "Danniz", views: "97,110", ctr: "0.30%", note: "32.4% of all campaign views" },
@@ -36,18 +37,10 @@ const SamsungFold7CaseStudy: React.FC = () => {
     <div className="space-y-14">
 
       {/* Recap film - real clips from the campaign's streams, cut to the final report numbers */}
-      <video
-        controls
-        playsInline
-        preload="none"
-        poster="/videos/samsung-fold7-recap-poster.webp"
-        width={1600}
-        height={900}
-        className="w-full h-auto rounded-xl bg-muted"
-        aria-label="Samsung Galaxy Z Fold7 × Beta Ads campaign recap"
-      >
-        <source src="/videos/samsung-fold7-recap.mp4" type="video/mp4" />
-      </video>
+      <div>
+        <RecapFilm slug="samsung-fold7" label="Samsung Galaxy Z Fold7 × Beta Ads campaign recap" />
+        <RecapFilmLink slug="samsung-fold7" />
+      </div>
 
       {/* Challenge */}
       <section>
@@ -274,8 +267,7 @@ const SamsungFold7CaseStudy: React.FC = () => {
         <p className="text-muted-foreground leading-relaxed text-lg">
           The rich media overlays rendered as browser sources inside OBS - not as external ads served by a
           third-party network. Every impression was a genuine view by an engaged live audience, undetectable
-          by adblock software. At a verified CPC of approximately 76 NOK, the campaign delivered qualified
-          traffic at a fraction of the cost of traditional digital channels.
+          by adblock software.
         </p>
       </section>
 
@@ -298,22 +290,6 @@ const SamsungFold7CaseStudy: React.FC = () => {
             </li>
           ))}
         </ul>
-
-        {/* Second overlay video */}
-        <div className="rounded-xl overflow-hidden bg-black border border-border">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full aspect-square object-cover"
-          >
-            <source src="/lovable-uploads/overlay-samsung.webm" type="video/webm" />
-          </video>
-          <div className="px-5 py-3 border-t border-border">
-            <p className="text-xs text-muted-foreground">Samsung Galaxy Z Fold7 overlay running live on a Norwegian Twitch stream</p>
-          </div>
-        </div>
       </section>
 
     </div>

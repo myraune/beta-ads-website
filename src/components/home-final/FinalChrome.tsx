@@ -114,23 +114,32 @@ const PLATFORM_CHANNELS: { t: string; to?: string; Mark: React.FC; isNew?: boole
 ];
 
 /** Desktop dropdown: opens on hover and on keyboard focus, and on click for touch.
-    The panel content gets a close() so a picked link shuts it. */
-const NavDropdown: React.FC<{ label: string; id: string; panelClass?: string; children: (close: () => void) => React.ReactNode }> = ({ label, id, panelClass = "", children }) => {
+    The panel content gets a close() so a picked link shuts it, and `armed`, which
+    turns true the first time the menu is hovered, focused or tapped. Media
+    inside a panel waits for it: the panels sit in the DOM while hidden, so an
+    image in one is fetched on page load (loading="lazy" does not hold back an
+    image under visibility:hidden), and on a phone that shared the connection
+    with the hero poster, the homepage LCP. */
+const NavDropdown: React.FC<{ label: string; id: string; panelClass?: string; children: (close: () => void, armed: boolean) => React.ReactNode }> = ({ label, id, panelClass = "", children }) => {
   const [open, setOpen] = useState(false);
+  const [armed, setArmed] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   const close = () => setOpen(false);
+  const arm = () => { if (!armed) setArmed(true); };
   return (
     <div
       className={`nav__dd${open ? " nav__dd--open" : ""}`}
       onMouseLeave={close}
+      onPointerEnter={arm}
+      onFocus={arm}
       onKeyDown={(e) => e.key === "Escape" && close()}
     >
       <button type="button" className="nav__dd-btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
         {label}
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" /></svg>
       </button>
-      <div id={id} className={`nav__dd-panel ${panelClass}`}>{children(close)}</div>
+      <div id={id} className={`nav__dd-panel ${panelClass}`}>{children(close, armed)}</div>
     </div>
   );
 };
@@ -154,7 +163,7 @@ const MARKETS: [string, string][] = [
 
 const SolutionsMenu: React.FC = () => (
   <NavDropdown label="Solutions" id="nav-solutions" panelClass="nav__dd-panel--sol">
-    {(close) => (
+    {(close, armed) => (
       <>
         <div className="nav__dd-groups nav__dd-groups--two">
           <div className="nav__dd-feats nav__dd-feats--one">
@@ -183,7 +192,7 @@ const SolutionsMenu: React.FC = () => (
           </div>
         </div>
         <Link to="/case-study/samsung" className="nav__dd-story" onClick={close}>
-          <img src="/lovable-uploads/home-case-samsung.webp" alt="" loading="lazy" />
+          <img src={armed ? "/lovable-uploads/home-case-samsung.webp" : undefined} alt="" decoding="async" />
           <span className="nav__dd-k">Samsung, Norway 2025</span>
           <b>800,185 completed views across 71 streamer slots</b>
           <span className="nav__dd-tour">Read the story <Arrow /></span>
@@ -439,10 +448,11 @@ export const FinalNav: React.FC = () => {
    groups fold shut so the footer is not a 40-link wall; the prerendered HTML
    has them open. */
 const FOOT_COLS: { h: string; links: [string, string][] }[] = [
-  { h: "Platform", links: [["Campaign builder", "/campaign-builder"], ["Virtual product placement", "/virtual-product-placement"], ["Streamer Explorer", "/streamer-explorer"], ["Setup verification", "/campaign-compliance"], ["Brand safety", "/brand-safety"], ["Chat tracking", "/livestream-chat-engagement"], ["Reporting", "/reporting"], ["Programmatic", "/programmatic"]] },
-  { h: "Customers", links: [["Case studies", "/case-studies"], ["Creative library", "/creative-library"], ["Samsung", "/case-study/samsung"], ["Kristiania", "/case-study/kristiania"], ["Shure", "/case-study/shure"], ["Komplett", "/case-study/komplett"], ["Glorious", "/case-study/glorious"]] },
-  { h: "Buy", links: [["Pricing", "/pricing"], ["Working with us", "/working-with-us"], ["Managed campaigns", "/managed-campaigns"], ["Self-serve for agencies", "/self-serve"], ["For marketing executives", "/for-marketing-executives"], ...(COMPARE_VISIBLE ? [["Compare", "/compare"] as [string, string]] : []), ["Sponsor checker", "/twitch-sponsorship-checker"]] },
-  { h: "Company", links: [["About", "/about"], ["Contact", "/contact"], ["Press", "/press"], ["Blog", "/blog"], ["For streamers", "/streamers"], ["Kick streamers", "/kick-streamer-advertising"]] },
+  { h: "Product", links: [["Campaign builder", "/campaign-builder"], ["Virtual product placement", "/virtual-product-placement"], ["Streamer Explorer", "/streamer-explorer"], ["Sponsor checker", "/twitch-sponsorship-checker"], ["Pricing", "/pricing"], ["Setup verification", "/campaign-compliance"], ["Brand safety", "/brand-safety"], ["Chat tracking", "/livestream-chat-engagement"], ["Reporting", "/reporting"], ["Programmatic", "/programmatic"]] },
+  { h: "Platforms", links: [["Twitch", "/twitch-advertising"], ["YouTube", "/youtube-advertising"], ["Kick", "/kick-advertising"], ["TikTok LIVE", "/tiktok-live-advertising"], ["Kick pricing", "/kick-advertising-cost"], ["Nordics", "/nordic-livestream-advertising"]] },
+  { h: "Customers", links: [["Case studies", "/case-studies"], ["Recap films", "/films"], ["Creative library", "/creative-library"], ["Samsung", "/case-study/samsung"], ["Kristiania", "/case-study/kristiania"], ["Shure", "/case-study/shure"], ["Komplett", "/case-study/komplett"], ["Glorious", "/case-study/glorious"]] },
+  { h: "Nordics", links: [["Norge", "/norge"], ["Twitch agency Norway", "/twitch-agency-norway"], ["Twitch-byrå Norge", "/twitch-byra-norge"], ["Twitch-annonsering pris", "/twitch-annonsering-pris"], ["Kick Norge", "/kick-annonsering"], ["Kick Sverige", "/kick-annonsering-sverige"], ["Kick Danmark", "/kick-annoncering"], ["Kick Suomi", "/kick-mainonta"]] },
+  { h: "Company", links: [["About", "/about"], ["Press", "/press"], ["Blog", "/blog"], ["Working with us", "/working-with-us"], ["Managed campaigns", "/managed-campaigns"], ["Self-serve for agencies", "/self-serve"], ["For marketing executives", "/for-marketing-executives"], ...(COMPARE_VISIBLE ? [["Compare", "/compare"] as [string, string]] : []), ["Contact", "/contact"], ["For streamers", "/streamers"], ["Kick streamers", "/kick-streamer-advertising"]] },
 ];
 
 const FOOT_MARKETS: [string, string][] = [["Twitch", "/twitch-advertising"], ["YouTube", "/youtube-advertising"], ["Kick", "/kick-advertising"], ["TikTok LIVE", "/tiktok-live-advertising"], ["Kick pricing", "/kick-advertising-cost"], ["Nordics", "/nordic-livestream-advertising"], ["Norge", "/norge"], ["Twitch agency Norway", "/twitch-agency-norway"], ["Twitch-byrå Norge", "/twitch-byra-norge"], ["Twitch-annonsering pris", "/twitch-annonsering-pris"], ["Kick Norge", "/kick-annonsering"], ["Kick Sverige", "/kick-annonsering-sverige"], ["Kick Danmark", "/kick-annoncering"], ["Kick Suomi", "/kick-mainonta"]];

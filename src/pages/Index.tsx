@@ -12,9 +12,10 @@ const Index: React.FC = () => {
     <>
       {/* The hero poster is the mobile LCP. It is drawn inside the lazy Index
           chunk, so the preload scanner cannot find it in the static HTML. This
-          lands in the prerendered / only, not on every route. */}
+          lands in the prerendered / only, not on every route. data-lcp tells
+          src/entry.ts to start the app bundle once this image has loaded. */}
       <Helmet>
-        <link rel="preload" as="image" href={HERO_POSTER} {...{ fetchpriority: "high" }} />
+        <link rel="preload" as="image" type="image/avif" href={HERO_POSTER} data-lcp="" {...{ fetchpriority: "high" }} />
       </Helmet>
       <SEO
         title="Beta Ads | The platform for livestream ads"

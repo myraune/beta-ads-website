@@ -1,14 +1,13 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
-import { recapVideoLd } from "@/components/blog/RecapFilm";
 import GloriousCaseStudy from "@/components/blog/GloriousCaseStudy";
 
 const CaseStudyGlorious: React.FC = () => {
   return (
     <>
       <SEO
-        title="Glorious Gaming Case Study | Beta Ads"
-        description="How Glorious used rich media overlays to promote the V3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden."
+        title="Glorious Gaming Twitch Case Study: 137K+ Total Views | Beta Ads"
+        description="How Glorious used rich media overlays to promote the Model O3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden."
         canonical="/case-study/glorious"
         ogType="article"
         articlePublishedTime="2025-04-01"
@@ -19,7 +18,7 @@ const CaseStudyGlorious: React.FC = () => {
             "@type": "Article",
             "@id": "https://beta-ads.no/case-study/glorious#article",
             "headline": "Glorious x Beta Ads: Nordic Gaming Community Campaign",
-            "description": "How Glorious used rich media overlays to promote the V3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views.",
+            "description": "How Glorious used rich media overlays to promote the Model O3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views.",
             "url": "https://beta-ads.no/case-study/glorious",
             "image": "https://beta-ads.no/og/og-home.jpg",
             "datePublished": "2025-04-01",
@@ -38,7 +37,6 @@ const CaseStudyGlorious: React.FC = () => {
               } },
             "isPartOf": { "@id": "https://beta-ads.no/#website" }
           },
-          recapVideoLd("glorious", "Glorious Model O3 × Beta Ads: campaign recap", "Recap of the Glorious Model O3 campaign on Twitch in Norway, Sweden and Finland: 25 creators, 137,316 completed views and 4,342 brand mentions in chat.", 30, "2026-11-02"),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

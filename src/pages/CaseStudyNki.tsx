@@ -1,13 +1,12 @@
 import React from "react";
 import { SEO } from "@/components/SEO";
-import { recapVideoLd } from "@/components/blog/RecapFilm";
 import NkiCaseStudy from "@/components/blog/NkiCaseStudy";
 
 const CaseStudyNki: React.FC = () => {
   return (
     <>
       <SEO
-        title="NKI Distance Learning Case Study | Beta Ads"
+        title="NKI Twitch Case Study: 220,003 Completed Views | Beta Ads"
         description="NKI quiz campaign on Norwegian Twitch: 220,003 completed views, 1,595 verified clicks, 90,356 unique viewers across 19 streamers in Oct-Nov 2025."
         canonical="/case-study/nki"
         ogType="article"
@@ -47,7 +46,6 @@ const CaseStudyNki: React.FC = () => {
             },
             "isPartOf": { "@id": "https://beta-ads.no/#website" },
           },
-          recapVideoLd("nki", "NKI × Beta Ads: campaign recap", "Recap of NKI on Norwegian Twitch, booked through dentsu: 19 creators asked their chat what type of student they are, 220,003 completed views and 1,595 verified clicks.", 33, "2026-11-02"),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

@@ -7,12 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import {
   getBlogPostBySlug,
   getRelatedPosts,
-  blogPosts,
   ensureLocaleLoaded,
   isLocaleLoaded,
   type BlogPost,
 } from "@/data/blogPosts";
-import { getBlogPostMetaBySlug } from "@/data/blogPostsMeta";
+import { getBlogPostMetaBySlug, blogPostsMeta } from "@/data/blogPostsMeta";
+import { isIndexableBlogSlug } from "@/data/blogIndexing";
 import { getBlogImage } from "@/lib/blogImage";
 import { SEO, type PageLocale } from "@/components/SEO";
 import { resolvePostLocale, formatPostDate, blogUiLabels } from "@/lib/blogLocale";
@@ -185,6 +185,9 @@ const GtaViNordicPlaybook = lazy(() => import("@/components/blog/GtaViNordicPlay
 /** hasDashboard keys that render a bespoke full-width editorial page. */
 const RICH_EDITORIAL = ["twitch-april-2026", "how-twitch-advertising-works", "ad-blocker-crisis", "streamer-university-2026", "gta-vi-nordic-playbook", "twitch-capcut", "fremtidens-verdiskaper", "vpp-launch", "atlas-accelerator"];
 
+/** Dashboard posts (sidebar layout) that also render their article body below the charts. */
+const BODY_UNDER_DASHBOARD = ["twitch-stats"];
+
 /** hasDashboard-verdier som bruker det fullbredde, header-løse roundup-oppsettet. */
 const STREAMER_ROUNDUPS = ["norske-streamere", "svenska-streamare", "danske-streamere", "suomalaiset-striimaajat"];
 
@@ -263,11 +266,25 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
   const displayDate = formatPostDate(post.dateISO, postLocale);
   // hreflang cluster: link every language version of this article (posts that
   // share a translationGroup) so Google serves the right language per country.
-  const translationAlternates = post.translationGroup
-    ? blogPosts
-        .filter((p) => p.translationGroup === post.translationGroup)
-        .map((p) => ({ hreflang: resolvePostLocale(p), href: `/blog/${p.slug}` }))
-    : undefined;
+  // Read from blogPostsMeta, not blogPosts: blogPosts only holds the locales
+  // loaded so far, so the English page listed only itself and each translation
+  // listed only English and itself, and Google ignores non-reciprocal sets.
+  // x-default is the English version (or the group's original when there is
+  // no English one), the same on every page of the cluster.
+  const translationAlternates = useMemo(() => {
+    if (!post.translationGroup) return undefined;
+    // Noindexed versions are not alternates: hreflang only links indexable pages.
+    if (!isIndexableBlogSlug(post.slug)) return undefined;
+    const cluster = blogPostsMeta.filter(
+      (p) => p.translationGroup === post.translationGroup && isIndexableBlogSlug(p.slug)
+    );
+    if (cluster.length < 2) return undefined;
+    const xDefault = cluster.find((p) => resolvePostLocale(p) === "en") ?? cluster[0];
+    return [
+      ...cluster.map((p) => ({ hreflang: resolvePostLocale(p), href: `/blog/${p.slug}` })),
+      { hreflang: "x-default" as const, href: `/blog/${xDefault.slug}` },
+    ];
+  }, [post.translationGroup, post.slug]);
   // Resolve through getBlogImage so OG/JSON-LD/related cards honor the screenshot
   // blocklist exactly like the hero does (swaps suppressed screenshots for a
   // brand photo). Without this, ~10 blocklisted posts showed a brand photo in
@@ -293,7 +310,12 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
   };
 
   const autoTocItems = useMemo(() => extractTocFromMarkdown(post.content), [post.content]);
-  const tocItems = post.hasDashboard ? dashboardTocItems[post.hasDashboard] || [] : autoTocItems;
+  const tocItems = post.hasDashboard
+    ? [
+        ...(dashboardTocItems[post.hasDashboard] || []),
+        ...(BODY_UNDER_DASHBOARD.includes(post.hasDashboard) ? autoTocItems : []),
+      ]
+    : autoTocItems;
   const isStreamerRoundup = !!post.hasDashboard && STREAMER_ROUNDUPS.includes(post.hasDashboard);
   // Rich editorial posts render full-width with their own hero (no sidebar/header).
   const richEditorial = !!post.hasDashboard && RICH_EDITORIAL.includes(post.hasDashboard);
@@ -315,6 +337,8 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
         articleModifiedTime={dateModified}
         locale={postLocale}
         alternates={translationAlternates}
+        noindex={!isIndexableBlogSlug(post.slug)}
+        noindexFollow
         jsonLd={[
           {
             "@context": "https://schema.org",
@@ -454,6 +478,7 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
             <div className="flex gap-10 xl:gap-14 pb-12">
               <div className="flex-1 min-w-0">
                 {post.hasDashboard ? (
+                  <>
                   <Suspense fallback={<div className="text-center py-12 text-muted-foreground">{uiLabels.loadingDashboard}</div>}>
                     {post.hasDashboard === "twitch-stats" && <TwitchStatsDashboard />}
                     {post.hasDashboard === "norwegian-streamers" && <NorwegianStreamersDashboard />}
@@ -467,6 +492,17 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
                     {post.hasDashboard === "gokstad-case-study" && <GokstadCaseStudy />}
                     {post.hasDashboard === "clipping-economy" && <ClippingEconomyDashboard />}
                   </Suspense>
+                  {/* The dashboard carries the charts; the sourced article in
+                      post.content was never rendered, so the prerendered page held
+                      ~450 words. It renders below the charts, like clip-analytics. */}
+                  {BODY_UNDER_DASHBOARD.includes(post.hasDashboard) && (
+                    <div className="max-w-none mt-12">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                        {post.content}
+                      </ReactMarkdown>
+                    </div>
+                  )}
+                  </>
                 ) : (
                   <div className="max-w-none">
                     <ReactMarkdown

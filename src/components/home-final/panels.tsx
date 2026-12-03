@@ -71,7 +71,7 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
       <div className="b-main">
         <div className="b-head">
           <div>
-            <div className="b-title">Glorious V3</div>
+            <div className="b-title">Glorious Model O3</div>
             <div className="b-k">{STEP_SUB[step - 1]}</div>
           </div>
           <span className={`r-btn${step === 5 ? " r-btn--go" : ""}`}>{step === 5 ? "Submit campaign" : "Next step"}</span>
@@ -89,7 +89,7 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
                   <div><b style={{ color: "#ff8f6b" }}>kaffekopp</b> that mouse looks clean</div>
                   <div><b style={{ color: "#6bc7ff" }}>fragmaster_99</b> is it wireless?</div>
                   <div><b style={{ color: "#9b8cff" }}>nordicfrag</b> !glorious</div>
-                  <div className="bot"><b>beta ads</b> Meet the new Glorious V3 <u>gloriousgaming.com</u></div>
+                  <div className="bot"><b>beta ads</b> Meet the new Glorious Model O3 <u>gloriousgaming.com</u></div>
                   <div><b style={{ color: "#4fd39a" }}>sjokolade_k</b> wireless finally</div>
                 </div>
                 <div className="b-objt"><b>Traffic</b><span>Viewers type the chat command and get your link</span><i className="b-radio" /></div>
@@ -203,7 +203,7 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
             <div className="bcard">
               <div className="bcard-h">Chat command</div>
               <div className="field"><code data-type>!glorious</code></div>
-              <div className="reply"><b>beta ads</b>Meet the new Glorious V3 <span className="url">gloriousgaming.com</span></div>
+              <div className="reply"><b>beta ads</b>Meet the new Glorious Model O3 <span className="url">gloriousgaming.com</span></div>
             </div>
             <div className="bcard">
               <div className="bcard-h">Poll <span className="toggle on" aria-hidden="true"><i /></span></div>

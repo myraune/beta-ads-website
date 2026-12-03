@@ -130,6 +130,8 @@ const TwitchAdvertising: React.FC = () => {
               </h2>
               <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-w-md">
                 Unlike banner ads placed beside the player or pre-roll video interruptions, overlay ads are rendered directly into the stream feed. Viewers see your brand as part of the content - not an interruption to skip.
+                The full walkthrough of formats and measurement is in{" "}
+                <Link to="/blog/how-twitch-advertising-works-2026" className="underline underline-offset-4 text-foreground">how Twitch advertising actually works in 2026</Link>.
               </p>
               <div className="space-y-3">
                 {[
@@ -198,6 +200,10 @@ const TwitchAdvertising: React.FC = () => {
               </p>
               <p className="text-muted-foreground text-sm leading-relaxed mb-8">
                 Ad blockers strip pre-rolls and display ads, so traditional digital formats often miss this demographic. An overlay rendered inside the stream can't be blocked, which makes it the format that reliably reaches the Gen Z audience where they actually spend their time.
+              </p>
+              <p className="text-muted-foreground text-sm leading-relaxed mb-8">
+                Weighing Twitch against YouTube or Kick? Read{" "}
+                <Link to="/blog/twitch-vs-youtube-gaming-2025" className="underline underline-offset-4 text-foreground">our platform comparison</Link>.
               </p>
               <div className="space-y-3">
                 {[
@@ -317,7 +323,7 @@ const TwitchAdvertising: React.FC = () => {
                   muted
                   loop
                   playsInline
-                  aria-label="Glorious V3 overlay creative as displayed on Nordic Twitch streams"
+                  aria-label="Glorious Model O3 overlay creative as displayed on Nordic Twitch streams"
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
@@ -326,9 +332,9 @@ const TwitchAdvertising: React.FC = () => {
                 </div>
               </div>
               <div className="p-6">
-                <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Glorious V3 Mouse - Nordic Gaming Campaign</h3>
+                <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">Glorious Model O3 - Nordic Gaming Campaign</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-                  Localised rich media overlays promoting the V3 mouse across Finland, Norway and Sweden during peak gaming hours.
+                  Localised rich media overlays promoting the Model O3 mouse across Finland, Norway and Sweden during peak gaming hours.
                 </p>
                 <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
                   <div>

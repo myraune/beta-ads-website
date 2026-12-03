@@ -69,7 +69,7 @@ const StreamerProfile: React.FC = () => {
   return (
     <>
       <SEO
-        title={creatorSeoTitle(c, roundup.noun)}
+        title={creatorSeoTitle(c, roundup.seoLocale)}
         description={creatorSeoDescription(c)}
         canonical={`/streamere/${c.handle}`}
         locale={roundup.seoLocale}

@@ -112,10 +112,24 @@ const STATIC_ROUTES = [
   "/case-study/komplett",
   "/case-study/nki",
   "/case-study/norstat",
+  "/films",
   "/terms",
   "/privacy",
   "/blog/clip-analytics-ad-verification-nordic-streaming",
 ];
+
+// Recap film watch pages (/films/<slug>): same list the pages and the sitemap read (src/data/films.ts).
+async function getFilmSlugs() {
+  const TMP = path.join(ROOT, "node_modules", ".cache", "prerender-films.cjs");
+  await esbuild({
+    entryPoints: [path.join(ROOT, "src/data/films.ts")],
+    bundle: true, format: "cjs", outfile: TMP, platform: "node",
+    tsconfig: path.join(ROOT, "tsconfig.json"), logLevel: "silent",
+  });
+  const require = createRequire(import.meta.url);
+  delete require.cache[require.resolve(TMP)];
+  return require(TMP).FILMS.map((f) => f.slug);
+}
 
 // Comparison pages: same list the page and the sitemap read (src/data/competitors.ts).
 async function getCompareSlugs() {
@@ -279,9 +293,14 @@ function saveHtml(route, html) {
   // Only chunks that are gated on purpose belong here. Preload hints for what a
   // page genuinely needs up front are worth keeping.
   const DEFERRED_CHUNKS = /\/assets\/(three\.module|wave-animation|animated-shader-background)[^"']*/;
+  // A page that declares its LCP image (data-lcp, the homepage hero poster)
+  // starts the app bundle only once that image has loaded (src/entry.ts). A
+  // preload hint for the bundle would put it back on the connection first.
+  const gated = /<link\b[^>]*rel="preload"[^>]*\bdata-lcp\b/i.test(clean);
+  const APP_BUNDLE = /\/assets\/main-[^"']*\.js/;
   clean = clean.replace(
     /<link\b[^>]*rel="modulepreload"[^>]*>/gi,
-    (tag) => (DEFERRED_CHUNKS.test(tag) ? "" : tag),
+    (tag) => (DEFERRED_CHUNKS.test(tag) || (gated && APP_BUNDLE.test(tag)) ? "" : tag),
   );
 
   if (route === "/") {
@@ -306,8 +325,10 @@ async function main() {
   const blogSlugs = await getBlogSlugs();
   const streamerHandles = getStreamerHandles();
   const compareSlugs = await getCompareSlugs();
+  const filmSlugs = await getFilmSlugs();
   const allRoutes = [
     ...STATIC_ROUTES,
+    ...filmSlugs.map((s) => `/films/${s}`),
     ...(compareSlugs ? ["/compare", ...compareSlugs.map((s) => `/compare/${s}`)] : []),
     ...blogSlugs.map((s) => `/blog/${s}`),
     ...streamerHandles.map((h) => `/streamere/${h}`),

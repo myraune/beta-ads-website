@@ -8,7 +8,6 @@
  */
 import React, { lazy, Suspense } from "react";
 import { SEO } from "@/components/SEO";
-import { recapVideoLd } from "@/components/blog/RecapFilm";
 
 const SurfsharkFinlandCaseStudy = lazy(() => import("@/components/case-surfshark-finland/SurfsharkFinlandCaseStudy"));
 
@@ -26,7 +25,7 @@ const CaseStudySurfsharkFinland: React.FC = () => {
         }}
       />
       <SEO
-        title="Surfshark VPN Finland Case Study | Beta Ads"
+        title="Surfshark Finland Twitch Case Study: 119,041 Completed Views | Beta Ads"
         description="Surfshark VPN on Finnish Twitch: 100,000 views bought and 119,041 completed views delivered across 14 creators. 1,281 clicks and 2,833 poll votes."
         canonical="/case-study/surfshark-finland"
         ogType="article"
@@ -66,7 +65,6 @@ const CaseStudySurfsharkFinland: React.FC = () => {
             },
             isPartOf: { "@id": "https://beta-ads.no/#website" },
           },
-          recapVideoLd("surfshark-finland", "Surfshark Finland × Beta Ads: campaign recap", "Recap of Surfshark VPN on Finnish Twitch: 14 creators, a live poll in chat with 2,833 answers, 119,041 completed views and 1,281 clicks.", 38, "2026-11-02"),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",

@@ -9,7 +9,7 @@ const CaseStudySamsungPage: React.FC = () => {
   return (
     <>
       <SEO
-        title="Samsung x Beta Ads Case Study | Beta Ads"
+        title="Samsung Twitch Case Study: 800,185 Completed Views | Beta Ads"
         description="Samsung Galaxy S25 Ultra and Z Fold7 on Norwegian Twitch: 800,185 completed views, 71 streamer slots, zero adblock impact."
         canonical="/case-study/samsung"
         ogType="article"

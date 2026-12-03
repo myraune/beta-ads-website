@@ -304,7 +304,7 @@ const STATIC_PAGES = [
   },
   {
     route: "/about",
-    title: "About Us | Beta Ads",
+    title: "About Beta Ads: Livestream Advertising in the Nordics",
     description:
       "Beta Ads is a native advertising platform for Twitch, Kick and YouTube livestreams in the Nordics. Beta Agency AS, org.nr 933 303 136, Oslo, Norway.",
     locale: "en",
@@ -552,7 +552,7 @@ const STATIC_PAGES = [
 const CASE_STUDIES = [
   {
     route: "/case-study/samsung",
-    title: "Samsung x Beta Ads Case Study | Beta Ads",
+    title: "Samsung Twitch Case Study: 800,185 Completed Views | Beta Ads",
     description:
       "Samsung Galaxy S25 Ultra and Z Fold7 on Norwegian Twitch: 800,185 completed views, 71 streamer slots, zero adblock impact.",
     locale: "en",
@@ -563,7 +563,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/samsung-fold7",
-    title: "Samsung Galaxy Z Fold7 Case Study | Beta Ads",
+    title: "Samsung Z Fold7 Twitch Case Study: 300,054 Completed Views | Beta Ads",
     description:
       "Samsung Galaxy Z Fold7 on Norwegian Twitch: 300,054 completed views across 28 Norwegian streamers. Zero adblock impact.",
     locale: "en",
@@ -574,7 +574,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/surfshark-finland",
-    title: "Surfshark VPN Finland Case Study | Beta Ads",
+    title: "Surfshark Finland Twitch Case Study: 119,041 Completed Views | Beta Ads",
     description:
       "Surfshark VPN on Finnish Twitch: 100,000 views bought and 119,041 completed views delivered across 14 creators. 1,281 clicks and 2,833 poll votes.",
     locale: "en",
@@ -585,7 +585,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/saily",
-    title: "Saily eSIM Case Study | Beta Ads",
+    title: "Saily eSIM Twitch Case Study: 102,794 Completed Views | Beta Ads",
     description:
       "Saily on Norwegian Twitch: 102,794 completed views, 518 verified clicks, 0.50% CTR across 22 streamers. 53,229 unique viewers in peak travel season.",
     locale: "en",
@@ -594,7 +594,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/shure",
-    title: "Shure MV6 Case Study | Beta Ads",
+    title: "Shure MV6 Twitch Case Study: 182,554 Completed Views | Beta Ads",
     description:
       "Shure MV6 on Norwegian Twitch with one creator, detoo: 182,554 completed views, 2,378 verified clicks and a 9.12% peak-day CTR. 48,617 unique viewers.",
     locale: "en",
@@ -605,16 +605,16 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/glorious",
-    title: "Glorious Gaming Case Study | Beta Ads",
+    title: "Glorious Gaming Twitch Case Study: 137K+ Total Views | Beta Ads",
     description:
-      "How Glorious used rich media overlays to promote the V3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden.",
+      "How Glorious used rich media overlays to promote the Model O3 mouse across 25 Nordic Twitch streamers, reaching 137K+ views in Finland, Norway, and Sweden.",
     locale: "en",
     datePublished: "2025-04-01",
     image: "/og/og-home.jpg",
   },
   {
     route: "/case-study/gokstad",
-    title: "Gokstad Akademiet Case Study | Beta Ads",
+    title: "Gokstad Akademiet Twitch Case Study: 100K+ Completed Views | Beta Ads",
     description:
       "How Gokstad Akademiet recruited IT students through native Twitch overlays with 22 creators, 100K+ views, and 1.22% CTR across 49 categories.",
     locale: "en",
@@ -623,7 +623,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/komplett",
-    title: "Komplett Månedens Gaming Deal Case Study | Beta Ads",
+    title: "Komplett Twitch Case Study: 151,278 Display Views | Beta Ads",
     description:
       "Komplett's tactical retail campaign hit a 4.48% peak-day CTR across 34 Norwegian gaming streamers. 151,278 display views, 1,768 verified clicks in 17 days.",
     locale: "en",
@@ -634,7 +634,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/kristiania",
-    title: "Høyskolen Kristiania Case Study | Beta Ads",
+    title: "Høyskolen Kristiania Twitch Case Study: ~600K Display Views | Beta Ads",
     description:
       "Høyskolen Kristiania on Twitch: two parallel campaigns, ~600K display views, ~6,000 verified clicks across 31 Norwegian streamers over 5 weeks.",
     locale: "en",
@@ -643,7 +643,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/nki",
-    title: "NKI Distance Learning Case Study | Beta Ads",
+    title: "NKI Twitch Case Study: 220,003 Completed Views | Beta Ads",
     description:
       "NKI quiz campaign on Norwegian Twitch: 220,003 completed views, 1,595 verified clicks, 90,356 unique viewers across 19 streamers in Oct-Nov 2025.",
     locale: "en",
@@ -654,7 +654,7 @@ const CASE_STUDIES = [
   },
   {
     route: "/case-study/norstat",
-    title: "Norstat Case Study | Beta Ads",
+    title: "Norstat Twitch Case Study: 70,083 Completed Views | Beta Ads",
     description:
       "How Norstat put its survey panel in front of young Norwegian men on Twitch: 20 streamers, 70,083 completed views and a 100% male audience, 76% aged 18 to 24.",
     locale: "en",
@@ -754,7 +754,7 @@ function loadStreamerProfiles() {
         handle: c.handle,
         locale: roundup.seoLocale,
         image: c.image || null,
-        title: creatorSeoTitle(c, roundup.noun),
+        title: creatorSeoTitle(c, roundup.seoLocale),
         description: creatorSeoDescription(c),
       });
     }
@@ -978,8 +978,18 @@ const HOME_CONTENT = `
         </div>
       </main>`;
 
-function injectMeta(shellHtml, { title: rawPageTitle, description, canonical, locale, alternates, image, ogType = "website", articlePublishedTime = null, ogImageWidth = 1200, ogImageHeight = 630 }) {
+function injectMeta(shellHtml, { title: rawPageTitle, description, canonical, locale, alternates, image, ogType = "website", articlePublishedTime = null, ogImageWidth = 1200, ogImageHeight = 630, robots = null }) {
   let html = shellHtml;
+  // <meta name="robots">: the shell's default is "index, follow, ..."; a page
+  // kept out of the index (e.g. a noindexed blog translation) overrides it.
+  if (robots) {
+    const robotsTag = `<meta name="robots" content="${robots}" />`;
+    if (/<meta\s+name="robots"/.test(html)) {
+      html = html.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/, robotsTag);
+    } else {
+      html = html.replace("</head>", `    ${robotsTag}\n  </head>`);
+    }
+  }
   // Same rule as <SEO>: " | Beta Ads" only when the whole title fits in 60.
   const title = formatSeoTitle(rawPageTitle);
   const canonicalUrl = toAbsolute(canonical);
@@ -1193,6 +1203,33 @@ function main() {
     caseStudyCount++;
   }
 
+  // Recap films: index + one watch page per film in src/data/films.ts.
+  // Copy mirrors the <SEO> calls in src/pages/Films.tsx and src/pages/FilmWatch.tsx.
+  // No JSON-LD here: the prerender captures the page's own VideoObject, and a
+  // second copy in the shell would duplicate it.
+  const { FILMS } = loadTsModule("src/data/films.ts", "films");
+  writeShell(path.join(DIST, "films", "index.html"), injectMeta(shell, {
+    title: "Campaign recap films from Twitch",
+    description: "Short recap films from Beta Ads campaigns on Twitch for Samsung, Surfshark, Glorious, NKI, Norstat and Gokstad Akademiet, with real clips from the streams.",
+    canonical: "/films",
+    locale: "en",
+    image: "/videos/surfshark-finland-recap-poster.webp",
+    ogImageWidth: 1600,
+    ogImageHeight: 900,
+  }));
+  for (const f of FILMS) {
+    writeShell(path.join(DIST, "films", f.slug, "index.html"), injectMeta(shell, {
+      title: f.seoTitle,
+      description: f.metaDescription,
+      canonical: `/films/${f.slug}`,
+      locale: "en",
+      image: `/videos/${f.slug}-recap-poster.webp`,
+      ogType: "video.other",
+      ogImageWidth: 1600,
+      ogImageHeight: 900,
+    }));
+  }
+
   // Comparison pages: hub + one shell per entry in src/data/competitors.ts.
   const { competitors, COMPARE_PUBLISHED } = loadTsModule("src/data/competitors.ts", "competitors");
   if (COMPARE_PUBLISHED) {
@@ -1255,10 +1292,13 @@ function main() {
     console.error("❌ parseBlogPosts() returned 0 posts — refusing to ship shells without blog coverage.");
     process.exit(1);
   }
-  // translationGroup -> the locales it exists in, for hreflang clusters.
+  // Slugs kept out of the index (src/data/blogIndexing.ts): robots noindex in
+  // the shell, and never listed as anyone's hreflang alternate.
+  const { NOINDEX_BLOG_SLUGS } = loadTsModule("src/data/blogIndexing.ts", "blog-indexing");
+  // translationGroup -> the indexable versions it exists in, for hreflang clusters.
   const groupMembers = new Map();
   for (const p of posts) {
-    if (!p.translationGroup) continue;
+    if (!p.translationGroup || NOINDEX_BLOG_SLUGS.has(p.slug)) continue;
     if (!groupMembers.has(p.translationGroup)) groupMembers.set(p.translationGroup, []);
     groupMembers.get(p.translationGroup).push(p);
   }
@@ -1266,12 +1306,18 @@ function main() {
     const canonical = `/blog/${post.slug}`;
     // Posts sharing a translationGroup are each other's language alternates, so
     // Google serves the right language per country instead of picking one.
-    const cluster = post.translationGroup ? groupMembers.get(post.translationGroup) : null;
+    const noindex = NOINDEX_BLOG_SLUGS.has(post.slug);
+    const cluster = post.translationGroup && !noindex ? groupMembers.get(post.translationGroup) : null;
     let alternates;
-    if (cluster && cluster.length > 1) {
+    if (noindex) {
+      alternates = undefined;
+    } else if (cluster && cluster.length > 1) {
       alternates = cluster.map((m) => ({ hreflang: m.locale, href: `/blog/${m.slug}` }));
-      const enSibling = cluster.find((m) => m.locale === "en");
-      alternates.push({ hreflang: "x-default", href: `/blog/${(enSibling || post).slug}` });
+      // x-default must be the same URL on every page of the cluster, or the
+      // set is not reciprocal: the English version, else the group's original
+      // (first in blogPostsAll order, before the per-locale files).
+      const xDefault = cluster.find((m) => m.locale === "en") || cluster[0];
+      alternates.push({ hreflang: "x-default", href: `/blog/${xDefault.slug}` });
     } else if (post.locale !== "en") {
       alternates = [
         { hreflang: post.locale, href: canonical },
@@ -1287,6 +1333,7 @@ function main() {
       image: post.image,
       ogType: "article",
       articlePublishedTime: post.dateISO || null,
+      robots: noindex ? "noindex, follow" : null,
     });
     // Inject BlogPosting + BreadcrumbList JSON-LD into the static shell so
     // Googlebot sees structured data on first-pass crawl (before JS hydration).
