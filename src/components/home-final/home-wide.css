@@ -335,3 +335,27 @@
   .bf .cnav__end{display:none}
 }
 .bf #how,.bf #formats,.bf #network,.bf #verification,.bf #tour,.bf #samsung,.bf #billing{scroll-margin-top:124px}
+
+/* Formats as a line-up (after apple.com/iphone): 4 × 2, all seven at once, the eighth books a demo.
+   No card box: the picture is the card, the text sits on the page under it. */
+.bf .fcards{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+.bf .fcard{display:flex;flex-direction:column;outline:none;border-radius:18px}
+.bf .fcard__media{position:relative;aspect-ratio:16/9;background:#0F1012;overflow:hidden;border-radius:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.bf .fcard:hover .fcard__media,.bf .fcard:focus-visible .fcard__media{transform:translateY(-4px);box-shadow:0 24px 48px -28px rgba(15,16,18,.55)}
+.bf .fcard:focus-visible .fcard__media{box-shadow:0 0 0 3px var(--ink)}
+.bf .fcard__media video,.bf .fcard__media img{display:block;width:100%;height:100%;object-fit:cover}
+.bf .fcard__tag{position:absolute;z-index:1;left:12px;top:12px;font-size:12px;font-weight:700;letter-spacing:.01em;padding:5px 10px;border-radius:999px;background:#E8394A;color:#fff}
+.bf .fcard__tag--fav{background:#fff;color:#0F1012;box-shadow:0 4px 14px -6px rgba(0,0,0,.5)}
+.bf .fcard__tag--fav::before{content:"★";color:#E8394A;margin-right:5px}
+.bf .fcard__body{padding:18px 8px 0;text-align:center;display:flex;flex-direction:column;flex:1}
+.bf .fcard__body b{font-size:20px;letter-spacing:-.02em;color:var(--ink)}
+.bf .fcard__d{font-size:14.5px;line-height:1.45;color:#5B5D63;margin:6px 0 0;flex:1}
+.bf .fcard__spec{font-size:13px;color:#8A8C92;margin:8px 0 0}
+.bf .fcard--demo{background:#0F1012;color:#fff;justify-content:center;align-items:center;text-align:center;gap:14px;padding:28px;aspect-ratio:16/9}
+.bf .fcard--demo b{font-size:22px;letter-spacing:-.02em}
+.bf .fcard--demo span{font-size:14.5px;color:#B3B5BA;max-width:260px}
+.bf .btn--light{background:#fff;color:#0F1012;gap:8px}
+.bf .btn--light:hover{background:#ECEBE7}
+@media (max-width:1100px){.bf .fcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bf .fcards{gap:22px 10px;margin-top:32px}.bf .fcard__media,.bf .fcard,.bf .fcard--demo{border-radius:12px}.bf .fcard__tag{left:6px;top:6px;font-size:10px;padding:3px 7px}.bf .fcard__body{padding:10px 2px 0}.bf .fcard__body b{font-size:15px}.bf .fcard__d{display:none}.bf .fcard__spec{font-size:11.5px;margin-top:3px}.bf .fcard--demo{padding:14px;gap:10px}.bf .fcard--demo b{font-size:15px}.bf .fcard--demo span{display:none}}
+@media (prefers-reduced-motion:reduce){.bf .fcard__media{transition:none}.bf .fcard:hover .fcard__media{transform:none}}
