@@ -443,9 +443,9 @@ export const FinalNav: React.FC = () => {
   );
 };
 
-/* Four short groups people look for, then every platform and market page on
-   one compact line (they matter for search, not for scanning). On phones the
-   groups fold shut so the footer is not a 40-link wall; the prerendered HTML
+/* Five groups in one row beside the brand. Every platform and market page is in
+   Platforms or Nordics, so there is no second line of the same links. On phones
+   the groups fold shut so the footer is not a 40-link wall; the prerendered HTML
    has them open. */
 const FOOT_COLS: { h: string; links: [string, string][] }[] = [
   { h: "Product", links: [["Campaign builder", "/campaign-builder"], ["Virtual product placement", "/virtual-product-placement"], ["Streamer Explorer", "/streamer-explorer"], ["Sponsor checker", "/twitch-sponsorship-checker"], ["Pricing", "/pricing"], ["Setup verification", "/campaign-compliance"], ["Brand safety", "/brand-safety"], ["Chat tracking", "/livestream-chat-engagement"], ["Reporting", "/reporting"], ["Programmatic", "/programmatic"]] },
@@ -455,7 +455,6 @@ const FOOT_COLS: { h: string; links: [string, string][] }[] = [
   { h: "Company", links: [["About", "/about"], ["Press", "/press"], ["Blog", "/blog"], ["Working with us", "/working-with-us"], ["Managed campaigns", "/managed-campaigns"], ["Self-serve for agencies", "/self-serve"], ["For marketing executives", "/for-marketing-executives"], ...(COMPARE_VISIBLE ? [["Compare", "/compare"] as [string, string]] : []), ["Contact", "/contact"], ["For streamers", "/streamers"], ["Kick streamers", "/kick-streamer-advertising"]] },
 ];
 
-const FOOT_MARKETS: [string, string][] = [["Twitch", "/twitch-advertising"], ["YouTube", "/youtube-advertising"], ["Kick", "/kick-advertising"], ["TikTok LIVE", "/tiktok-live-advertising"], ["Kick pricing", "/kick-advertising-cost"], ["Nordics", "/nordic-livestream-advertising"], ["Norge", "/norge"], ["Twitch agency Norway", "/twitch-agency-norway"], ["Twitch-byrå Norge", "/twitch-byra-norge"], ["Twitch-annonsering pris", "/twitch-annonsering-pris"], ["Kick Norge", "/kick-annonsering"], ["Kick Sverige", "/kick-annonsering-sverige"], ["Kick Danmark", "/kick-annoncering"], ["Kick Suomi", "/kick-mainonta"]];
 
 export const FinalFooter: React.FC = () => {
   const ref = React.useRef<HTMLElement>(null);
@@ -488,12 +487,6 @@ export const FinalFooter: React.FC = () => {
           ))}
         </nav>
       </div>
-      <nav className="foot__markets" aria-label="Platforms and markets">
-        <span>Platforms and markets</span>
-        {FOOT_MARKETS.map(([label, to]) => (
-          <Link key={label} to={to}>{label}</Link>
-        ))}
-      </nav>
       <div className="foot__bot">
         <span>Beta Agency AS</span>
         <span>Org.nr 933 303 136</span>

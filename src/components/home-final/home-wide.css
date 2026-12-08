@@ -56,7 +56,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf.bf--home .lg{padding:0}
   .bf.bf--home .foot{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
   .bf.bf--home .foot__top{padding-left:0;padding-right:0}
-  .bf.bf--home .foot__markets{padding-left:0;padding-right:0}
+  .bf.bf--home .foot__bot{padding-left:0;padding-right:0}
 }
 
 /* ---------- Engine ---------- */
