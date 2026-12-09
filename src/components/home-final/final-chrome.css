@@ -165,10 +165,8 @@
 .bf .nav__menu-k{padding:10px 0 2px 12px;font-size:12px;font-weight:600;color:var(--ink-3)}
 .bf .nav__dd-panel--res .nav__dd-side > a:last-child{margin-top:0}
 
-/* ---- phones and tablets: a solid header ----
-   The see-through header (82% + backdrop blur) let the page show through it
-   on iPhone, worst in in-app browsers like LinkedIn's, where the blur does not
-   run. Below 1100px the header and the chapter bar are solid. */
-@media (max-width:1100px){
-  .bf .nav,.bf .cnav{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
-}
+/* ---- a solid header ----
+   The see-through header (82% + backdrop blur) changed colour with whatever
+   scrolled behind it, black to grey to blotchy over video and light bands, and
+   in in-app browsers (LinkedIn on iPhone) the blur does not run at all. */
+.bf .nav,.bf .cnav{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
