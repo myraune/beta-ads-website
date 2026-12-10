@@ -502,6 +502,8 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
                       </ReactMarkdown>
                     </div>
                   )}
+                  {/* The sidebar CTA is desktop only. */}
+                  {isStreamerPost ? <StreamerInlineCTA language={postLocale} /> : <InlineCTA language={postLocale} />}
                   </>
                 ) : (
                   <div className="max-w-none">

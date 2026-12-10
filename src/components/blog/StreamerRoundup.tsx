@@ -222,8 +222,8 @@ export const StreamerRoundup: React.FC<Props> = ({ creators, market, copy }) => 
             <p className="text-background/60 text-sm max-w-md">{copy.ctaBody}</p>
           </div>
           <Link
-            to="/contact"
-            className="inline-flex items-center gap-2 shrink-0 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground px-7 h-12 text-sm font-medium transition-colors"
+            to="/demo"
+            className="inline-flex items-center gap-2 shrink-0 rounded-full bg-background hover:bg-background/90 text-foreground px-7 h-12 text-sm font-medium transition-colors"
           >
             {copy.ctaButton} <ArrowRight className="w-4 h-4" />
           </Link>

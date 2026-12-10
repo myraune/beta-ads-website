@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Calendar, Play, ArrowRight, Zap, TrendingUp } from "lucide-react";
+import { Calendar, Search, ArrowRight, Zap, TrendingUp } from "lucide-react";
 
 interface StickyCTAProps {
   language: string;
@@ -12,7 +12,7 @@ const ctaTranslations = {
     headline: "Ready to advertise on Twitch?",
     subheadline: "Reach Gen Z audiences with native overlay ads",
     bookCall: "Book a Call",
-    watchDemo: "Watch Demo",
+    checkSponsors: "See who sponsors streamers",
     or: "or",
     howItWorks: "How Twitch advertising works",
     whatItCosts: "What it costs",
@@ -21,7 +21,7 @@ const ctaTranslations = {
     headline: "Klar for Twitch-annonsering?",
     subheadline: "Nå Gen Z med native overlay-annonser",
     bookCall: "Book et møte",
-    watchDemo: "Se demo",
+    checkSponsors: "Se hvem som sponser streamere",
     or: "eller",
     howItWorks: "Slik fungerer Twitch-annonsering",
     whatItCosts: "Hva det koster",
@@ -30,7 +30,7 @@ const ctaTranslations = {
     headline: "Redo för Twitch-reklam?",
     subheadline: "Nå Gen Z med native overlay-annonser",
     bookCall: "Boka ett samtal",
-    watchDemo: "Se demo",
+    checkSponsors: "Se vem som sponsrar streamers",
     or: "eller",
     howItWorks: "Så fungerar Twitch-reklam",
     whatItCosts: "Vad det kostar",
@@ -39,7 +39,7 @@ const ctaTranslations = {
     headline: "Valmis Twitch-mainontaan?",
     subheadline: "Tavoita Gen Z native overlay-mainoksilla",
     bookCall: "Varaa puhelu",
-    watchDemo: "Katso demo",
+    checkSponsors: "Katso, kuka sponsoroi striimaajia",
     or: "tai",
     howItWorks: "Näin Twitch-mainonta toimii",
     whatItCosts: "Mitä se maksaa",
@@ -93,17 +93,15 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({ language }) => {
         {t.subheadline}
       </p>
 
-      <a
-        href="https://calendar.app.google/coW5NLQJtLxfRer19"
-        target="_blank"
-        rel="noopener noreferrer"
+      <Link
+        to="/demo"
         className="block mb-3"
       >
         <Button className="w-full gap-2" size="lg">
           <Calendar className="w-4 h-4" />
           {t.bookCall}
         </Button>
-      </a>
+      </Link>
 
       <div className="flex items-center gap-3 mb-3">
         <div className="flex-1 h-px bg-border/50" />
@@ -111,10 +109,10 @@ export const StickyCTA: React.FC<StickyCTAProps> = ({ language }) => {
         <div className="flex-1 h-px bg-border/50" />
       </div>
 
-      <Link to="/demo" className="block">
+      <Link to="/twitch-sponsorship-checker" className="block">
         <Button variant="outline" className="w-full gap-2" size="lg">
-          <Play className="w-4 h-4" />
-          {t.watchDemo}
+          <Search className="w-4 h-4" />
+          {t.checkSponsors}
         </Button>
       </Link>
 
@@ -195,16 +193,14 @@ export const InlineCTA: React.FC<StickyCTAProps> = ({ language }) => {
             {t.subheadline}
           </p>
         </div>
-        <a
-          href="https://calendar.app.google/coW5NLQJtLxfRer19"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/demo"
         >
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6 whitespace-nowrap gap-2">
+          <Button className="bg-background hover:bg-background/90 text-foreground rounded-full px-6 whitespace-nowrap gap-2">
             {t.bookCall}
             <ArrowRight className="w-4 h-4" />
           </Button>
-        </a>
+        </Link>
       </div>
       {/* Lower-commitment paths for cold readers */}
       <div className="mt-5 pt-4 border-t border-background/15 flex flex-wrap gap-x-6 gap-y-2">
@@ -215,6 +211,10 @@ export const InlineCTA: React.FC<StickyCTAProps> = ({ language }) => {
         <Link to="/twitch-advertising-cost" className="inline-flex items-center gap-1.5 text-sm text-background/70 hover:text-background transition-colors">
           <ArrowRight className="w-3.5 h-3.5" />
           {t.whatItCosts}
+        </Link>
+        <Link to="/twitch-sponsorship-checker" className="inline-flex items-center gap-1.5 text-sm text-background/70 hover:text-background transition-colors">
+          <ArrowRight className="w-3.5 h-3.5" />
+          {t.checkSponsors}
         </Link>
       </div>
     </div>

@@ -15,6 +15,8 @@ import { track } from "@vercel/analytics";
  */
 const EVENTS: { match: (href: string) => boolean; event: string }[] = [
   { match: (h) => h.includes("calendar.app.google"), event: "book_demo_click" },
+  // Intent to book, one step before the calendar and form on /demo.
+  { match: (h) => /^\/demo([?#]|$)/.test(h), event: "demo_page_click" },
   { match: (h) => h.startsWith("mailto:"), event: "email_click" },
   { match: (h) => h.startsWith("tel:"), event: "phone_click" },
   { match: (h) => h.includes("discord.gg"), event: "discord_click" },

@@ -19,16 +19,7 @@ const Contact: React.FC = () => {
             "description": "Get in touch with Beta Ads for native livestream advertising inquiries, demos, and partnership opportunities.",
             "url": "https://beta-ads.no/contact",
             "isPartOf": { "@id": "https://beta-ads.no/#website" },
-            "mainEntity": {
-              "@type": "Organization",
-              "name": "Beta Ads",
-              "email": "sales@beta-ads.no",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Oslo",
-                "addressCountry": "NO"
-              }
-            }
+            "mainEntity": { "@id": "https://beta-ads.no/#organization" }
           },
           {
             "@context": "https://schema.org",

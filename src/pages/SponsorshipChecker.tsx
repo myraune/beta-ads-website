@@ -145,6 +145,13 @@ const SponsorshipChecker: React.FC = () => {
   const boxRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
+  // Streamer profiles link here with ?streamer=login. Only fill in the name: a check
+  // is a paid Claude call, so it runs when the visitor presses Check.
+  useEffect(() => {
+    const login = new URLSearchParams(location.search).get("streamer");
+    if (login && /^\w{2,25}$/.test(login)) setQ(login);
+  }, []);
+
   // Channel autocomplete, debounced.
   useEffect(() => {
     const term = q.trim();

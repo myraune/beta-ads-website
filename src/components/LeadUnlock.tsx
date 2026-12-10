@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { track } from "@vercel/analytics";
 
 /* Sign-up that unlocks the gated tools (creative library videos, sponsorship checker searches).
    POST /api/creatives stores name, work email and company in the private Blob store, tagged
@@ -39,6 +40,10 @@ export const UnlockForm: React.FC<Props> = ({ onUnlocked, id, source, cta, layou
     }).then((res) => res.json()).catch(() => ({ error: "Something went wrong. Try again." }));
     if (r.error || !r.token) return setState({ busy: false, error: r.error || "Something went wrong. Try again." });
     writeToken(r.token);
+    // Only reached once the lead is stored. No name, email or company goes to analytics.
+    const payload = { path: window.location.pathname, source };
+    track("lead_unlock_submit", payload);
+    (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "lead_unlock_submit", payload);
     onUnlocked(r.token);
   };
 

@@ -229,7 +229,7 @@ export const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={resolvedOgImage} />
       <meta name="twitter:image:alt" content={ogImageAlt} />
-      <meta name="twitter:site" content="@betaads" />
+      <meta name="twitter:site" content="@betanordic" />
 
       {/* JSON-LD structured data */}
       {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((ld, i) => (

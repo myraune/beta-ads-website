@@ -28,66 +28,7 @@ const Index: React.FC = () => {
           { hreflang: "x-default", href: "/" },
         ]}
         jsonLd={[
-          {
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "@id": "https://beta-ads.no/#service",
-            parentOrganization: { "@id": "https://beta-ads.no/#organization" },
-            name: "Beta Ads",
-            legalName: "BETA AGENCY AS",
-            taxID: "933303136",
-            identifier: {
-              "@type": "PropertyValue",
-              name: "Norwegian Organization Number",
-              value: "933303136",
-            },
-            alternateName: ["Beta Ads Nordic", "Beta Ads Norway", "Beta Ads Norge"],
-            url: "https://beta-ads.no",
-            logo: {
-              "@type": "ImageObject",
-              url: "https://beta-ads.no/brand/beta-ads-logo-512.png",
-              width: 512,
-              height: 512,
-            },
-            description: "Native advertising platform for Twitch, YouTube and Kick livestreams in the Nordics. Custom overlay ads inside the stream that ad blockers can't remove.",
-            foundingDate: "2024-04-15",
-            slogan: "Your brand, live on Twitch – without interruptions",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Frosta",
-              addressRegion: "Trøndelag",
-              postalCode: "7633",
-              addressCountry: "NO",
-            },
-            areaServed: [
-              { "@type": "Country", name: "Norway", alternateName: "Norge" },
-              { "@type": "Country", name: "Sweden", alternateName: "Sverige" },
-              { "@type": "Country", name: "Finland", alternateName: "Suomi" },
-              { "@type": "Country", name: "Denmark", alternateName: "Danmark" },
-            ],
-            sameAs: [
-              "https://www.linkedin.com/company/beta-ads-nordics/",
-              "https://discord.gg/tSmM6XMEkn",
-              "https://www.instagram.com/betaadsofficial",
-              "https://twitter.com/betaads",
-            ],
-            contactPoint: {
-              "@type": "ContactPoint",
-              email: "sales@beta-ads.no",
-              telephone: "+47-46195548",
-              contactType: "Customer Service",
-              areaServed: ["NO", "SE", "DK", "FI"],
-              availableLanguage: ["Norwegian", "English", "Swedish", "Danish", "Finnish"],
-            },
-            founder: {
-              "@type": "Person",
-              "@id": "https://beta-ads.no/#founder",
-              name: "Andreas Myraune",
-              jobTitle: "Founder & CEO",
-              image: "https://myraune.com/about/andreas.jpg",
-              sameAs: ["https://www.linkedin.com/in/myraune", "https://myraune.com/about"],
-            },
-          },
+          // The company itself is described once, in index.html (#organization).
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",

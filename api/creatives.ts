@@ -16,7 +16,7 @@ import { FREE_IDS, libraryOrder } from "../src/data/creatives.js";
    The site's sales forms post here too (source "demo" from /demo, "request-access"
    from /login, "compare-<slug>" from /compare/*), with a message and a few form
    fields. Andreas sees every lead in /admin and the CRM's daily sync; with
-   RESEND_API_KEY and LEAD_NOTIFY_FROM set, a sales lead is also emailed to him.
+   RESEND_API_KEY and LEAD_NOTIFY_FROM set, every lead is also emailed to him.
    website is a honeypot: bots fill it, people never see it. */
 
 const PER_IP_HOUR = 10;
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     console.error("[creatives] saveLead failed", err);
     return json({ error: "We could not save your details. Email sales@beta-ads.no instead." }, 500);
   }
-  if (sales) await notifyLead(lead);
+  await notifyLead(lead);
   // The lead is saved; a token problem must not turn that into an error for the visitor.
   let token = "";
   try { token = issueToken(email); } catch (err) { console.error("[creatives] issueToken failed", err); }
@@ -97,7 +97,7 @@ export async function POST(request: Request) {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" })[c]!);
 
-/** Emails a sales lead to Andreas through Resend. Best effort: the lead is already
+/** Emails every new lead to Andreas through Resend, library and checker sign-ups included. Best effort: the lead is already
     saved, so a missing key or a Resend error is only logged. */
 async function notifyLead(lead: Record<string, string>) {
   const key = process.env.RESEND_API_KEY;

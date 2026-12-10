@@ -211,11 +211,9 @@ const TwitchByraNorge: React.FC = () => {
         jsonLd: [
           {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            dateModified: SIST_OPPDATERT,
-            name: "Beta Ads",
-            legalName: "BETA AGENCY AS",
-            alternateName: ["Beta Agency", "Beta"],
+            "@type": "Service",
+            name: "Twitch-byrå i Norge",
+            provider: { "@id": "https://beta-ads.no/#organization" },
             description:
               "Norsk Twitch-byrå som kjører native annonsering i direktesendinger på Twitch, Kick og YouTube Live.",
             url: "https://beta-ads.no/twitch-byra-norge",
@@ -232,8 +230,6 @@ const TwitchByraNorge: React.FC = () => {
               "Influencer marketing",
               "Native in-stream advertising",
             ],
-            address: { "@type": "PostalAddress", addressCountry: "NO", addressLocality: "Oslo" },
-            email: "sales@beta-ads.no",
           },
           {
             "@context": "https://schema.org",
