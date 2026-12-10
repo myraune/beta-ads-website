@@ -3,6 +3,12 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.beta-ads.no" }],
+      "destination": "https://beta-ads.no/:path*",
+      "permanent": true
+    },
+    {
       "source": "/blog/creator-marketing-lifecycle-broken-how-to-fix-2026",
       "destination": "/blog/beta-ads-2-0-platform-launch",
       "permanent": true
