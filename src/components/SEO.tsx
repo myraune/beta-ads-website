@@ -56,7 +56,7 @@ const OG_LOCALES: Record<PageLocale, string> = {
 };
 
 const SITE_URL = "https://beta-ads.no";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og/og-home.jpg`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og/beta-ads-livestream-ads.jpg`;
 const SITE_NAME = "Beta Ads";
 
 const toAbsolute = (href: string): string =>
