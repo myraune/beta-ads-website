@@ -347,3 +347,60 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @media (max-width:1100px){.bf .fcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.bf .fcards{gap:22px 10px;margin-top:32px}.bf .fcard__media,.bf .fcard,.bf .fcard--demo{border-radius:12px}.bf .fcard__tag{left:6px;top:6px;font-size:10px;padding:3px 7px}.bf .fcard__body{padding:10px 2px 0}.bf .fcard__body b{font-size:15px}.bf .fcard__d{display:none}.bf .fcard__spec{font-size:11.5px;margin-top:3px}.bf .fcard--demo{padding:14px;gap:10px}.bf .fcard--demo b{font-size:15px}.bf .fcard--demo span{display:none}}
 @media (prefers-reduced-motion:reduce){.bf .fcard__media{transition:none}.bf .fcard:hover .fcard__media{transform:none}}
+
+/* ---------- Engine animation candidates (?eng=1..3), only under .play ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .bf .eng[class*="eng--v"] .eng__art{transition:none;will-change:transform,filter}
+
+  /* 1 Beam: a glowing head runs the line and fills it red behind it; each dot
+     sends out a ring and the picture above lifts with a red glow. */
+  .bf .eng--v1 .eng__steps:after{content:"";position:absolute;left:13px;width:calc((100% + 32px) * .75);top:var(--dot);height:2px;margin-top:-1px;background:var(--sw);transform-origin:0 50%;transform:scaleX(0);opacity:0}
+  .bf .eng--v1.play .eng__steps:after{animation:engFill var(--eng-t) cubic-bezier(.6,0,.3,1) infinite}
+  .bf .eng--v1.play .eng__chip{animation-name:engChip2;transform:translateX(-50%);width:14px;height:14px;margin-top:-7px;border-radius:50%;box-shadow:0 0 0 5px rgba(232,57,74,.22),0 0 22px 4px rgba(232,57,74,.75)}
+  .bf .eng--v1 .eng__dot{position:relative;z-index:3}
+  .bf .eng--v1 .eng__dot:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sw);opacity:0}
+  .bf .eng--v1.play .eng__dot:after{animation:engRing var(--eng-t) ease-out infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4 + var(--eng-t) * .02)}
+  .bf .eng--v1.play .eng__step:nth-child(n) .eng__art{animation:engLift var(--eng-t) cubic-bezier(.3,.7,.2,1) infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+
+  /* 2 Chip: the !glorious pill rides the line and docks on each number; the
+     picture pops, the title turns red and the points tick off one by one. */
+  .bf .eng--v2.play .eng__chip{width:auto;height:26px;margin-top:-13px;padding:0 11px;border-radius:13px;font-size:12.5px;font-weight:700;line-height:26px;letter-spacing:-.01em;color:#fff;transform:translateX(-50%);box-shadow:0 0 0 4px var(--paper),0 8px 22px rgba(232,57,74,.45);animation-name:engChip2}
+  .bf .eng--v2.play .eng__art{animation:engPop var(--eng-t) cubic-bezier(.34,1.56,.64,1) infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+  .bf .eng--v2.play .eng__t{animation:engRed var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+  .bf .eng--v2.play .eng__step li:before{animation:engTick var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+  .bf .eng--v2.play .eng__step li:nth-child(2):before{animation-name:engTick2}
+  .bf .eng--v2.play .eng__step li:nth-child(3):before{animation-name:engTick3}
+
+  /* 3 Stories: four bars fill in turn; the step on air is in colour, the
+     others grey and dimmed. */
+  .bf .eng--v3 .eng__line,.bf .eng--v3 .eng__chip{display:none!important}
+  .bf .eng--v3 .eng__step:before{content:"";position:absolute;left:36px;right:0;top:calc(var(--dot) - 1.5px);height:3px;border-radius:2px;background:var(--line);background-image:linear-gradient(var(--sw),var(--sw));background-repeat:no-repeat;background-size:0 100%}
+  .bf .eng--v3.play .eng__step:before{animation:engBar0 var(--eng-t) linear infinite}
+  .bf .eng--v3.play .eng__step:nth-child(4):before{animation-name:engBar1}
+  .bf .eng--v3.play .eng__step:nth-child(5):before{animation-name:engBar2}
+  .bf .eng--v3.play .eng__step:nth-child(6):before{animation-name:engBar3}
+  .bf .eng--v3.play .eng__step>*:not(.eng__dot){animation:engFocus var(--eng-t) ease-in-out infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+  .bf .eng--v3.play .eng__step .eng__art{animation-name:engFocusArt}
+}
+@keyframes engFill{0%,17.5%{transform:scaleX(0);opacity:1}25%,42.5%{transform:scaleX(.3333)}50%,67.5%{transform:scaleX(.6667)}75%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+@keyframes engRing{0%{transform:scale(1);opacity:.9}12%{transform:scale(2.6);opacity:0}100%{opacity:0}}
+@keyframes engLift{0%,100%{transform:none;filter:none}5%,20%{transform:translateY(-14px) scale(1.03);filter:drop-shadow(0 18px 26px rgba(232,57,74,.35))}29%{transform:none;filter:none}}
+@keyframes engChip2{
+  0%,17.5%{left:13px;opacity:1}
+  25%,42.5%{left:calc((100% + 32px) * .25 + 13px)}
+  50%,67.5%{left:calc((100% + 32px) * .5 + 13px)}
+  75%,92%{left:calc((100% + 32px) * .75 + 13px);opacity:1}
+  96%{left:calc((100% + 32px) * .75 + 13px);opacity:0}
+  97%,100%{left:13px;opacity:0}
+}
+@keyframes engPop{0%,100%{transform:none}6%{transform:translateY(-12px) scale(1.06)}12%,20%{transform:translateY(-6px) scale(1.03)}28%{transform:none}}
+@keyframes engRed{0%,23%{color:var(--sw)}26%,100%{color:var(--ink)}}
+@keyframes engTick{0%,4%{background:transparent;border-color:var(--ink-4)}6%,23%{background:var(--sw);border-color:var(--sw)}26%,100%{background:transparent;border-color:var(--ink-4)}}
+@keyframes engTick2{0%,9%{background:transparent;border-color:var(--ink-4)}11%,23%{background:var(--sw);border-color:var(--sw)}26%,100%{background:transparent;border-color:var(--ink-4)}}
+@keyframes engTick3{0%,14%{background:transparent;border-color:var(--ink-4)}16%,23%{background:var(--sw);border-color:var(--sw)}26%,100%{background:transparent;border-color:var(--ink-4)}}
+@keyframes engBar0{0%{background-size:0 100%}25%,96%{background-size:100% 100%}100%{background-size:0 100%}}
+@keyframes engBar1{0%,25%{background-size:0 100%}50%,96%{background-size:100% 100%}100%{background-size:0 100%}}
+@keyframes engBar2{0%,50%{background-size:0 100%}75%,96%{background-size:100% 100%}100%{background-size:0 100%}}
+@keyframes engBar3{0%,75%{background-size:0 100%}96%{background-size:100% 100%}100%{background-size:0 100%}}
+@keyframes engFocus{0%,100%{opacity:.38}4%,22%{opacity:1}28%{opacity:.38}}
+@keyframes engFocusArt{0%,100%{opacity:.5;filter:grayscale(1);transform:scale(.94)}4%,22%{opacity:1;filter:none;transform:none}28%{opacity:.5;filter:grayscale(1);transform:scale(.94)}}

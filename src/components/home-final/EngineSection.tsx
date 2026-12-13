@@ -31,9 +31,12 @@ export const EngineSection: React.FC = () => {
     if (!el || navigator.webdriver || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.classList.add("armed");
+    // Animation candidates while we pick one: /?eng=1 ... /?eng=3.
+    const v = Number(new URLSearchParams(window.location.search).get("eng"));
+    if (v >= 1 && v <= 3) el.classList.add(`eng--v${v}`);
     const io = new IntersectionObserver(([e]) => el.classList.toggle("play", e.isIntersecting), { threshold: 0.2 });
     io.observe(el);
-    return () => { io.disconnect(); el.classList.remove("armed", "play"); };
+    return () => { io.disconnect(); el.classList.remove("armed", "play", "eng--v1", "eng--v2", "eng--v3"); };
   }, []);
 
   return (
