@@ -71,6 +71,7 @@ const STATIC_ROUTES = [
   "/twitch-byra-norge",
   "/gaming-influencer-byra-norge",
   "/sponse-streamer-pris",
+  "/twitch-advertising-companies-nordics",
   "/beste-twitch-byra-norge",
   "/twitch-agency-norway",
   "/livestream-chat-engagement",

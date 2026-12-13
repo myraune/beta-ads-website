@@ -41,6 +41,11 @@ const SECTIONS = [
     routes: ["/pricing", "/twitch-advertising-cost", "/twitch-annonsering-pris", "/kick-advertising-cost"],
   },
   {
+    title: "Choosing a company",
+    note: "Sourced, unranked overview of who sells what on Twitch in the Nordics.",
+    routes: ["/twitch-advertising-companies-nordics"],
+  },
+  {
     title: "Guides for buyers in Norway",
     note: "Norwegian-language guides: agency types, what a streamer sponsorship costs, and a sourced overview of agencies.",
     routes: ["/gaming-influencer-byra-norge", "/sponse-streamer-pris", "/beste-twitch-byra-norge"],

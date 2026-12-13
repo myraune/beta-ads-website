@@ -43,6 +43,7 @@ const STATIC_PAGES = [
   { path: "/twitch-byra-norge", priority: "0.9", changefreq: "monthly" },
   { path: "/gaming-influencer-byra-norge", priority: "0.8", changefreq: "monthly" },
   { path: "/sponse-streamer-pris", priority: "0.8", changefreq: "monthly" },
+  { path: "/twitch-advertising-companies-nordics", priority: "0.8", changefreq: "monthly" },
   { path: "/beste-twitch-byra-norge", priority: "0.8", changefreq: "monthly" },
   { path: "/twitch-agency-norway", priority: "0.9", changefreq: "monthly" },
   { path: "/livestream-chat-engagement", priority: "0.9", changefreq: "monthly" },

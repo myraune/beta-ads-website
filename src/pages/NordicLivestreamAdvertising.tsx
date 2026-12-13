@@ -311,6 +311,11 @@ const NordicLivestreamAdvertising: React.FC = () => {
               </div>
             ))}
           </div>
+          <p className="text-sm text-muted-foreground mt-12">
+            Comparing suppliers? See{" "}
+            <Link to="/twitch-advertising-companies-nordics" className="text-foreground underline decoration-border underline-offset-2 hover:text-primary">Twitch advertising companies in the Nordics</Link>
+            , with sources.
+          </p>
         </div>
       </section>
 

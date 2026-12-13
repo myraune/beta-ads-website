@@ -32,6 +32,7 @@ const NordicLivestreamAdvertising = lazy(() => import("./pages/NordicLivestreamA
 const TwitchByraNorge = lazy(() => import("./pages/TwitchByraNorge"));
 const GamingInfluencerByraNorge = lazy(() => import("./pages/GamingInfluencerByraNorge"));
 const SponseStreamerPris = lazy(() => import("./pages/SponseStreamerPris"));
+const TwitchCompaniesNordics = lazy(() => import("./pages/TwitchCompaniesNordics"));
 const BesteTwitchByraNorge = lazy(() => import("./pages/BesteTwitchByraNorge"));
 const TwitchAgencyNorway = lazy(() => import("./pages/TwitchAgencyNorway"));
 const LivestreamChatEngagement = lazy(() => import("./pages/LivestreamChatEngagement"));
@@ -236,6 +237,7 @@ const App = () => {
               <Route path="/twitch-byra-norge" element={<TwitchByraNorge />} />
               <Route path="/gaming-influencer-byra-norge" element={<GamingInfluencerByraNorge />} />
               <Route path="/sponse-streamer-pris" element={<SponseStreamerPris />} />
+              <Route path="/twitch-advertising-companies-nordics" element={<TwitchCompaniesNordics />} />
               <Route path="/beste-twitch-byra-norge" element={<BesteTwitchByraNorge />} />
               <Route path="/twitch-agency-norway" element={<TwitchAgencyNorway />} />
               <Route path="/livestream-chat-engagement" element={<LivestreamChatEngagement />} />

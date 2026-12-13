@@ -389,6 +389,12 @@ const STATIC_PAGES = [
     ogImageHeight: 630,
   },
   {
+    route: "/twitch-advertising-companies-nordics",
+    title: "Twitch Advertising Companies in the Nordics 2026 | Beta Ads",
+    description:
+      "Which companies can run Twitch advertising in Norway, Sweden, Denmark and Finland, grouped by what you need to buy. Every fact is sourced.",
+  },
+  {
     route: "/beste-twitch-byra-norge",
     title: "Twitch-byråer i Norge 2026: oversikt med kilder | Beta Ads",
     description:

@@ -573,6 +573,11 @@ const TwitchAgencyNorway: React.FC = () => {
               <div className="pb-5 text-sm text-muted-foreground leading-relaxed">{f.a}</div>
             </details>
           ))}
+          <p className="text-sm text-muted-foreground mt-8">
+            Comparing suppliers? See{" "}
+            <Link to="/twitch-advertising-companies-nordics" className="text-foreground underline decoration-border underline-offset-2 hover:text-primary">Twitch advertising companies in the Nordics</Link>
+            , with sources.
+          </p>
         </div>
       </section>
     </MarketingPageLayout>
