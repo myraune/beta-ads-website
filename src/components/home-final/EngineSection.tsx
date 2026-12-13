@@ -5,12 +5,10 @@ import { KickMark, TwitchMark, YouTubeMark } from "./marks";
 /* The product as one system (after the engine diagram on enlacelabs.ai): what
    you bring on the left, the four steps Beta Ads runs in the middle under their
    3D pictures (from the light banner series, ~/dev/beta-marketing-banners),
-   where it plays on the right. One 7.2 s CSS loop (home-wide.css) under .play,
-   only while on screen: the three inputs light up and run in along the wires,
-   the !glorious chip stops at each step while its picture lifts and the status
-   line says what is happening, then the signal fans out to Twitch, YouTube and
-   Kick. The prerender and reduced motion get the finished picture. Glorious
-   figures are from its case page (25 creators, 137K+ views). */
+   where it plays on the right. One 4.8 s CSS loop (home-wide.css) under .play,
+   only while on screen: the three input wires draw in red and meet in one
+   line, which runs on through the four steps and flashes each number as it
+   passes. The prerender and reduced motion get the still diagram. */
 
 /* The four steps are also the chapters of the page: each one links down to
    its section, and the same numbered dot marks that section. */
@@ -63,30 +61,29 @@ export const EngineSection: React.FC = () => {
 
       <div className="eng__grid">
         <div className="eng__arts" aria-hidden="true">
-          {STEPS.map((s, i) => (
-            <img key={s.art} className="eng__art" style={{ "--i": i } as React.CSSProperties} src={`/home/art/${s.art}.webp`} alt="" width={960} height={860} loading="lazy" decoding="async" />
+          {STEPS.map((s) => (
+            <img key={s.art} className="eng__art" src={`/home/art/${s.art}.webp`} alt="" width={960} height={860} loading="lazy" decoding="async" />
           ))}
         </div>
 
         <div className="eng__col eng__col--in">
           <div className="eng__k">You bring</div>
           <ul className="eng__list eng__list--in">
-            {IN.map(([t, d], i) => (
-              <li key={t} className={i === 0 ? "on" : undefined} style={{ "--i": i } as React.CSSProperties}><b>{t}</b><span>{d}</span></li>
+            {IN.map(([t, d]) => (
+              <li key={t}><b>{t}</b><span>{d}</span></li>
             ))}
           </ul>
         </div>
 
         <svg className="eng__wire eng__wire--in" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
           {WIRE_IN.map((d) => <path key={d} d={d} />)}
-          {WIRE_IN.map((d, i) => <path key={`h${d}`} className="hot" d={d} pathLength={1} style={{ "--i": i } as React.CSSProperties} />)}
+          {WIRE_IN.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
         </svg>
 
         <div className="eng__mid">
           <div className="eng__k">Beta Ads</div>
           <div className="eng__steps">
             <span className="eng__line" aria-hidden="true" />
-            <span className="eng__chip" aria-hidden="true">!glorious</span>
             {STEPS.map((s, i) => (
               <div className="eng__step" key={s.t} style={{ "--i": i } as React.CSSProperties}>
                 <i className="eng__dot">{i + 1}</i>
@@ -103,7 +100,6 @@ export const EngineSection: React.FC = () => {
 
         <svg className="eng__wire eng__wire--out" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
           {WIRE_OUT.map((d) => <path key={d} d={d} />)}
-          {WIRE_OUT.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
         </svg>
 
         <div className="eng__col eng__col--out">
