@@ -302,7 +302,7 @@ export const HomeFinal: React.FC = () => {
         {/* 7 CLOSE */}
         <section className="close">
           <div className="close__in reveal">
-            <img className="close__art" src="/home/art/logo.webp" alt="" width={900} height={616} loading="lazy" decoding="async" />
+            <img className="close__art" src="/home/art/logo.webp" alt="" width={680} height={465} loading="lazy" decoding="async" />
             <h2><b>Plan your first</b> <span>livestream campaign.</span></h2>
             <p>In 30 minutes we shortlist streamers for your market, show the overlay with your creative, and estimate delivery for your budget.</p>
             <div className="hero__cta">

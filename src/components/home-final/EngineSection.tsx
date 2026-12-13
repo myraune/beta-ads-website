@@ -62,7 +62,7 @@ export const EngineSection: React.FC = () => {
       <div className="eng__grid">
         <div className="eng__arts" aria-hidden="true">
           {STEPS.map((s) => (
-            <img key={s.art} className="eng__art" src={`/home/art/${s.art}.webp`} alt="" width={960} height={860} loading="lazy" decoding="async" />
+            <img key={s.art} className="eng__art" src={`/home/art/${s.art}.webp`} alt="" width={480} height={430} loading="lazy" decoding="async" />
           ))}
         </div>
 

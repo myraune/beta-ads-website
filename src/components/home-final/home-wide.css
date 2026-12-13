@@ -77,7 +77,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__list--out .mark{width:20px;height:20px;flex:none}
 .bf .eng__wire{display:block;width:64px;height:192px;margin-top:48px;overflow:visible}
 .bf .eng__wire path{fill:none;stroke:var(--ink-4);stroke-width:1;vector-effect:non-scaling-stroke}
-.bf .eng__wire path.hot{stroke:var(--sw);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px rgba(232,57,74,.7))}
+.bf .eng__wire path.hot{stroke:var(--sw);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
 .bf .eng__steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .bf .eng__line{position:absolute;left:0;right:0;top:32px;border-top:1.5px dotted var(--ink-4)}
 .bf .eng__line:after{content:"";position:absolute;left:0;right:0;top:-1.75px;height:2px;background:var(--sw);transform-origin:left;transform:scaleX(0);box-shadow:0 0 6px rgba(232,57,74,.6)}
