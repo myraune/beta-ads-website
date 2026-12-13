@@ -4,7 +4,7 @@ import { A, Arrow } from "./FinalChrome";
 /* The four steps of a campaign in a row, each under its own 3D picture (from
    the light banner series, ~/dev/beta-marketing-banners). A marker travels the
    line and stops at each step while the status line says what is happening. One
-   8 s CSS loop (home-wide.css) under .play, only while on screen. The prerender
+   5.2 s CSS loop (home-wide.css) under .play, only while on screen. The prerender
    and reduced motion get the finished picture. Glorious figures are from its
    case page (25 creators, 137K+ views). */
 

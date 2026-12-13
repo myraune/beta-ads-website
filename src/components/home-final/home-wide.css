@@ -60,7 +60,8 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 }
 
 /* ---------- Engine ---------- */
-.bf .eng{padding:0 var(--gut) 140px}
+/* --eng-t: one round of the marker through the four steps */
+.bf .eng{--eng-t:5.2s;padding:0 var(--gut) 140px}
 /* --dot: middle of the numbered dots, below the pictures (960 x 860) */
 .bf .eng__mid{margin-top:48px;container-type:inline-size}
 .bf .eng__steps{position:relative;--dot:calc((100cqw - 96px) / 4 * 860 / 960 + 37px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
@@ -82,9 +83,9 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__status span:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sw)}
 .bf .eng__status span:last-child{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-  .bf .eng.play .eng__chip{display:block;animation:engChip 8s cubic-bezier(.6,0,.3,1) infinite}
-  .bf .eng.play .eng__step .eng__dot{animation:engDot 8s linear infinite;animation-delay:calc(var(--i) * 2s)}
-  .bf .eng.play .eng__status span{opacity:0;animation:engTxt 8s linear infinite;animation-delay:calc(var(--i) * 2s)}
+  .bf .eng.play .eng__chip{display:block;animation:engChip var(--eng-t) cubic-bezier(.6,0,.3,1) infinite}
+  .bf .eng.play .eng__step .eng__dot{animation:engDot var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+  .bf .eng.play .eng__status span{opacity:0;animation:engTxt var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
 }
 @keyframes engChip{
   0%,17.5%{left:-18px;opacity:1}
