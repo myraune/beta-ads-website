@@ -59,17 +59,31 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf.bf--home .foot__bot{padding-left:0;padding-right:0}
 }
 
-/* ---------- Engine ---------- */
-/* --eng-t: one round of the marker through the four steps */
-.bf .eng{--eng-t:5.2s;padding:0 var(--gut) 140px}
-/* --dot: middle of the numbered dots, below the pictures (960 x 860) */
-.bf .eng__mid{margin-top:48px;container-type:inline-size}
-.bf .eng__steps{position:relative;--dot:calc((100cqw - 96px) / 4 * 860 / 960 + 37px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
-.bf .eng__line{position:absolute;left:0;right:0;top:var(--dot);border-top:1.5px dotted var(--ink-4)}
-.bf .eng__step{position:relative}
-.bf .eng__art{display:block;width:100%;height:auto;margin-bottom:24px}
+/* ---------- Engine: you bring -> four steps -> plays on ---------- */
+/* --eng-t: one round through the system. Phases, as % of it: inputs run in
+   0-10, the chip holds on step k from 10 + 16k for 14, the signal runs out
+   to the platforms 76-90, the platforms show Live until 98. */
+.bf .eng{--eng-t:7.2s;padding:0 var(--gut) 140px}
+.bf .eng__grid{display:grid;grid-template-columns:minmax(190px,1fr) 64px minmax(0,3.8fr) 64px minmax(170px,.9fr);grid-template-rows:auto auto;margin-top:72px;align-items:start}
+.bf .eng__arts{grid-column:3;grid-row:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-bottom:12px}
+.bf .eng__art{display:block;width:100%;height:auto}
 .bf .close__art{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 32px}
-.bf .eng__dot{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-style:normal;font-size:12px;font-weight:700;color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.bf .eng__grid>.eng__col,.bf .eng__grid>.eng__wire,.bf .eng__grid>.eng__mid{grid-row:2}
+.bf .eng__k{border-top:1.5px solid var(--ink);padding-top:12px;height:48px;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.bf .eng__list li{position:relative;height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bf .eng__list li.on{background:rgba(15,16,18,.045)}
+.bf .eng__list b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.bf .eng__list span{font-size:12.5px;color:var(--ink-3);font-weight:500}
+.bf .eng__list--out li{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+.bf .eng__list--out .mark{width:20px;height:20px;flex:none}
+.bf .eng__list--out li:after{content:"Live";position:absolute;right:12px;top:50%;margin-top:-10px;height:20px;padding:0 8px;border-radius:10px;background:var(--sw);color:#fff;font-size:11px;font-weight:700;line-height:20px;opacity:0;transform:scale(.6)}
+.bf .eng__wire{display:block;width:64px;height:192px;margin-top:48px;overflow:visible}
+.bf .eng__wire path{fill:none;stroke:var(--ink-4);stroke-width:1;vector-effect:non-scaling-stroke}
+.bf .eng__wire path.hot{stroke:var(--sw);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0;filter:drop-shadow(0 0 3px rgba(232,57,74,.7))}
+.bf .eng__steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.bf .eng__line{position:absolute;left:0;right:0;top:32px;border-top:1.5px dotted var(--ink-4)}
+.bf .eng__step{position:relative;padding-top:19px}
+.bf .eng__dot{position:relative;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-style:normal;font-size:12px;font-weight:700;color:var(--ink)}
 .bf .eng__t{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .bf .eng__t svg{opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
 .bf .eng__t:hover svg{opacity:1;transform:none}
@@ -77,26 +91,40 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__step ul{margin-top:16px}
 .bf .eng__step li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);font-weight:500}
 .bf .eng__step li:before{content:"";width:10px;height:10px;border-radius:50%;border:1px solid var(--ink-4);flex:none}
-.bf .eng__chip{position:absolute;top:var(--dot);left:-18px;z-index:2;display:none;width:10px;height:10px;margin-top:-5px;border-radius:3px;background:var(--sw);box-shadow:0 0 0 4px var(--paper);font-size:0;color:transparent;overflow:hidden}
+.bf .eng__chip{position:absolute;top:32px;left:13px;z-index:4;display:none;height:24px;margin-top:-12px;padding:0 10px;border-radius:12px;background:var(--sw);color:#fff;font-size:12px;font-weight:700;line-height:24px;letter-spacing:-.01em;white-space:nowrap;transform:translateX(-50%);box-shadow:0 0 0 4px var(--paper),0 6px 18px rgba(232,57,74,.45)}
 .bf .eng__status{position:relative;margin-top:36px;height:24px;font-size:15px;font-weight:600;letter-spacing:-.01em}
 .bf .eng__status span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;opacity:0}
 .bf .eng__status span:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sw)}
 .bf .eng__status span:last-child{opacity:1}
 @media (prefers-reduced-motion:no-preference){
+  .bf .eng.play .eng__list li.on{background:none}
+  .bf .eng.play .eng__list--in li{animation:engIn var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) * .03)}
+  .bf .eng.play .eng__wire--in path.hot{animation:engWireIn var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) * .03)}
   .bf .eng.play .eng__chip{display:block;animation:engChip var(--eng-t) cubic-bezier(.6,0,.3,1) infinite}
-  .bf .eng.play .eng__step .eng__dot{animation:engDot var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
-  .bf .eng.play .eng__status span{opacity:0;animation:engTxt var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
+  .bf .eng.play .eng__dot{animation:engDot var(--eng-t) linear infinite;animation-delay:calc(var(--eng-t) * (.1 + var(--i) * .16))}
+  .bf .eng.play .eng__art{animation:engLift var(--eng-t) cubic-bezier(.3,.7,.2,1) infinite;animation-delay:calc(var(--eng-t) * (.1 + var(--i) * .16))}
+  .bf .eng.play .eng__status span{opacity:0;animation:engTxt var(--eng-t) linear infinite;animation-delay:calc(var(--eng-t) * (.1 + var(--i) * .16))}
+  .bf .eng.play .eng__wire--out path.hot{animation:engWireOut var(--eng-t) linear infinite}
+  .bf .eng.play .eng__list--out li{animation:engOut var(--eng-t) linear infinite}
+  .bf .eng.play .eng__list--out li:after{animation:engLive var(--eng-t) cubic-bezier(.34,1.56,.64,1) infinite}
 }
+@keyframes engIn{0%{background:rgba(232,57,74,.1)}6%{background:rgba(232,57,74,.1)}12%,100%{background:transparent}}
+@keyframes engWireIn{0%{stroke-dashoffset:1;opacity:1}5%{stroke-dashoffset:0;opacity:1}10%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes engChip{
-  0%,17.5%{left:-18px;opacity:1}
-  25%,42.5%{left:calc((100% + 32px) * .25 - 18px)}
-  50%,67.5%{left:calc((100% + 32px) * .5 - 18px)}
-  75%,92%{left:calc((100% + 32px) * .75 - 18px);opacity:1}
-  96%{left:calc((100% + 32px) * .75 - 18px);opacity:0}
-  97%,100%{left:-18px;opacity:0}
+  0%,7%{left:13px;opacity:0}
+  10%,24%{left:13px;opacity:1}
+  26%,40%{left:calc((100% + 32px) * .25 + 13px)}
+  42%,56%{left:calc((100% + 32px) * .5 + 13px)}
+  58%,72%{left:calc((100% + 32px) * .75 + 13px);opacity:1}
+  77%{left:100%;opacity:1}
+  79%,100%{left:100%;opacity:0}
 }
-@keyframes engDot{0%,22%{background:var(--sw);border-color:var(--sw);color:#fff}25%,100%{background:var(--paper);border-color:var(--ink);color:var(--ink)}}
-@keyframes engTxt{0%{opacity:0}2%,21%{opacity:1}24%,100%{opacity:0}}
+@keyframes engDot{0%,14%{background:var(--sw);border-color:var(--sw);color:#fff}16%,100%{background:var(--paper);border-color:var(--ink);color:var(--ink)}}
+@keyframes engLift{0%,100%{transform:none;filter:none}3%,13%{transform:translateY(-14px) scale(1.03);filter:drop-shadow(0 18px 26px rgba(232,57,74,.32))}17%{transform:none;filter:none}}
+@keyframes engTxt{0%{opacity:0}1.5%,14%{opacity:1}16%,100%{opacity:0}}
+@keyframes engWireOut{0%,76%{stroke-dashoffset:1;opacity:0}77%{stroke-dashoffset:1;opacity:1}83%,94%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes engOut{0%,82%{background:transparent}85%,96%{background:rgba(232,57,74,.08)}99%,100%{background:transparent}}
+@keyframes engLive{0%,82%{opacity:0;transform:scale(.6)}85%,95%{opacity:1;transform:none}98%,100%{opacity:0;transform:scale(.6)}}
 
 /* ---------- The screens, behind tabs ---------- */
 .bf .prod{padding:0 var(--gut) 130px}
@@ -206,6 +234,12 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @media (max-width:1100px){
   .bf .wide-h{grid-template-columns:1fr;gap:20px}
   .bf .wide-h>div:last-child{justify-self:start}
+  .bf .eng__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;margin-top:56px}
+  .bf .eng__grid>.eng__col--in{grid-column:1;grid-row:1}
+  .bf .eng__grid>.eng__col--out{grid-column:2;grid-row:1}
+  .bf .eng__grid>.eng__arts{grid-column:1/-1;grid-row:2;gap:24px;margin-bottom:-16px}
+  .bf .eng__grid>.eng__mid{grid-column:1/-1;grid-row:3}
+  .bf .eng__wire{display:none}
   .bf .eng__steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
   .bf .trio .close__in{padding-top:72px;padding-bottom:88px}
   .bf .eng__line,.bf .eng__chip{display:none!important}
@@ -217,6 +251,12 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .band:before{height:120px}
 }
 @media (max-width:760px){
+  .bf .eng__grid{grid-template-columns:1fr;gap:32px}
+  .bf .eng__grid>.eng__col--out{display:none}
+  .bf .eng__grid>.eng__col--in{order:-1}
+  .bf .eng__grid>.eng__col--in,.bf .eng__grid>.eng__arts,.bf .eng__grid>.eng__mid{grid-column:1;grid-row:auto}
+  .bf .eng__arts{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-bottom:0}
+  .bf .eng__list li{height:56px}
   .bf .eng__steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px}
   .bf .eng__step ul{display:none}
   .bf .eng,.bf .prod,.bf .gal{padding-bottom:110px}
@@ -348,59 +388,3 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @media (max-width:560px){.bf .fcards{gap:22px 10px;margin-top:32px}.bf .fcard__media,.bf .fcard,.bf .fcard--demo{border-radius:12px}.bf .fcard__tag{left:6px;top:6px;font-size:10px;padding:3px 7px}.bf .fcard__body{padding:10px 2px 0}.bf .fcard__body b{font-size:15px}.bf .fcard__d{display:none}.bf .fcard__spec{font-size:11.5px;margin-top:3px}.bf .fcard--demo{padding:14px;gap:10px}.bf .fcard--demo b{font-size:15px}.bf .fcard--demo span{display:none}}
 @media (prefers-reduced-motion:reduce){.bf .fcard__media{transition:none}.bf .fcard:hover .fcard__media{transform:none}}
 
-/* ---------- Engine animation candidates (?eng=1..3), only under .play ---------- */
-@media (prefers-reduced-motion:no-preference){
-  .bf .eng[class*="eng--v"] .eng__art{transition:none;will-change:transform,filter}
-
-  /* 1 Beam: a glowing head runs the line and fills it red behind it; each dot
-     sends out a ring and the picture above lifts with a red glow. */
-  .bf .eng--v1 .eng__steps:after{content:"";position:absolute;left:13px;width:calc((100% + 32px) * .75);top:var(--dot);height:2px;margin-top:-1px;background:var(--sw);transform-origin:0 50%;transform:scaleX(0);opacity:0}
-  .bf .eng--v1.play .eng__steps:after{animation:engFill var(--eng-t) cubic-bezier(.6,0,.3,1) infinite}
-  .bf .eng--v1.play .eng__chip{animation-name:engChip2;transform:translateX(-50%);width:14px;height:14px;margin-top:-7px;border-radius:50%;box-shadow:0 0 0 5px rgba(232,57,74,.22),0 0 22px 4px rgba(232,57,74,.75)}
-  .bf .eng--v1 .eng__dot{position:relative;z-index:3}
-  .bf .eng--v1 .eng__dot:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--sw);opacity:0}
-  .bf .eng--v1.play .eng__dot:after{animation:engRing var(--eng-t) ease-out infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4 + var(--eng-t) * .02)}
-  .bf .eng--v1.play .eng__step:nth-child(n) .eng__art{animation:engLift var(--eng-t) cubic-bezier(.3,.7,.2,1) infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
-
-  /* 2 Chip: the !glorious pill rides the line and docks on each number; the
-     picture pops, the title turns red and the points tick off one by one. */
-  .bf .eng--v2.play .eng__chip{width:auto;height:26px;margin-top:-13px;padding:0 11px;border-radius:13px;font-size:12.5px;font-weight:700;line-height:26px;letter-spacing:-.01em;color:#fff;transform:translateX(-50%);box-shadow:0 0 0 4px var(--paper),0 8px 22px rgba(232,57,74,.45);animation-name:engChip2}
-  .bf .eng--v2.play .eng__art{animation:engPop var(--eng-t) cubic-bezier(.34,1.56,.64,1) infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
-  .bf .eng--v2.play .eng__t{animation:engRed var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
-  .bf .eng--v2.play .eng__step li:before{animation:engTick var(--eng-t) linear infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
-  .bf .eng--v2.play .eng__step li:nth-child(2):before{animation-name:engTick2}
-  .bf .eng--v2.play .eng__step li:nth-child(3):before{animation-name:engTick3}
-
-  /* 3 Stories: four bars fill in turn; the step on air is in colour, the
-     others grey and dimmed. */
-  .bf .eng--v3 .eng__line,.bf .eng--v3 .eng__chip{display:none!important}
-  .bf .eng--v3 .eng__step:before{content:"";position:absolute;left:36px;right:0;top:calc(var(--dot) - 1.5px);height:3px;border-radius:2px;background:var(--line);background-image:linear-gradient(var(--sw),var(--sw));background-repeat:no-repeat;background-size:0 100%}
-  .bf .eng--v3.play .eng__step:before{animation:engBar0 var(--eng-t) linear infinite}
-  .bf .eng--v3.play .eng__step:nth-child(4):before{animation-name:engBar1}
-  .bf .eng--v3.play .eng__step:nth-child(5):before{animation-name:engBar2}
-  .bf .eng--v3.play .eng__step:nth-child(6):before{animation-name:engBar3}
-  .bf .eng--v3.play .eng__step>*:not(.eng__dot){animation:engFocus var(--eng-t) ease-in-out infinite;animation-delay:calc(var(--i) * var(--eng-t) / 4)}
-  .bf .eng--v3.play .eng__step .eng__art{animation-name:engFocusArt}
-}
-@keyframes engFill{0%,17.5%{transform:scaleX(0);opacity:1}25%,42.5%{transform:scaleX(.3333)}50%,67.5%{transform:scaleX(.6667)}75%,92%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
-@keyframes engRing{0%{transform:scale(1);opacity:.9}12%{transform:scale(2.6);opacity:0}100%{opacity:0}}
-@keyframes engLift{0%,100%{transform:none;filter:none}5%,20%{transform:translateY(-14px) scale(1.03);filter:drop-shadow(0 18px 26px rgba(232,57,74,.35))}29%{transform:none;filter:none}}
-@keyframes engChip2{
-  0%,17.5%{left:13px;opacity:1}
-  25%,42.5%{left:calc((100% + 32px) * .25 + 13px)}
-  50%,67.5%{left:calc((100% + 32px) * .5 + 13px)}
-  75%,92%{left:calc((100% + 32px) * .75 + 13px);opacity:1}
-  96%{left:calc((100% + 32px) * .75 + 13px);opacity:0}
-  97%,100%{left:13px;opacity:0}
-}
-@keyframes engPop{0%,100%{transform:none}6%{transform:translateY(-12px) scale(1.06)}12%,20%{transform:translateY(-6px) scale(1.03)}28%{transform:none}}
-@keyframes engRed{0%,23%{color:var(--sw)}26%,100%{color:var(--ink)}}
-@keyframes engTick{0%,4%{background:transparent;border-color:var(--ink-4)}6%,23%{background:var(--sw);border-color:var(--sw)}26%,100%{background:transparent;border-color:var(--ink-4)}}
-@keyframes engTick2{0%,9%{background:transparent;border-color:var(--ink-4)}11%,23%{background:var(--sw);border-color:var(--sw)}26%,100%{background:transparent;border-color:var(--ink-4)}}
-@keyframes engTick3{0%,14%{background:transparent;border-color:var(--ink-4)}16%,23%{background:var(--sw);border-color:var(--sw)}26%,100%{background:transparent;border-color:var(--ink-4)}}
-@keyframes engBar0{0%{background-size:0 100%}25%,96%{background-size:100% 100%}100%{background-size:0 100%}}
-@keyframes engBar1{0%,25%{background-size:0 100%}50%,96%{background-size:100% 100%}100%{background-size:0 100%}}
-@keyframes engBar2{0%,50%{background-size:0 100%}75%,96%{background-size:100% 100%}100%{background-size:0 100%}}
-@keyframes engBar3{0%,75%{background-size:0 100%}96%{background-size:100% 100%}100%{background-size:0 100%}}
-@keyframes engFocus{0%,100%{opacity:.38}4%,22%{opacity:1}28%{opacity:.38}}
-@keyframes engFocusArt{0%,100%{opacity:.5;filter:grayscale(1);transform:scale(.94)}4%,22%{opacity:1;filter:none;transform:none}28%{opacity:.5;filter:grayscale(1);transform:scale(.94)}}

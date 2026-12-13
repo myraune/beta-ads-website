@@ -1,12 +1,16 @@
 import React, { useEffect, useRef } from "react";
 import { A, Arrow } from "./FinalChrome";
+import { KickMark, TwitchMark, YouTubeMark } from "./marks";
 
-/* The four steps of a campaign in a row, each under its own 3D picture (from
-   the light banner series, ~/dev/beta-marketing-banners). A marker travels the
-   line and stops at each step while the status line says what is happening. One
-   5.2 s CSS loop (home-wide.css) under .play, only while on screen. The prerender
-   and reduced motion get the finished picture. Glorious figures are from its
-   case page (25 creators, 137K+ views). */
+/* The product as one system (after the engine diagram on enlacelabs.ai): what
+   you bring on the left, the four steps Beta Ads runs in the middle under their
+   3D pictures (from the light banner series, ~/dev/beta-marketing-banners),
+   where it plays on the right. One 7.2 s CSS loop (home-wide.css) under .play,
+   only while on screen: the three inputs light up and run in along the wires,
+   the !glorious chip stops at each step while its picture lifts and the status
+   line says what is happening, then the signal fans out to Twitch, YouTube and
+   Kick. The prerender and reduced motion get the finished picture. Glorious
+   figures are from its case page (25 creators, 137K+ views). */
 
 /* The four steps are also the chapters of the page: each one links down to
    its section, and the same numbered dot marks that section. */
@@ -16,6 +20,14 @@ const STEPS: { t: string; art: string; d: string; li: string[]; href: string }[]
   { t: "Verify", art: "verify", d: "Every stream is checked on air.", li: ["Overlay found on screen", "Each play clipped", "Speech rated for risk"], href: "#verification" },
   { t: "Report", art: "report", d: "Live dashboard, then one PDF.", li: ["Completed views", "Clicks and chat mentions"], href: "#tour" },
 ];
+
+const IN: [string, string][] = [
+  ["Your creative", "Image, video or animation"],
+  ["Your link", "Where !brand sends viewers"],
+  ["Your market", "Country, audience and budget"],
+];
+const WIRE_IN = ["M0 32 H64", "M0 96 C32 96 32 32 64 32", "M0 160 C40 160 24 32 64 32"];
+const WIRE_OUT = ["M0 32 H64", "M0 32 C32 32 32 96 64 96", "M0 32 C24 32 40 160 64 160"];
 
 const STATUS = [
   "Format: a Glorious Model O3 overlay with !glorious",
@@ -31,12 +43,9 @@ export const EngineSection: React.FC = () => {
     if (!el || navigator.webdriver || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     el.classList.add("armed");
-    // Animation candidates while we pick one: /?eng=1 ... /?eng=3.
-    const v = Number(new URLSearchParams(window.location.search).get("eng"));
-    if (v >= 1 && v <= 3) el.classList.add(`eng--v${v}`);
     const io = new IntersectionObserver(([e]) => el.classList.toggle("play", e.isIntersecting), { threshold: 0.2 });
     io.observe(el);
-    return () => { io.disconnect(); el.classList.remove("armed", "play", "eng--v1", "eng--v2", "eng--v3"); };
+    return () => { io.disconnect(); el.classList.remove("armed", "play"); };
   }, []);
 
   return (
@@ -52,13 +61,34 @@ export const EngineSection: React.FC = () => {
         </div>
       </header>
 
+      <div className="eng__grid">
+        <div className="eng__arts" aria-hidden="true">
+          {STEPS.map((s, i) => (
+            <img key={s.art} className="eng__art" style={{ "--i": i } as React.CSSProperties} src={`/home/art/${s.art}.webp`} alt="" width={960} height={860} loading="lazy" decoding="async" />
+          ))}
+        </div>
+
+        <div className="eng__col eng__col--in">
+          <div className="eng__k">You bring</div>
+          <ul className="eng__list eng__list--in">
+            {IN.map(([t, d], i) => (
+              <li key={t} className={i === 0 ? "on" : undefined} style={{ "--i": i } as React.CSSProperties}><b>{t}</b><span>{d}</span></li>
+            ))}
+          </ul>
+        </div>
+
+        <svg className="eng__wire eng__wire--in" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
+          {WIRE_IN.map((d) => <path key={d} d={d} />)}
+          {WIRE_IN.map((d, i) => <path key={`h${d}`} className="hot" d={d} pathLength={1} style={{ "--i": i } as React.CSSProperties} />)}
+        </svg>
+
         <div className="eng__mid">
+          <div className="eng__k">Beta Ads</div>
           <div className="eng__steps">
             <span className="eng__line" aria-hidden="true" />
             <span className="eng__chip" aria-hidden="true">!glorious</span>
             {STEPS.map((s, i) => (
               <div className="eng__step" key={s.t} style={{ "--i": i } as React.CSSProperties}>
-                <img className="eng__art" src={`/home/art/${s.art}.webp`} alt="" width={960} height={860} loading="lazy" decoding="async" />
                 <i className="eng__dot">{i + 1}</i>
                 <a className="eng__t" href={s.href}>{s.t} <Arrow /></a>
                 <span>{s.d}</span>
@@ -70,6 +100,21 @@ export const EngineSection: React.FC = () => {
             {STATUS.map((s, i) => <span key={s} style={{ "--i": i } as React.CSSProperties}>{s}</span>)}
           </p>
         </div>
+
+        <svg className="eng__wire eng__wire--out" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
+          {WIRE_OUT.map((d) => <path key={d} d={d} />)}
+          {WIRE_OUT.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
+        </svg>
+
+        <div className="eng__col eng__col--out">
+          <div className="eng__k">Plays on</div>
+          <ul className="eng__list eng__list--out">
+            <li><TwitchMark /><b>Twitch</b></li>
+            <li><YouTubeMark /><b>YouTube Live</b></li>
+            <li><KickMark /><b>Kick</b></li>
+          </ul>
+        </div>
+      </div>
     </section>
   );
 };
