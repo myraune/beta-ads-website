@@ -341,12 +341,22 @@ export const FinalNav: React.FC = () => {
     };
   }, [open]);
   const close = () => setOpen(false);
+  // The logo always lands on the top of the home page. ScrollToTop (App.tsx)
+  // only runs when the URL changes, so a click on "/" while already there did
+  // nothing. Scroll now and again after the menu has closed and the route has
+  // rendered; "instant" overrides the smooth scroll set on <html>.
+  const toTop = () => {
+    close();
+    const up = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    up();
+    requestAnimationFrame(() => requestAnimationFrame(up));
+  };
   const { forcedTheme } = useTheme();
   const cls = ["nav", open && "nav--open", forcedTheme && "nav--forced"].filter(Boolean).join(" ");
   return (
     <header className={cls}>
       <div className="nav__in">
-        <Link to="/" className="nav__logo" aria-label="Beta Ads home">
+        <Link to="/" className="nav__logo" aria-label="Beta Ads home" onClick={toTop}>
           <img className="for-light" src={LOGO_LIGHT} alt="Beta Ads" width={95} height={23} />
           <img className="for-dark" src={LOGO_DARK} alt="Beta Ads" width={95} height={23} />
         </Link>
