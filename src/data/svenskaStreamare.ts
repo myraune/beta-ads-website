@@ -11,6 +11,7 @@ export const CREATORS: CreatorProfile[] = [
     name: "perra",
     realName: "Hannes Hedlund",
     meta: "Twitch · variety · Just Chatting & CS2",
+    seoDescription: "perra (Hannes Hedlund) från Kungsbacka är en av Sveriges mest sedda Twitch-streamers, över 180 000 följare. Just Chatting, Counter-Strike och egna koncept.",
     blurb: "En av Sveriges mest sedda Twitch-streamers, känd för avslappnade Just Chatting-sändningar och Counter-Strike. Tävlingsorganisationen EYEBALLERS-profil med en stark svensk community.",
     bio: "Hannes Hedlund, mer känd som perra (tidigare perrababy), kommer från Kungsbacka och har vuxit fram som en av de absolut största svenska streamarna på Twitch. Innehållet bygger på tre pelare: personliga Just Chatting-sändningar, Counter-Strike och egna återkommande koncept som hans community känner igen. Under de senaste åren har han toppat listorna över mest sedda svenska kanaler. Han är knuten till organisationen EYEBALLERS och har byggt en lojal svensk publik som följer honom dagligen.",
     highlights: [
@@ -58,6 +59,7 @@ export const CREATORS: CreatorProfile[] = [
     name: "Anomaly",
     realName: "Ludwig Lagerstedt",
     meta: "Twitch · YouTube · Counter-Strike & variety",
+    seoDescription: "Anomaly (Ludwig Lagerstedt) är en svensk-finsk Twitch-streamer och YouTuber från Sollentuna. En av Nordens största creators inom Counter-Strike.",
     blurb: "Svensk-finsk gaming-profil och en av Nordens största creators inom Counter-Strike. Känd för humoristiskt och viralt innehåll på både Twitch och YouTube med en internationell publik.",
     bio: "Ludwig Amadeus Lagerstedt, känd online som Anomaly, är en svensk-finsk gaming-YouTuber och Twitch-streamer född 1994 i Sollentuna. Han slog igenom med humoristiskt och viralt Counter-Strike-innehåll, framför allt kopplat till case-öppningar och skins, och har sedan dess blivit ett av de största namnen i den nordiska gamingvärlden. Hans kanal startade redan 2007 och utvecklades från LEGO-stop-motion till gaming. I dag når han en stor internationell publik och sänder huvudsakligen på engelska. Han räknas till de mest följda svenska creators på både Twitch och YouTube.",
     highlights: [
@@ -106,6 +108,7 @@ export const CREATORS: CreatorProfile[] = [
     name: "Loeya",
     realName: "Olivia",
     meta: "Twitch · Fortnite & variety",
+    seoDescription: "Loeya är en svensk Twitch-streamer med över en miljon följare och en av världens största kvinnliga Fortnite-streamers. Exklusivt avtal med Twitch 2020.",
     blurb: "En av världens största kvinnliga Fortnite-streamers och en pionjär bland svenska gaming-creators. Tidigare Twitch-partner med exklusivt avtal och en stor internationell publik.",
     bio: "Loeya, med förnamnet Olivia, är en svensk streamer som slog igenom internationellt med Fortnite. Hon började streama 2017 efter studenten och blev snabbt en av de mest framstående kvinnliga creators på Twitch globalt. Hon har tävlat i officiella Fortnite-sammanhang som Summer Skirmish och tecknade 2020 ett uppmärksammat exklusivt tvåårsavtal med Twitch. Med över en miljon följare och en bred internationell publik räknas hon som en av Sveriges mest inflytelserika gaming-profiler, och hon varierar mellan Fortnite och annat innehåll.",
     highlights: [
@@ -199,6 +202,7 @@ export const CREATORS: CreatorProfile[] = [
     name: "CyrusTWO",
     realName: "Tim Sellbrand",
     meta: "Twitch · variety · GTA V & Just Chatting",
+    seoDescription: "CyrusTWO (Tim Sellbrand) är en svensk variety-streamer och Twitch-partner med över 130 000 följare. Mest GTA V, men även Overwatch 2 och Counter-Strike.",
     blurb: "Svensk variety-streamer och Twitch-partner, en av de mest sedda svenska kanalerna. Känd framför allt för GTA V men varierar mellan flera spel och innehållsformat.",
     bio: "Tim Sellbrand, känd som CyrusTWO, är en svensk variety-streamer och Twitch-partner baserad i Sverige. Han hör återkommande till de mest sedda svenska kanalerna och har byggt en stor och aktiv publik. Innehållet domineras av GTA V men han varierar med titlar som Overwatch 2 och Counter-Strike samt annat varierat innehåll. Med sin breda spelrepertoar och regelbundna sändningar är han ett etablerat namn i den svenska streaming-scenen.",
     highlights: [
@@ -289,6 +293,7 @@ export const CREATORS: CreatorProfile[] = [
     name: "EmiliaHult",
     realName: "Emilia Hult",
     meta: "Twitch · Counter-Strike & variety",
+    seoDescription: "Emilia Hult är en svensk Twitch-streamer från Nacka med över 200 000 följare, känd för Counter-Strike. En av Sveriges mest följda kvinnliga streamers.",
     blurb: "Svensk gaming-profil känd för Counter-Strike och en av de mest följda kvinnliga streamarna i Sverige. Bygger en stor publik kring tävlingsinriktat och varierat innehåll.",
     bio: "Emilia Hult, känd som EmiliaHult, är en svensk streamer från Nacka som främst gjort sig känd för sina färdigheter i Counter-Strike. Hon hör till de mest följda svenska kanalerna på Twitch och har byggt en stor publik kring tävlingsinriktat spel kompletterat med varierat innehåll. Med över 200 000 följare räknas hon som en av Sveriges ledande kvinnliga gaming-creators och är en återkommande profil i den svenska streaming-scenen.",
     highlights: [
@@ -334,6 +339,7 @@ export const CREATORS: CreatorProfile[] = [
     name: "Yacine",
     realName: "Yacine Laghmari",
     meta: "Twitch · Counter-Strike & variety",
+    seoDescription: "Yacine Laghmari (Yacine, tidigare yzn) är en före detta svensk CS-proffs och i dag Twitch-streamer. Över 180 000 följare, känd i den nordiska CS-scenen.",
     blurb: "Tidigare svensk professionell Counter-Strike-spelare som blivit en av de mest följda svenska streamarna. Känd för högklassigt CS-spel och underhållande sändningar.",
     bio: "Yacine Laghmari, känd online som Yacine (tidigare yzn), är en svensk före detta professionell Counter-Strike-spelare född 1996 som gått över till en framgångsrik karriär som Twitch-streamer. Han sänder framför allt Counter-Strike och har tagit med sig sin tävlingsbakgrund in i underhållande och skickligt spel inför en stor svensk publik. Med över 180 000 följare hör han till de mest följda svenska kanalerna och är ett välkänt namn i den nordiska CS-communityn.",
     highlights: [
