@@ -60,11 +60,12 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 }
 
 /* ---------- Engine: you bring -> four steps -> plays on ---------- */
-/* --eng-t: one round. The three input wires draw in 0-20 %, the joined line
-   runs through the steps 20-80 % (number k flashes at about 20 + 15k %),
-   everything holds, then fades 88-96 %. */
-.bf .eng{--eng-t:4.8s;padding:0 var(--gut) 140px}
-.bf .eng__grid{display:grid;grid-template-columns:minmax(190px,1fr) 64px minmax(0,3.8fr) 64px minmax(170px,.9fr);grid-template-rows:auto auto;margin-top:72px;align-items:start}
+/* --eng-t: one round, in % of it: input wires draw 0-18, the head runs the
+   steps 18-62 (number k pops at about 19 + 11k), output wires draw 62-74 and
+   the platforms light 72-90, everything fades 88-96. Only transform, opacity
+   and stroke-dashoffset animate. */
+.bf .eng{--eng-t:5.6s;padding:0 var(--gut) 140px}
+.bf .eng__grid{display:grid;grid-template-columns:minmax(190px,1fr) 112px minmax(0,3.8fr) 112px minmax(170px,.9fr);grid-template-rows:auto auto;margin-top:72px;align-items:start}
 .bf .eng__arts{grid-column:3;grid-row:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-bottom:12px}
 .bf .eng__art{display:block;width:100%;height:auto}
 .bf .close__art{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 32px}
@@ -73,14 +74,19 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__list li{position:relative;height:64px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 14px;border-bottom:1px solid var(--line)}
 .bf .eng__list b{font-size:15px;font-weight:600;letter-spacing:-.01em}
 .bf .eng__list span{font-size:12.5px;color:var(--ink-3);font-weight:500}
+.bf .eng__list--in li:after,.bf .eng__list--out li:before{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink-4);box-sizing:border-box;z-index:2}
+.bf .eng__list--in li:after{right:-5px}
+.bf .eng__list--out li:before{left:-5px}
 .bf .eng__list--out li{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
 .bf .eng__list--out .mark{width:20px;height:20px;flex:none}
-.bf .eng__wire{display:block;width:64px;height:192px;margin-top:48px;overflow:visible}
-.bf .eng__wire path{fill:none;stroke:var(--ink-4);stroke-width:1;vector-effect:non-scaling-stroke}
-.bf .eng__wire path.hot{stroke:var(--sw);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.bf .eng__wire{display:block;width:112px;height:192px;margin-top:48px;overflow:visible}
+.bf .eng__wire path{fill:none;stroke:var(--ink-4);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.bf .eng__wire path.hot{stroke:var(--sw);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
+.bf .eng__wire path.glow{stroke-width:12;opacity:0;stroke:rgba(232,57,74,.18)}
 .bf .eng__steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .bf .eng__line{position:absolute;left:0;right:0;top:32px;border-top:1.5px dotted var(--ink-4)}
-.bf .eng__line:after{content:"";position:absolute;left:0;right:0;top:-1.75px;height:2px;background:var(--sw);transform-origin:left;transform:scaleX(0);box-shadow:0 0 6px rgba(232,57,74,.6)}
+.bf .eng__line:after{content:"";position:absolute;left:0;right:0;top:-2.25px;height:3px;border-radius:2px;background:var(--sw);transform-origin:left;transform:scaleX(0);box-shadow:0 0 14px rgba(232,57,74,.55)}
+.bf .eng__line:before{content:"";position:absolute;left:0;width:100%;top:-12px;height:22px;z-index:5;background:radial-gradient(circle at calc(100% - 11px) 50%,#fff 0 3px,var(--sw) 4px 7px,rgba(232,57,74,.35) 8px,transparent 11px);transform:translateX(-100%);opacity:0;pointer-events:none}
 .bf .eng__step{position:relative;padding-top:19px}
 .bf .eng__dot{position:relative;z-index:3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper);font-style:normal;font-size:12px;font-weight:700;color:var(--ink)}
 .bf .eng__t{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-size:18px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
@@ -96,12 +102,28 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__status span:last-child{opacity:1}
 @media (prefers-reduced-motion:no-preference){
   .bf .eng.play .eng__wire--in path.hot{animation:engWireIn var(--eng-t) linear infinite}
-  .bf .eng.play .eng__line:after{animation:engDraw var(--eng-t) linear infinite}
-  .bf .eng.play .eng__dot{animation:engDot var(--eng-t) linear infinite;animation-delay:calc(var(--eng-t) * (.2 + var(--i) * .15))}
+  .bf .eng.play .eng__wire--in path.glow{animation:engGlowIn var(--eng-t) linear infinite}
+  .bf .eng.play .eng__list--in li:after{animation:engPortIn var(--eng-t) linear infinite}
+  .bf .eng.play .eng__line:after{animation:engDraw var(--eng-t) cubic-bezier(.45,0,.55,1) infinite}
+  .bf .eng.play .eng__line:before{animation:engHead var(--eng-t) cubic-bezier(.45,0,.55,1) infinite}
+  .bf .eng.play .eng__dot{animation:engDot var(--eng-t) linear infinite;animation-delay:calc(var(--eng-t) * (.19 + var(--i) * .11))}
+  .bf .eng.play .eng__wire--out path.hot{animation:engWireOut var(--eng-t) linear infinite}
+  .bf .eng.play .eng__wire--out path.glow{animation:engGlowOut var(--eng-t) linear infinite}
+  .bf .eng.play .eng__list--out li{animation:engOut var(--eng-t) linear infinite}
+  .bf .eng.play .eng__list--out li:before{animation:engPortOut var(--eng-t) linear infinite}
+  .bf .eng.play .eng__list--out .mark{animation:engMark var(--eng-t) cubic-bezier(.34,1.56,.64,1) infinite}
 }
-@keyframes engWireIn{0%{stroke-dashoffset:1;opacity:1}20%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes engDraw{0%,20%{transform:scaleX(0);opacity:1}80%,88%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
-@keyframes engDot{0%,9%{background:var(--sw);border-color:var(--sw);color:#fff}15%,100%{background:var(--paper);border-color:var(--ink);color:var(--ink)}}
+@keyframes engWireIn{0%{stroke-dashoffset:1;opacity:1}18%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes engGlowIn{0%{stroke-dashoffset:1;opacity:1}18%{stroke-dashoffset:0;opacity:1}24%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes engPortIn{0%,2%{background:var(--sw);border-color:var(--sw)}88%{background:var(--sw);border-color:var(--sw)}96%,100%{background:var(--paper);border-color:var(--ink-4)}}
+@keyframes engDraw{0%,18%{transform:scaleX(0);opacity:1}62%,88%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
+@keyframes engHead{0%,17%{transform:translateX(-100%);opacity:0}18%{transform:translateX(-100%);opacity:1}62%{transform:translateX(0);opacity:1}66%,100%{transform:translateX(0);opacity:0}}
+@keyframes engDot{0%{transform:scale(1.35);background:var(--sw);border-color:var(--sw);color:#fff;box-shadow:0 0 0 6px rgba(232,57,74,.18)}5%{transform:none;box-shadow:0 0 0 0 rgba(232,57,74,0)}38%{background:var(--sw);border-color:var(--sw);color:#fff}44%,100%{transform:none;background:var(--paper);border-color:var(--ink);color:var(--ink);box-shadow:none}}
+@keyframes engWireOut{0%,61%{stroke-dashoffset:1;opacity:0}62%{stroke-dashoffset:1;opacity:1}74%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes engGlowOut{0%,61%{stroke-dashoffset:1;opacity:0}62%{stroke-dashoffset:1;opacity:1}74%{stroke-dashoffset:0;opacity:1}80%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes engPortOut{0%,72%{background:var(--paper);border-color:var(--ink-4)}74%,88%{background:var(--sw);border-color:var(--sw)}96%,100%{background:var(--paper);border-color:var(--ink-4)}}
+@keyframes engOut{0%,72%{background:transparent}76%,88%{background:rgba(232,57,74,.07)}96%,100%{background:transparent}}
+@keyframes engMark{0%,72%{transform:none}76%{transform:scale(1.35)}82%,100%{transform:none}}
 
 /* ---------- The screens, behind tabs ---------- */
 .bf .prod{padding:0 var(--gut) 130px}

@@ -5,10 +5,10 @@ import { KickMark, TwitchMark, YouTubeMark } from "./marks";
 /* The product as one system (after the engine diagram on enlacelabs.ai): what
    you bring on the left, the four steps Beta Ads runs in the middle under their
    3D pictures (from the light banner series, ~/dev/beta-marketing-banners),
-   where it plays on the right. One 4.8 s CSS loop (home-wide.css) under .play,
+   where it plays on the right. One 5.6 s CSS loop (home-wide.css) under .play,
    only while on screen: the three input wires draw in red and meet in one
-   line, which runs on through the four steps and flashes each number as it
-   passes. The prerender and reduced motion get the still diagram. */
+   line, a glowing head runs it through the four steps and pops each number,
+   then it splits into three wires and lights Twitch, YouTube and Kick. The prerender and reduced motion get the still diagram. */
 
 /* The four steps are also the chapters of the page: each one links down to
    its section, and the same numbered dot marks that section. */
@@ -77,6 +77,7 @@ export const EngineSection: React.FC = () => {
 
         <svg className="eng__wire eng__wire--in" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
           {WIRE_IN.map((d) => <path key={d} d={d} />)}
+          {WIRE_IN.map((d) => <path key={`g${d}`} className="hot glow" d={d} pathLength={1} />)}
           {WIRE_IN.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
         </svg>
 
@@ -100,14 +101,16 @@ export const EngineSection: React.FC = () => {
 
         <svg className="eng__wire eng__wire--out" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
           {WIRE_OUT.map((d) => <path key={d} d={d} />)}
+          {WIRE_OUT.map((d) => <path key={`g${d}`} className="hot glow" d={d} pathLength={1} />)}
+          {WIRE_OUT.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
         </svg>
 
         <div className="eng__col eng__col--out">
           <div className="eng__k">Plays on</div>
           <ul className="eng__list eng__list--out">
-            <li><TwitchMark /><b>Twitch</b></li>
-            <li><YouTubeMark /><b>YouTube Live</b></li>
-            <li><KickMark /><b>Kick</b></li>
+            <li style={{ "--i": 0 } as React.CSSProperties}><TwitchMark /><b>Twitch</b></li>
+            <li style={{ "--i": 1 } as React.CSSProperties}><YouTubeMark /><b>YouTube Live</b></li>
+            <li style={{ "--i": 2 } as React.CSSProperties}><KickMark /><b>Kick</b></li>
           </ul>
         </div>
       </div>
