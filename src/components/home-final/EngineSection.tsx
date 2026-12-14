@@ -77,7 +77,6 @@ export const EngineSection: React.FC = () => {
 
         <svg className="eng__wire eng__wire--in" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
           {WIRE_IN.map((d) => <path key={d} d={d} />)}
-          {WIRE_IN.map((d) => <path key={`g${d}`} className="hot glow" d={d} pathLength={1} />)}
           {WIRE_IN.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
         </svg>
 
@@ -101,7 +100,6 @@ export const EngineSection: React.FC = () => {
 
         <svg className="eng__wire eng__wire--out" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
           {WIRE_OUT.map((d) => <path key={d} d={d} />)}
-          {WIRE_OUT.map((d) => <path key={`g${d}`} className="hot glow" d={d} pathLength={1} />)}
           {WIRE_OUT.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
         </svg>
 
