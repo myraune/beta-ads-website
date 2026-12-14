@@ -43,7 +43,7 @@ export const Layout: React.FC = () => {
       <div className="bf site-nav">
         <FinalNav />
       </div>
-      <main id="main-content" className="relative z-10">
+      <main id="main-content" className="relative z-10" key={pathname}>
         <Outlet />
       </main>
       <div className="bf site-foot">

@@ -173,6 +173,13 @@ const RoutedThemeProvider = ({ children }: { children: React.ReactNode }) => {
    is polled for a short while before giving up. */
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  // After the first page, mark <html> so the next page's <main> fades in
+  // (index.css). The first paint stays untouched: prerendered, no fade, no LCP cost.
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) first.current = false;
+    else document.documentElement.dataset.nav = "1";
+  }, [pathname]);
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
     if (!id) {
@@ -212,7 +219,10 @@ const App = () => {
 
   return (
   <QueryClientProvider client={queryClient}>
-    <BrowserRouter>
+    {/* v7_startTransition: route changes run in a transition, so while the next
+        page's chunk loads React keeps the current page on screen instead of
+        flashing the blank Suspense cover between pages. */}
+    <BrowserRouter future={{ v7_startTransition: true }}>
     <RoutedThemeProvider>
       <Analytics />
       <ConversionTracker />

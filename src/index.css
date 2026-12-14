@@ -467,3 +467,14 @@ section, div, footer, header, nav, main {
 @media (max-width: 760px) {
   .text-\[10px\], .text-\[10\.5px\] { font-size: 11px; }
 }
+
+/* Page change: the new page's content fades up once (the nav stays put).
+   Only after a client-side navigation (ScrollToTop sets data-nav), never on the
+   first, prerendered paint. Reduced motion turns it off with the rule above. */
+@keyframes route-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+html[data-nav] main#main-content {
+  animation: route-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
