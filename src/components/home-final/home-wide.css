@@ -88,7 +88,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__list--out li{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
 .bf .eng__list--out .mark{width:20px;height:20px;flex:none}
 .bf .eng__wire{display:block;width:100%;height:192px;margin-top:48px;overflow:visible}
-.bf .eng__wire path{fill:none;stroke:var(--ink-4);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.bf .eng__wire path{fill:none;stroke:var(--ink-4);stroke-width:1.5}
 .bf .eng__wire path.hot{stroke:var(--sw);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
 .bf .eng__steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .bf .eng__line{position:absolute;left:0;right:0;top:32px;border-top:1.5px dotted var(--ink-4)}
@@ -421,3 +421,15 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .cpill a.on span{display:inline;font-size:12.5px}
 }
 @media (prefers-reduced-motion:reduce){.bf .cpill{transition:opacity .3s;transform:translate(-50%,0)}}
+
+/* Phone spacing: one rhythm between chapters instead of 220-300px holes. */
+@media (max-width:760px){
+  .bf .fmt{padding-bottom:40px}
+  .bf .eng,.bf .prod,.bf .gal{padding-bottom:48px}
+  .bf .band--from-page,.bf .band--from-dark,.bf .band--from-paper,.bf .band--trust{padding-top:72px}
+  .bf .band:before{height:60px}
+  .bf.bf--home .trio #billing .sec__h{padding-top:0}
+  .bf .band--sand .trio{padding-bottom:96px}
+  /* The chapter pill steps aside while you scroll down and comes back on the way up. */
+  .bf .cpill.is-on.hid{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+}

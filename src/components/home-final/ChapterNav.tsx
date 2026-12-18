@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { CHAPTERS } from "./Chapter";
 
 /* The five chapters of a campaign as a small floating pill at the bottom of
-   the screen (after Apple's product pages). It shows up once the first
+   the screen (after Apple's product pages). On phones it steps aside while you scroll down. It shows up once the first
    chapter is reached and leaves after the last one. The chapter you are in is
    lit red, the ones behind you are marked done, and a red line under the
    pill fills as you read. Plain anchor links, so it also works without script.
@@ -17,9 +17,12 @@ export const ChapterNav: React.FC = () => {
     const secs = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute("href")!));
     const first = secs[0], last = secs[secs.length - 1];
     const fill = bar.querySelector<HTMLElement>(".cpill__fill");
-    let raf = 0;
+    let raf = 0, lastY = window.scrollY;
     const frame = () => {
       raf = 0;
+      // On phones the pill hides while scrolling down (it would sit on the content).
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) > 6) { bar.classList.toggle("hid", y > lastY); lastY = y; }
       if (!first || !last) return;
       const vh = window.innerHeight, line = vh * 0.45;
       let cur = 0;

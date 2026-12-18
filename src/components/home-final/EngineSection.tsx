@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { A, Arrow } from "./FinalChrome";
 import { KickMark, TwitchMark, YouTubeMark } from "./marks";
 
@@ -24,8 +24,30 @@ const IN: [string, string][] = [
   ["Your link", "Where !brand sends viewers"],
   ["Your market", "Country, audience and budget"],
 ];
-const WIRE_IN = ["M0 32 H64", "M0 96 C32 96 32 32 64 32", "M0 160 C40 160 24 32 64 32"];
-const WIRE_OUT = ["M0 32 H64", "M0 32 C32 32 32 96 64 96", "M0 32 C24 32 40 160 64 160"];
+/* The wires are drawn at the column's real pixel width (w), not stretched
+   from a fixed 64-wide box: a stretched path with a non-scaling stroke makes
+   the red draw-in stop short of the ends and sit beside the grey track. */
+const WIRE_IN = (w: number) => [`M0 32 H${w}`, `M0 96 C${w / 2} 96 ${w / 2} 32 ${w} 32`, `M0 160 C${w * 0.62} 160 ${w * 0.38} 32 ${w} 32`];
+const WIRE_OUT = (w: number) => [`M0 32 H${w}`, `M0 32 C${w / 2} 32 ${w / 2} 96 ${w} 96`, `M0 32 C${w * 0.38} 32 ${w * 0.62} 160 ${w} 160`];
+
+const Wire: React.FC<{ side: "in" | "out" }> = ({ side }) => {
+  const ref = useRef<SVGSVGElement>(null);
+  const [w, setW] = useState(64);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("ResizeObserver" in window)) return;
+    const ro = new ResizeObserver(([e]) => { const n = Math.round(e.contentRect.width); if (n > 0) setW(n); });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const paths = (side === "in" ? WIRE_IN : WIRE_OUT)(w);
+  return (
+    <svg ref={ref} className={`eng__wire eng__wire--${side}`} viewBox={`0 0 ${w} 192`} aria-hidden="true">
+      {paths.map((d, i) => <path key={i} d={d} />)}
+      {paths.map((d, i) => <path key={`h${i}`} className="hot" d={d} pathLength={1} />)}
+    </svg>
+  );
+};
 
 const STATUS = [
   "Format: a Glorious Model O3 overlay with !glorious",
@@ -75,10 +97,7 @@ export const EngineSection: React.FC = () => {
           </ul>
         </div>
 
-        <svg className="eng__wire eng__wire--in" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
-          {WIRE_IN.map((d) => <path key={d} d={d} />)}
-          {WIRE_IN.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
-        </svg>
+        <Wire side="in" />
 
         <div className="eng__mid">
           <div className="eng__k">Beta Ads</div>
@@ -98,10 +117,7 @@ export const EngineSection: React.FC = () => {
           </p>
         </div>
 
-        <svg className="eng__wire eng__wire--out" viewBox="0 0 64 192" preserveAspectRatio="none" aria-hidden="true">
-          {WIRE_OUT.map((d) => <path key={d} d={d} />)}
-          {WIRE_OUT.map((d) => <path key={`h${d}`} className="hot" d={d} pathLength={1} />)}
-        </svg>
+        <Wire side="out" />
 
         <div className="eng__col eng__col--out">
           <div className="eng__k">Plays on</div>

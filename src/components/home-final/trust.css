@@ -54,7 +54,8 @@
 .bf .tside__rec li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;color:#E4E4E6}
 .bf .tside__rec li em{margin-left:auto;font-style:normal;font-size:13.5px;color:#8E9097;font-variant-numeric:tabular-nums}
 .bf .tside__rec li i{width:18px;height:18px;border-radius:50%;background:#E8394A;position:relative;flex:none;box-shadow:0 0 12px rgba(232,57,74,.55)}
-.bf .tside__rec li i:after{content:"";position:absolute;left:6px;top:4px;width:4px;height:7px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.bf .tside__rec li i:after{content:"";position:absolute;left:6px;top:4px;width:4px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.bf .tside__rec li i{color:#fff}
 .bf .tside__rows{margin-top:16px;display:grid;gap:12px}
 .bf .tside__row{display:grid;grid-template-columns:84px minmax(0,1fr) 70px;gap:14px;align-items:center;font-size:14px;color:#E4E4E6}
 .bf .tside__row .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.06)}
@@ -75,7 +76,8 @@
   .bf .trust{margin-top:88px;min-height:0}
   .bf .trust__in{padding:72px 16px}
   .bf .trust h2{font-size:34px}
-  .bf .det__no{font-size:13px;white-space:normal}.bf .det__en{display:none}.bf .det__say{left:28%;padding:28px 8px 8px}.bf .det__wave{height:14px}
+  /* Too narrow for the typed line over the video: the record below says it. */
+  .bf .det__say{display:none}
   .bf .det__hit em b{display:none}
   .bf .det__hit em{font-size:11.5px}
 }
@@ -96,8 +98,8 @@
 @keyframes tsBarWave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
 @keyframes tsNo{0%,32%{clip-path:inset(0 100% 0 0);opacity:1}48%,93%{clip-path:inset(0 0 0 0);opacity:1}96%,100%{clip-path:inset(0 0 0 0);opacity:0}}
 @keyframes tsEn{0%,50%{opacity:0;transform:translateY(4px)}54%,93%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes tsRec{0%{opacity:0;transform:translateX(-8px)}3%{opacity:1;transform:none}100%{opacity:1}}
-@keyframes tsTick{0%{transform:scale(0)}4%{transform:scale(1.35)}7%,100%{transform:scale(1)}}
+@keyframes tsRec{0%{opacity:.4}3%,100%{opacity:1}}
+@keyframes tsTick{0%{transform:scale(1);background:#2A2C31;box-shadow:none;color:transparent}4%{transform:scale(1.35);background:#E8394A;box-shadow:0 0 12px rgba(232,57,74,.55);color:#fff}7%,100%{transform:scale(1);background:#E8394A;box-shadow:0 0 12px rgba(232,57,74,.55);color:#fff}}
 @keyframes tsEx{0%,72%{opacity:0}75%,93%{opacity:1}96%,100%{opacity:0}}
 @keyframes tsBar{0%{transform:scaleX(0)}14%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
 @keyframes tsDrift{0%,70%{opacity:1}78%{opacity:1}80%,93%{opacity:.35}97%,100%{opacity:1}}
@@ -118,8 +120,9 @@
 .bf .trust.armed.play .det__wave i{animation:tsBarWave .55s ease-in-out infinite;animation-delay:calc(var(--n) * -.07s)}
 .bf .trust.armed.play .det__no{animation:tsNo 10s steps(46,end) infinite}
 .bf .trust.armed.play .det__en{animation:tsEn 10s linear infinite}
-.bf .trust.armed.play .tside__rec{animation:tsRecOut 10s linear infinite}
-.bf .trust.armed.play .tside__rec li{opacity:0;animation:tsRec 10s cubic-bezier(.2,.7,.2,1) infinite}
+/* Rows wait grey and dimmed, then tick red one by one: the list is never empty. */
+.bf .trust.armed.play .tside__rec li i{background:#2A2C31;box-shadow:none;color:transparent}
+.bf .trust.armed.play .tside__rec li{opacity:.4;animation:tsRec 10s cubic-bezier(.2,.7,.2,1) infinite}
 .bf .trust.armed.play .tside__rec li i{animation:tsTick 10s cubic-bezier(.2,.7,.2,1) infinite}
 .bf .trust.armed.play .tside__rec li:nth-child(1),.bf .trust.armed.play .tside__rec li:nth-child(1) i{animation-delay:2.1s}
 .bf .trust.armed.play .tside__rec li:nth-child(2),.bf .trust.armed.play .tside__rec li:nth-child(2) i{animation-delay:3.0s}
