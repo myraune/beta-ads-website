@@ -394,3 +394,13 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @media (max-width:560px){.bf .fcards{gap:22px 10px;margin-top:32px}.bf .fcard__media,.bf .fcard,.bf .fcard--demo{border-radius:12px}.bf .fcard__tag{left:6px;top:6px;font-size:10px;padding:3px 7px}.bf .fcard__body{padding:10px 2px 0}.bf .fcard__body b{font-size:15px}.bf .fcard__d{display:none}.bf .fcard__spec{font-size:11.5px;margin-top:3px}.bf .fcard--demo{padding:14px;gap:10px}.bf .fcard--demo b{font-size:15px}.bf .fcard--demo span{display:none}}
 @media (prefers-reduced-motion:reduce){.bf .fcard__media{transition:none}.bf .fcard:hover .fcard__media{transform:none}}
 
+
+/* One light background all the way down: Verify sits on the paper band as a
+   rounded dark product panel, the same shape as the network map card and the
+   report window, instead of a full-bleed black band. */
+.bf .band--paper .trust{max-width:1276px;margin:96px auto 0;border-radius:20px;overflow:hidden}
+.bf .band--paper .trust__in{padding:64px 56px 56px}
+@media (max-width:760px){
+  .bf .band--paper .trust{margin:64px 16px 0;border-radius:16px}
+  .bf .band--paper .trust__in{padding:36px 20px}
+}

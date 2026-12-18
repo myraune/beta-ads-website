@@ -243,7 +243,8 @@ export const HomeFinal: React.FC = () => {
 
         {/* The campaign in five chapters, each band one stretch of it:
             paper  overview, 01 Format
-            ink    02 Streamers, 03 Verify
+            paper  02 Streamers, 03 Verify (was a black ink band; one
+                   background all the way down reads calmer)
             paper  04 Report, 05 Results
             sand   pricing, questions, book a demo */}
         <div className="band band--light band--paper band--from-page">
@@ -252,13 +253,13 @@ export const HomeFinal: React.FC = () => {
           <FormatsSection />
         </div>
 
-        <div className="band band--dark band--ink band--from-paper">
+        <div className="band band--light band--paper band--from-paper">
           <ThreadMarks spots={[[98.4, 14, .1], [1.6, 26, .06], [98.4, 40, .12], [1.6, 54, .08], [98.4, 68, .1], [1.6, 82, .07], [98.4, 94, .09]]} />
           <NetworkSection />
           <TrustSection />
         </div>
 
-        <div className="band band--light band--paper band--from-dark">
+        <div className="band band--light band--paper band--from-paper">
           <ThreadMarks spots={[[1.6, 18, .1], [98.4, 30, .07], [1.6, 46, .12], [98.4, 60, .06], [1.6, 74, .09], [98.4, 88, .08]]} />
           <ShowSection />
           <GallerySection />
