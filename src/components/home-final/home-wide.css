@@ -38,6 +38,14 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .band--from-paper,.bf .band--trust{--from:var(--paper);padding-top:180px}
 .bf .band>*:not(.thread){position:relative;z-index:1}
 
+/* Dark site theme: the light bands turn graphite instead of staying bright.
+   Three tiers, never pure black: ink band deepest, paper band graphite, sand
+   band warm graphite; cards sit one step lighter than their band. */
+.dark .bf.bf--home{--paper:#131416;--sand:#18161A;--ink-bg:#09090B}
+.dark .bf .band--light{color-scheme:dark;--canvas:#131416;--surface:#1B1C1F;--surface-2:#18191C;--surface-3:#161719;--sunk:#0F1012;--chrome:#17181B;--ink:#F6F6F6;--ink-2:#C3C6CC;--ink-3:#8A8F98;--ink-4:#5D616B;--line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.05);--card-line:rgba(255,255,255,.075);--edge:rgba(255,255,255,.14);--head-b:#F6F6F6;--head-l:#8A8F98;--head-l2:#8A8F98;--num:#F6F6F6;--sw:#E23A3C;--sw-ink:#FF7A80;--sw-tint:rgba(226,58,60,.14);--sw-line:rgba(226,58,60,.3);--on-ink:#08080A;--btn-h:#FFFFFF;--ctrl:rgba(255,255,255,.16);--tog-off:#3A3D44;--mono-bg:#1A1B20;--scene:#060607;--scene-dash:rgba(255,255,255,.12);--logo-filter:brightness(0) invert(1);--logo-op:.5;--nav-bg:rgba(8,8,10,.82);--cb-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 6.2 2 2 4-4.4' fill='none' stroke='%2308080a' stroke-width='1.6'/%3E%3C/svg%3E");--shadow-sm:none;--shadow-mini:inset 0 1px 0 rgba(255,255,255,.04),0 24px 48px -24px rgba(0,0,0,.7);--shadow-panel:inset 0 1px 0 rgba(255,255,255,.06),0 -20px 70px -30px rgba(220,226,240,.12),0 40px 120px rgba(0,0,0,.6);--shadow-win:inset 0 1px 0 rgba(255,255,255,.06),0 -20px 70px -30px rgba(220,226,240,.12),0 40px 120px rgba(0,0,0,.6);--toplight:radial-gradient(42% 50% at 50% 62%,rgba(220,226,240,.10),rgba(255,255,255,0) 72%);--wash:none;--hover:rgba(255,255,255,.06)}
+.dark .bf .band--paper{background:var(--paper) radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.3px) 0 0/24px 24px}
+.dark .bf .band--sand{background:var(--sand) radial-gradient(120% 80% at 50% 0,rgba(232,57,74,.06),transparent 60%)}
+
 /* Section headings: big two-tone title left, a narrow block of copy far right */
 .bf .wide-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end}
 .bf .wide-h h2{font-size:clamp(40px,3.6vw,64px);line-height:1.04;letter-spacing:-.045em}
