@@ -114,9 +114,8 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .eng.play .eng__line:before{animation:engHead var(--eng-t) cubic-bezier(.45,0,.55,1) infinite}
   .bf .eng.play .eng__dot{animation:engDot var(--eng-t) linear infinite;animation-delay:calc(var(--eng-t) * (.19 + var(--i) * .11))}
   .bf .eng.play .eng__wire--out path.hot{animation:engWireOut var(--eng-t) linear infinite}
-  .bf .eng.play .eng__list--out li{animation:engOut var(--eng-t) linear infinite}
   .bf .eng.play .eng__list--out li:before{animation:engPortOut var(--eng-t) linear infinite}
-  .bf .eng.play .eng__list--out .mark{animation:engMark var(--eng-t) cubic-bezier(.34,1.56,.64,1) infinite}
+  .bf .eng.play .eng__list--out .mark{animation:engMark var(--eng-t) cubic-bezier(.34,1.56,.64,1) infinite,engGlint var(--eng-t) linear infinite}
 }
 @keyframes engWireIn{0%{stroke-dashoffset:1;opacity:1}18%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes engPortIn{0%,2%{background:var(--sw);border-color:var(--sw)}88%{background:var(--sw);border-color:var(--sw)}96%,100%{background:var(--paper);border-color:var(--ink-4)}}
@@ -125,7 +124,6 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @keyframes engDot{0%{transform:scale(1.35);background:var(--sw);border-color:var(--sw);color:#fff;box-shadow:0 0 0 6px rgba(232,57,74,.18)}5%{transform:none;box-shadow:0 0 0 0 rgba(232,57,74,0)}38%{background:var(--sw);border-color:var(--sw);color:#fff}44%,100%{transform:none;background:var(--paper);border-color:var(--ink);color:var(--ink);box-shadow:none}}
 @keyframes engWireOut{0%,61%{stroke-dashoffset:1;opacity:0}62%{stroke-dashoffset:1;opacity:1}74%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes engPortOut{0%,72%{background:var(--paper);border-color:var(--ink-4)}74%,88%{background:var(--sw);border-color:var(--sw)}96%,100%{background:var(--paper);border-color:var(--ink-4)}}
-@keyframes engOut{0%,72%{background:transparent}76%,88%{background:rgba(232,57,74,.07)}96%,100%{background:transparent}}
 @keyframes engMark{0%,72%{transform:none}76%{transform:scale(1.35)}82%,100%{transform:none}}
 
 /* ---------- The screens, behind tabs ---------- */
@@ -433,3 +431,17 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   /* The chapter pill steps aside while you scroll down and comes back on the way up. */
   .bf .cpill.is-on.hid{opacity:0;transform:translate(-50%,24px);pointer-events:none}
 }
+
+/* Plays on: each platform is a link, and its logo glows in its own colour
+   when the wire reaches it and on hover. No red wash behind the row. */
+.bf .eng__list--out li>a{display:flex;align-items:center;gap:12px;width:100%;height:100%;color:inherit;text-decoration:none}
+.bf .eng__list--out li>a>span:last-child{margin-left:auto;flex:none;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.bf .eng__list--out li>a:hover>span:last-child,.bf .eng__list--out li>a:focus-visible>span:last-child{opacity:1;transform:none}
+.bf .eng__logo{display:grid;place-items:center;flex:none}
+.bf .eng__logo .mark{transition:filter .25s}
+.bf .eng__list--out li>a:hover .eng__logo .mark,.bf .eng__list--out li>a:focus-visible .eng__logo .mark{filter:brightness(1.25) drop-shadow(0 0 6px var(--glow))}
+.bf .eng__list--out li:nth-child(1){--glow:rgba(145,70,255,.85)}
+.bf .eng__list--out li:nth-child(2){--glow:rgba(255,0,51,.8)}
+.bf .eng__list--out li:nth-child(3){--glow:rgba(83,252,24,.85)}
+@keyframes engGlint{0%,72%{filter:none}76%{filter:brightness(1.5) drop-shadow(0 0 10px var(--glow)) drop-shadow(0 0 3px #fff)}90%{filter:brightness(1.15) drop-shadow(0 0 5px var(--glow))}97%,100%{filter:none}}
+.bf .eng__list--out li>a>b{white-space:nowrap}

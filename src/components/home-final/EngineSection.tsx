@@ -8,7 +8,7 @@ import { KickMark, TwitchMark, YouTubeMark } from "./marks";
    where it plays on the right. One 5.6 s CSS loop (home-wide.css) under .play,
    only while on screen: the three input wires draw in red and meet in one
    line, a glowing head runs it through the four steps and pops each number,
-   then it splits into three wires and lights Twitch, YouTube and Kick. The prerender and reduced motion get the still diagram. */
+   then it splits into three wires and a glint runs over the Twitch, YouTube and Kick logos. The prerender and reduced motion get the still diagram. */
 
 /* The four steps are also the chapters of the page: each one links down to
    its section, and the same numbered dot marks that section. */
@@ -48,6 +48,13 @@ const Wire: React.FC<{ side: "in" | "out" }> = ({ side }) => {
     </svg>
   );
 };
+
+/* Where it plays: each platform links to our page about advertising there. */
+const OUT: [string, string, React.FC][] = [
+  ["Twitch", "/twitch-advertising", TwitchMark],
+  ["YouTube Live", "/youtube-advertising", YouTubeMark],
+  ["Kick", "/kick-advertising", KickMark],
+];
 
 const STATUS = [
   "Format: a Glorious Model O3 overlay with !glorious",
@@ -122,9 +129,11 @@ export const EngineSection: React.FC = () => {
         <div className="eng__col eng__col--out">
           <div className="eng__k">Plays on</div>
           <ul className="eng__list eng__list--out">
-            <li style={{ "--i": 0 } as React.CSSProperties}><TwitchMark /><b>Twitch</b></li>
-            <li style={{ "--i": 1 } as React.CSSProperties}><YouTubeMark /><b>YouTube Live</b></li>
-            <li style={{ "--i": 2 } as React.CSSProperties}><KickMark /><b>Kick</b></li>
+            {OUT.map(([t, to, Mark], i) => (
+              <li key={t} style={{ "--i": i } as React.CSSProperties}>
+                <A href={to}><span className="eng__logo"><Mark /></span><b>{t}</b><Arrow /></A>
+              </li>
+            ))}
           </ul>
         </div>
       </div>
