@@ -20,6 +20,7 @@ registerPhotos(blogPhotos);
 
 // Entry pages
 const Index = lazyRoute(() => import("./pages/Index"));
+const HomeVariantPage = lazyRoute(() => import("./pages/HomeVariantPage"));
 const Streamers = lazy(() => import("./pages/Streamers"));
 
 // Other pages - lazy, no forced delay
@@ -238,6 +239,7 @@ const App = () => {
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Index />} />
+              <Route path="/forside/:v" element={<HomeVariantPage />} />
               <Route path="/case-studies" element={<CaseStudies t={t} />} />
               <Route path="/twitch-advertising" element={<TwitchAdvertising />} />
               <Route path="/twitch-advertising-cost" element={<TwitchAdvertisingCost />} />
