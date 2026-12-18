@@ -2,10 +2,10 @@ import React, { useEffect, useRef } from "react";
 import { A, Arrow } from "./FinalChrome";
 import { Chapter } from "./Chapter";
 
-/* Verification and brand safety: one dark full-screen scene. A real frame
-   from the Samsung Galaxy S25 campaign is scanned, the overlay is found and
+/* Verification and brand safety: one dark panel. The real Samsung Galaxy S25
+   stream (video) is scanned, the overlay is found and
    verified, and what was said around it is transcribed, translated and rated.
-   Beside it the verification record and the risk per channel. One shared 12 s
+   Beside it the verification record and the risk per channel. One shared 10 s
    loop (trust.css), after LIVAD's brand page. Static for the prerender and
    under reduced motion. Record tally and channels are example UI. */
 
@@ -16,13 +16,21 @@ const CHANNELS: { name: string; split: [number, number, number, number] }[] = [
   { name: "Channel D", split: [42, 31, 19, 8] },
 ];
 
+/* Points the scan "reads" on its way down (x %, y %): shelf, face, mic, chair, overlay. */
+const PINGS: [number, number][] = [[62, 14], [47, 34], [78, 60], [36, 58], [16, 70]];
+
 export const TrustSection: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el || navigator.webdriver || !("IntersectionObserver" in window)) return;
     el.classList.add("armed");
-    const io = new IntersectionObserver(([e]) => el.classList.toggle("play", e.isIntersecting), { threshold: 0.25 });
+    const vid = el.querySelector<HTMLVideoElement>(".det__vid");
+    const io = new IntersectionObserver(([e]) => {
+      el.classList.toggle("play", e.isIntersecting);
+      if (!vid) return;
+      if (e.isIntersecting) { vid.preload = "auto"; vid.muted = true; vid.play().catch(() => {}); } else vid.pause();
+    }, { threshold: 0.25 });
     io.observe(el);
     return () => { io.disconnect(); el.classList.remove("armed", "play"); };
   }, []);
@@ -45,13 +53,20 @@ export const TrustSection: React.FC = () => {
         </header>
 
         <div className="trust__grid">
-          <figure className="det" role="img" aria-label="A frame from a Norwegian Samsung Galaxy S25 stream: the overlay is found and verified, the streamer says he switched to the S25 and the camera is insane, rated no risk.">
+          <figure className="det" role="img" aria-label="A Norwegian Samsung Galaxy S25 stream is scanned: the overlay is found and verified, the streamer says he switched to the S25 and the camera is insane, rated no risk.">
             <div className="det__frame">
-              <img src="/home/samsung-s25-stream-a-1280.webp" alt="" width={1280} height={720} loading="lazy" decoding="async" />
-              <span className="det__scan" />
-              <span className="det__hit"><i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" /><em>Overlay found · 0:14</em></span>
-              <span className="det__state" />
+              <video className="det__vid" muted loop playsInline preload="none" poster="/home/samsung-s25-stream-a-1280.webp" aria-hidden="true" tabIndex={-1}>
+                <source src="/home/samsung-s25-stream-loop.mp4" type="video/mp4" />
+              </video>
+              <span className="det__grid" />
+              <span className="det__scan"><i /></span>
+              {PINGS.map(([x, y], n) => <span key={n} className="det__ping" style={{ left: `${x}%`, top: `${y}%`, "--n": n } as React.CSSProperties} />)}
+              <span className="det__dim" />
+              <span className="det__hit"><i className="c tl" /><i className="c tr" /><i className="c bl" /><i className="c br" /><em><b>Samsung overlay</b> 99.2 % match · 0:14</em></span>
+              <span className="det__state"><i />Scanning</span>
+              <span className="det__ok"><i />Verified</span>
               <div className="det__say">
+                <span className="det__wave">{Array.from({ length: 18 }, (_, n) => <i key={n} style={{ "--n": n } as React.CSSProperties} />)}</span>
                 <p className="det__no">Jeg har byttet til <mark>S25</mark> nå, kameraet er helt sinnssykt.</p>
                 <p className="det__en">I have switched to the <mark>S25</mark> now, the camera is insane.</p>
               </div>

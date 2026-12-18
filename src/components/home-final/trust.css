@@ -16,23 +16,34 @@
 .bf .trust .qlink{color:#fff}
 .bf .trust__grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:60px;margin-top:48px;align-items:start}
 
-/* The frame */
+/* The frame. The overlay sits at x 5.5-27 %, y 55-90 % of this stream. */
 .bf .det{margin:0}
-.bf .det__frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#050506}
-.bf .det__frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bf .det__scan{position:absolute;left:0;right:0;top:0;height:16%;opacity:0;pointer-events:none;border-bottom:2px solid var(--sw);background:linear-gradient(to bottom,rgba(232,57,74,0),rgba(232,57,74,.14))}
-/* The overlay sits at about x 9-28%, y 57-82% of this frame. */
-.bf .det__hit{position:absolute;left:8%;top:55%;width:21%;height:30%;border-radius:3px;box-shadow:0 0 0 2px var(--sw) inset}
-.bf .det__hit .c{position:absolute;width:12px;height:12px;border:2px solid #fff}
-.bf .det__hit .tl{left:-6px;top:-6px;border-right:0;border-bottom:0}.bf .det__hit .tr{right:-6px;top:-6px;border-left:0;border-bottom:0}
-.bf .det__hit .bl{left:-6px;bottom:-6px;border-right:0;border-top:0}.bf .det__hit .br{right:-6px;bottom:-6px;border-left:0;border-top:0}
-.bf .det__hit em{position:absolute;left:0;bottom:calc(100% + 12px);white-space:nowrap;font-style:normal;font-size:13px;font-weight:600;color:#fff;padding:4px 10px;border-radius:6px;background:rgba(8,8,10,.8)}
-.bf .det__state{position:absolute;right:16px;top:16px;font-size:13px;font-weight:700;color:#fff;padding:5px 12px;border-radius:6px;background:var(--sw)}
-.bf .det__state:before{content:"Verified"}
-.bf .det__say{position:absolute;left:0;right:0;bottom:0;padding:48px 24px 18px;text-align:center;display:grid;gap:4px;background:linear-gradient(to top,rgba(5,5,6,.88),rgba(5,5,6,0))}
-.bf .det__no{font-size:20px;line-height:1.4;color:#fff;font-weight:600;letter-spacing:-.01em}
+.bf .det__frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#050506;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.bf .det__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf .det__grid{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(rgba(255,90,100,.55) 1px,transparent 1.4px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(to bottom,transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(to bottom,transparent,#000 40%,#000 60%,transparent);-webkit-mask-size:100% 40%;mask-size:100% 40%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.bf .det__scan{position:absolute;left:0;right:0;top:0;height:34%;opacity:0;pointer-events:none;background:linear-gradient(to bottom,rgba(232,57,74,0),rgba(232,57,74,.10) 70%,rgba(232,57,74,.32))}
+.bf .det__scan i{position:absolute;left:0;right:0;bottom:0;height:2px;background:#FF4D5E;box-shadow:0 0 18px 4px rgba(255,60,80,.65),0 0 2px #fff}
+.bf .det__ping{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:1.5px solid #FF5A69;border-radius:4px;opacity:0}
+.bf .det__ping:after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff}
+.bf .det__dim{position:absolute;inset:0;opacity:0;background:rgba(5,5,6,.55);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 91%,5% 91%,27.5% 91%,27.5% 55%,5% 55%,5% 91%,0 91%)}
+.bf .det__hit{position:absolute;left:5%;top:55%;width:22.5%;height:36%;border-radius:4px;box-shadow:0 0 0 2px #FF4D5E inset,0 0 30px rgba(255,60,80,.45)}
+.bf .det__hit .c{position:absolute;width:16px;height:16px;border:2.5px solid #fff}
+.bf .det__hit .tl{left:-7px;top:-7px;border-right:0;border-bottom:0}.bf .det__hit .tr{right:-7px;top:-7px;border-left:0;border-bottom:0}
+.bf .det__hit .bl{left:-7px;bottom:-7px;border-right:0;border-top:0}.bf .det__hit .br{right:-7px;bottom:-7px;border-left:0;border-top:0}
+.bf .det__hit em{position:absolute;left:-2px;bottom:calc(100% + 12px);white-space:nowrap;font-style:normal;font-size:13px;font-weight:500;color:#fff;padding:6px 11px;border-radius:7px;background:#E8394A;box-shadow:0 8px 24px rgba(232,57,74,.45)}
+.bf .det__hit em b{font-weight:700;margin-right:6px}
+.bf .det__state,.bf .det__ok{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#fff;padding:6px 12px;border-radius:999px}
+.bf .det__state{background:rgba(8,8,10,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bf .det__state i{width:8px;height:8px;border-radius:50%;background:#FF4D5E;box-shadow:0 0 8px #FF4D5E}
+.bf .det__ok{background:#E8394A;opacity:0;box-shadow:0 8px 24px rgba(232,57,74,.5)}
+.bf .det__ok i{width:12px;height:7px;border:solid #fff;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-2px)}
+.bf .det__say{position:absolute;left:30%;right:0;bottom:0;padding:56px 24px 18px;text-align:center;display:grid;gap:6px;justify-items:center;background:linear-gradient(to top,rgba(5,5,6,.9),rgba(5,5,6,0))}
+.bf .det__wave{display:flex;align-items:center;gap:3px;height:22px;opacity:0}
+.bf .det__wave i{width:3px;height:100%;border-radius:2px;background:#FF4D5E;transform:scaleY(.2)}
+.bf .det__no{font-size:18px;white-space:nowrap;line-height:1.4;color:#fff;font-weight:600;letter-spacing:-.01em}
 .bf .det__en{font-size:14.5px;line-height:1.5;color:#B9BBC0}
-.bf .det mark{background:rgba(232,57,74,.28);color:#fff;padding:0 4px;border-radius:4px}
+.bf .det mark{background:#E8394A;color:#fff;padding:0 5px;border-radius:4px}
 
 /* The side: no boxes, a rule over each block */
 .bf .tside{display:grid;gap:48px}
@@ -42,8 +53,8 @@
 .bf .tside__rec{margin-top:14px}
 .bf .tside__rec li{display:flex;align-items:center;gap:12px;padding:10px 0;font-size:15px;color:#E4E4E6}
 .bf .tside__rec li em{margin-left:auto;font-style:normal;font-size:13.5px;color:#8E9097;font-variant-numeric:tabular-nums}
-.bf .tside__rec li i{width:16px;height:16px;border-radius:50%;background:var(--sw);position:relative;flex:none}
-.bf .tside__rec li i:after{content:"";position:absolute;left:5px;top:3.5px;width:4px;height:7px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.bf .tside__rec li i{width:18px;height:18px;border-radius:50%;background:#E8394A;position:relative;flex:none;box-shadow:0 0 12px rgba(232,57,74,.55)}
+.bf .tside__rec li i:after{content:"";position:absolute;left:6px;top:4px;width:4px;height:7px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 .bf .tside__rows{margin-top:16px;display:grid;gap:12px}
 .bf .tside__row{display:grid;grid-template-columns:84px minmax(0,1fr) 70px;gap:14px;align-items:center;font-size:14px;color:#E4E4E6}
 .bf .tside__row .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.06)}
@@ -64,38 +75,59 @@
   .bf .trust{margin-top:88px;min-height:0}
   .bf .trust__in{padding:72px 16px}
   .bf .trust h2{font-size:34px}
-  .bf .det__no{font-size:15px}.bf .det__en{font-size:12.5px}.bf .det__say{padding:32px 12px 10px}
+  .bf .det__no{font-size:13px;white-space:normal}.bf .det__en{display:none}.bf .det__say{left:28%;padding:28px 8px 8px}.bf .det__wave{height:14px}
+  .bf .det__hit em b{display:none}
   .bf .det__hit em{font-size:11.5px}
 }
-@media (prefers-reduced-motion:no-preference){
-@keyframes tsBeam{0%,4.17%{transform:translateY(-100%);opacity:0}5.0%{opacity:1}21.67%{transform:translateY(640%);opacity:1}22.5%,100%{transform:translateY(640%);opacity:0}}
-@keyframes tsHit{0%,11.67%{opacity:0}13.33%{opacity:1}15.0%{opacity:.15}16.67%{opacity:1}18.33%{opacity:.15}20.83%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsStateBox{0%,2.5%{opacity:0;background:rgba(8,8,10,.8)}4.17%{opacity:1;background:rgba(8,8,10,.8)}24.17%,91.67%{opacity:1;background:var(--sw)}95.0%,100%{opacity:0}}
-@keyframes tsStateTxt{0%,24.17%{content:"Analyzing"}24.58%,100%{content:"Verified"}}
-@keyframes tsNo{0%,28.33%{opacity:0}31.25%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsEn{0%,34.17%{opacity:0}37.08%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsR1{0%,8.33%{opacity:0}11.25%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsR2{0%,24.17%{opacity:0}27.08%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsR3{0%,34.17%{opacity:0}37.08%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsR4{0%,45.0%{opacity:0}47.92%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsEx{0%,70.0%{opacity:0}72.92%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-@keyframes tsBar{0%{transform:scaleX(0)}13.33%,91.67%{transform:scaleX(1)}95.0%,100%{transform:scaleX(0)}}
-@keyframes tsDrift{0%,68.33%{opacity:1}76.67%{opacity:1}80.0%,91.67%{opacity:.35}95.0%,100%{opacity:1}}
-@keyframes tsOn{0%,76.67%{opacity:1}78.33%,95.0%{opacity:0}100%{opacity:1}}
-@keyframes tsOff{0%,76.67%{opacity:0}78.33%,91.67%{opacity:1}95.0%,100%{opacity:0}}
-.bf .trust.armed.play .det__scan{animation:tsBeam 12.0s linear infinite}
-.bf .trust.armed.play .det__hit{animation:tsHit 12.0s linear infinite}
-.bf .trust.armed.play .det__state{animation:tsStateBox 12.0s steps(1,end) infinite}
-.bf .trust.armed.play .det__state:before{animation:tsStateTxt 12.0s steps(1,end) infinite}
-.bf .trust.armed.play .det__no{animation:tsNo 12.0s linear infinite}
-.bf .trust.armed.play .det__en{animation:tsEn 12.0s linear infinite}
-.bf .trust.armed.play .tside__rec li:nth-child(1){animation:tsR1 12.0s linear infinite}
-.bf .trust.armed.play .tside__rec li:nth-child(2){animation:tsR2 12.0s linear infinite}
-.bf .trust.armed.play .tside__rec li:nth-child(3){animation:tsR3 12.0s linear infinite}
-.bf .trust.armed.play .tside__rec li:nth-child(4){animation:tsR4 12.0s linear infinite}
-.bf .trust.armed.play .tside__ex{animation:tsEx 12.0s linear infinite}
-.bf .trust.armed.play .tside__row .bar{transform-origin:0 50%;animation:tsBar 12.0s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--n) * .25s)}
-.bf .trust.armed.play .tside__row.drift{animation:tsDrift 12.0s linear infinite}
-.bf .trust.armed.play .tside__row.drift .on{animation:tsOn 12.0s linear infinite}
-.bf .trust.armed.play .tside__row.drift .off{animation:tsOff 12.0s linear infinite}
-}
+/* One 10 s loop. It plays under reduced motion too: it stays inside the
+   panel (no parallax or page movement), and without it the panel says nothing.
+   0.3-2.3 s scan + pings, 2.2-2.9 s the box snaps onto the overlay, 3.0 s
+   Verified, 3.2-5.6 s speech (wave + typed line + English), records tick
+   2.1/3.0/4.4/5.8 s, 7.0 s channel D drifts, 7.8 s removed, 9.5 s reset. */
+@keyframes tsBeam{0%,3%{transform:translateY(-100%);opacity:0}4%{opacity:1}22%{transform:translateY(300%);opacity:1}24%,100%{transform:translateY(300%);opacity:0}}
+@keyframes tsGrid{0%,3%{opacity:0;-webkit-mask-position:0 -60%;mask-position:0 -60%}6%{opacity:1}22%{opacity:1;-webkit-mask-position:0 160%;mask-position:0 160%}25%,100%{opacity:0;-webkit-mask-position:0 160%;mask-position:0 160%}}
+@keyframes tsPing{0%{opacity:0;transform:scale(1.8)}6%{opacity:1;transform:scale(1)}16%{opacity:1}22%,100%{opacity:0;transform:scale(1)}}
+@keyframes tsHit{0%,21%{opacity:0;left:2%;top:4%;width:96%;height:92%}22%{opacity:1;left:2%;top:4%;width:96%;height:92%}29%{left:5%;top:55%;width:22.5%;height:36%}30%{transform:scale(1.04)}31.5%,93%{opacity:1;left:5%;top:55%;width:22.5%;height:36%;transform:none}96%,100%{opacity:0;left:5%;top:55%;width:22.5%;height:36%}}
+@keyframes tsLabel{0%,29%{opacity:0;transform:translateY(6px)}31%,93%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes tsDim{0%,29%{opacity:0}33%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes tsScanPill{0%,29.5%{opacity:1}30%,96%{opacity:0}100%{opacity:1}}
+@keyframes tsOk{0%,29.5%{opacity:0;transform:scale(.6)}31%{opacity:1;transform:scale(1.12)}32.5%,93%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes tsWave{0%,31%{opacity:0}33%,56%{opacity:1}60%,100%{opacity:0}}
+@keyframes tsBarWave{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+@keyframes tsNo{0%,32%{clip-path:inset(0 100% 0 0);opacity:1}48%,93%{clip-path:inset(0 0 0 0);opacity:1}96%,100%{clip-path:inset(0 0 0 0);opacity:0}}
+@keyframes tsEn{0%,50%{opacity:0;transform:translateY(4px)}54%,93%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes tsRec{0%{opacity:0;transform:translateX(-8px)}3%{opacity:1;transform:none}100%{opacity:1}}
+@keyframes tsTick{0%{transform:scale(0)}4%{transform:scale(1.35)}7%,100%{transform:scale(1)}}
+@keyframes tsEx{0%,72%{opacity:0}75%,93%{opacity:1}96%,100%{opacity:0}}
+@keyframes tsBar{0%{transform:scaleX(0)}14%,93%{transform:scaleX(1)}97%,100%{transform:scaleX(0)}}
+@keyframes tsDrift{0%,70%{opacity:1}78%{opacity:1}80%,93%{opacity:.35}97%,100%{opacity:1}}
+@keyframes tsOn{0%,78%{opacity:1}79%,97%{opacity:0}100%{opacity:1}}
+@keyframes tsOff{0%,78%{opacity:0}79.5%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes tsRecOut{0%,93%{opacity:1}96%,100%{opacity:0}}
+.bf .trust.armed .det__hit,.bf .trust.armed .det__ok,.bf .trust.armed .det__dim{opacity:0}
+.bf .trust.armed.play .det__scan{animation:tsBeam 10s linear infinite}
+.bf .trust.armed.play .det__grid{animation:tsGrid 10s linear infinite}
+.bf .trust.armed.play .det__ping{animation:tsPing 10s ease-out infinite;animation-delay:calc(.4s + var(--n) * .32s)}
+.bf .trust.armed.play .det__hit{animation:tsHit 10s cubic-bezier(.6,0,.2,1) infinite}
+.bf .trust.armed.play .det__hit em{animation:tsLabel 10s linear infinite}
+.bf .trust.armed.play .det__dim{animation:tsDim 10s linear infinite}
+.bf .trust.armed.play .det__state{animation:tsScanPill 10s steps(1,end) infinite}
+.bf .trust.armed.play .det__state i{animation:hvPulse 1s ease-in-out infinite}
+.bf .trust.armed.play .det__ok{animation:tsOk 10s cubic-bezier(.2,.7,.2,1) infinite}
+.bf .trust.armed.play .det__wave{animation:tsWave 10s linear infinite}
+.bf .trust.armed.play .det__wave i{animation:tsBarWave .55s ease-in-out infinite;animation-delay:calc(var(--n) * -.07s)}
+.bf .trust.armed.play .det__no{animation:tsNo 10s steps(46,end) infinite}
+.bf .trust.armed.play .det__en{animation:tsEn 10s linear infinite}
+.bf .trust.armed.play .tside__rec{animation:tsRecOut 10s linear infinite}
+.bf .trust.armed.play .tside__rec li{opacity:0;animation:tsRec 10s cubic-bezier(.2,.7,.2,1) infinite}
+.bf .trust.armed.play .tside__rec li i{animation:tsTick 10s cubic-bezier(.2,.7,.2,1) infinite}
+.bf .trust.armed.play .tside__rec li:nth-child(1),.bf .trust.armed.play .tside__rec li:nth-child(1) i{animation-delay:2.1s}
+.bf .trust.armed.play .tside__rec li:nth-child(2),.bf .trust.armed.play .tside__rec li:nth-child(2) i{animation-delay:3.0s}
+.bf .trust.armed.play .tside__rec li:nth-child(3),.bf .trust.armed.play .tside__rec li:nth-child(3) i{animation-delay:4.4s}
+.bf .trust.armed.play .tside__rec li:nth-child(4),.bf .trust.armed.play .tside__rec li:nth-child(4) i{animation-delay:5.8s}
+.bf .trust.armed.play .tside__ex{animation:tsEx 10s linear infinite}
+.bf .trust.armed.play .tside__row .bar{transform-origin:0 50%;animation:tsBar 10s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:calc(var(--n) * .25s)}
+.bf .trust.armed.play .tside__row.drift{animation:tsDrift 10s linear infinite}
+.bf .trust.armed.play .tside__row.drift .on{animation:tsOn 10s linear infinite}
+.bf .trust.armed.play .tside__row.drift .off{animation:tsOff 10s linear infinite}
+@keyframes hvPulse{50%{opacity:.3}}
