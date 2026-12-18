@@ -79,11 +79,19 @@ const CATS: [string, string, number][] = [
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
+/* While nobody points at the map it walks through these markets on its own,
+   Nordics first (our home markets), then the biggest ones. */
+const TOUR = ["Norway", "Sweden", "Denmark", "Finland", "Germany", "United Kingdom", "United States", "Brazil"];
+
 export const NetworkSection: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
   const near = useNearViewport(ref);
   const [map, setMap] = useState<MapData | null>(null);
   const [pick, setPick] = useState<number | null>(null);
+  const [step, setStep] = useState(0);
+  const [ping, setPing] = useState<[number, number] | null>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const sideRef = useRef<HTMLElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   /** Pages the category row by its visible width. */
   const slide = (dir: 1 | -1) => {
@@ -93,8 +101,35 @@ export const NetworkSection: React.FC = () => {
   useEffect(() => {
     if (near && !map) fetch("/home/network-map.json").then((r) => r.json()).then(setMap).catch(() => {});
   }, [near, map]);
-  // Until someone hovers, show Norway, our home market.
-  const shown = map ? map.markets[pick ?? map.markets.findIndex((m) => m[0] === "Norway")] : null;
+  // The tour runs while the map is on screen and nobody has picked a market.
+  useEffect(() => {
+    const el = ref.current;
+    if (!map || pick != null || !el || navigator.webdriver) return;
+    let id = 0;
+    const io = new IntersectionObserver(([e]) => {
+      window.clearInterval(id);
+      if (e.isIntersecting) id = window.setInterval(() => setStep((n) => (n + 1) % TOUR.length), 2600);
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => { io.disconnect(); window.clearInterval(id); };
+  }, [map, pick]);
+  const toured = map ? map.markets.findIndex((m) => m[0] === TOUR[step]) : -1;
+  const cur = pick ?? (toured >= 0 ? toured : null);
+  const shown = map && cur != null ? map.markets[cur] : null;
+  // A red ping at the centre of the market in view.
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || cur == null) { setPing(null); return; }
+    const paths = [...svg.querySelectorAll<SVGPathElement>(`path[data-i="${cur}"]`)];
+    // A country can be several shapes (islands): ping the biggest one.
+    let best: DOMRect | null = null;
+    paths.forEach((p) => { const b = p.getBBox(); if (!best || b.width * b.height > best.width * best.height) best = b as DOMRect; });
+    const b = best as DOMRect | null;
+    setPing(b ? [b.x + b.width / 2, b.y + b.height / 2] : null);
+    // Replay the fade-in of the name and numbers for the new market.
+    const side = sideRef.current;
+    if (side) { side.classList.remove("swap"); void side.offsetWidth; side.classList.add("swap"); }
+  }, [cur, map]);
 
   return (
     <section className="sec net" id="network" aria-label="Creator network">
@@ -112,22 +147,28 @@ export const NetworkSection: React.FC = () => {
         <div className="net__grid">
           <div className="net__map" onMouseLeave={() => setPick(null)}>
             {map ? (
-              <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label="World map of creators per market. The United States, Brazil, Japan, Germany and Türkiye have the most.">
+              <svg ref={svgRef} viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label="World map of creators per market. The United States, Brazil, Japan, Germany and Türkiye have the most.">
                 {map.countries.map((c, k) => (
                   <path
                     key={k}
                     d={c.d}
                     style={c.i != null ? { fill: fill(map.markets[c.i][1]) } : undefined}
-                    className={c.i != null ? `mk${pick === c.i ? " on" : ""}` : undefined}
+                    data-i={c.i ?? undefined}
+                    className={c.i != null ? `mk${cur === c.i ? " on" : ""}` : undefined}
                     onMouseEnter={c.i != null ? () => setPick(c.i) : undefined}
                     onClick={c.i != null ? () => setPick(c.i) : undefined}
                   />
                 ))}
+                {ping && (
+                  <g className="net__ping" key={`${ping[0]},${ping[1]}`} transform={`translate(${ping[0]} ${ping[1]})`} aria-hidden="true">
+                    <circle r="14" /><circle r="14" /><circle className="c" r="3.2" />
+                  </g>
+                )}
               </svg>
             ) : <div className="net__ph" />}
           </div>
-          <aside className="net__side" aria-live="polite">
-            <div className="net__k">{pick == null ? "Our home market" : "Market"}</div>
+          <aside className="net__side" ref={sideRef} aria-live={pick != null ? "polite" : "off"}>
+            <div className="net__k">{shown && ["Norway", "Sweden", "Denmark", "Finland"].includes(shown[0]) ? "Home market" : "Market"}</div>
             <h3>{shown ? shown[0] : "Norway"}</h3>
             {shown && (
               <dl>

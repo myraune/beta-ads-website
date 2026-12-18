@@ -26,22 +26,43 @@ const FORMATS: F[] = [
 export const FormatsSection: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
 
-  // Each card's loop plays while the pointer or focus is on it (full motion only).
+  // One card plays at a time: while the section is on screen the loops take
+  // turns, 5 s each, and the playing card is marked in red. Pointing at or
+  // focusing a card plays that one instead; the turns go on from there.
   useEffect(() => {
     const el = ref.current;
-    if (!el || navigator.webdriver || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cards = [...el.querySelectorAll<HTMLElement>(".fcard")];
-    const off: (() => void)[] = [];
-    cards.forEach((c) => {
-      const v = c.querySelector("video");
-      if (!v) return;
-      const play = () => { v.preload = "auto"; v.muted = true; v.play().catch(() => {}); };
-      const stop = () => v.pause();
-      c.addEventListener("pointerenter", play); c.addEventListener("pointerleave", stop);
-      c.addEventListener("focusin", play); c.addEventListener("focusout", stop);
-      off.push(() => { c.removeEventListener("pointerenter", play); c.removeEventListener("pointerleave", stop); c.removeEventListener("focusin", play); c.removeEventListener("focusout", stop); });
+    if (!el || navigator.webdriver) return;
+    const cards = [...el.querySelectorAll<HTMLElement>(".fcard")].filter((c) => c.querySelector("video"));
+    if (!cards.length) return;
+    let cur = -1, timer = 0, seen = false, held = false;
+    const play = (i: number) => {
+      if (cur >= 0 && cur !== i) { cards[cur].classList.remove("is-on"); cards[cur].querySelector("video")!.pause(); }
+      cur = i;
+      const v = cards[i].querySelector("video")!;
+      cards[i].classList.add("is-on");
+      v.preload = "auto"; v.muted = true; v.play().catch(() => {});
+    };
+    const next = () => {
+      window.clearTimeout(timer);
+      if (!seen || held) return;
+      play((cur + 1) % cards.length);
+      timer = window.setTimeout(next, 5000);
+    };
+    const stopAll = () => { window.clearTimeout(timer); if (cur >= 0) { cards[cur].classList.remove("is-on"); cards[cur].querySelector("video")!.pause(); } };
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      if (seen) { if (cur >= 0) cur--; next(); } else stopAll();
+    }, { threshold: 0.3 });
+    io.observe(el.querySelector(".fcards")!);
+    const off: (() => void)[] = [() => io.disconnect(), () => window.clearTimeout(timer)];
+    cards.forEach((c, i) => {
+      const hold = () => { held = true; window.clearTimeout(timer); play(i); };
+      const free = () => { held = false; window.clearTimeout(timer); timer = window.setTimeout(next, 2500); };
+      c.addEventListener("pointerenter", hold); c.addEventListener("pointerleave", free);
+      c.addEventListener("focusin", hold); c.addEventListener("focusout", free);
+      off.push(() => { c.removeEventListener("pointerenter", hold); c.removeEventListener("pointerleave", free); c.removeEventListener("focusin", hold); c.removeEventListener("focusout", free); });
     });
-    return () => off.forEach((f) => f());
+    return () => { off.forEach((f) => f()); stopAll(); cards.forEach((c) => c.classList.remove("is-on")); };
   }, []);
 
   return (
@@ -61,6 +82,7 @@ export const FormatsSection: React.FC = () => {
         {FORMATS.map((f) => (
           <li className="fcard" key={f.n} tabIndex={0} aria-label={`${f.name}: ${f.short}`}>
             <div className="fcard__media">
+              {f.vid && <span className="fcard__live" aria-hidden="true"><i />Playing</span>}
               {(f.fav || f.isNew) && <span className={f.fav ? "fcard__tag fcard__tag--fav" : "fcard__tag"}>{f.fav ? "Our favourite" : "New"}</span>}
               {f.vid ? (
                 <PosterVideo muted loop playsInline preload="none" poster={f.img} aria-hidden="true" tabIndex={-1}>

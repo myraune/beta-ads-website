@@ -176,4 +176,4 @@
    The see-through header (82% + backdrop blur) changed colour with whatever
    scrolled behind it, black to grey to blotchy over video and light bands, and
    in in-app browsers (LinkedIn on iPhone) the blur does not run at all. */
-.bf .nav,.bf .cnav{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
+.bf .nav{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}

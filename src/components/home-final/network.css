@@ -49,3 +49,13 @@
   .bf .net__legend span:last-child{display:none}
 }
 .bf .net__side dl>div{display:flex;flex-direction:column;justify-content:space-between}
+
+/* Map tour: the market in view gets a red ping, its name and numbers fade in. */
+.bf .net__map path.mk.on{fill:#FF5A69!important;transition:fill .4s}
+.bf .net__ping circle{fill:none;stroke:#FF5A69;stroke-width:1.6;transform-origin:0 0;animation:netPing 2.2s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+.bf .net__ping circle:nth-child(2){animation-delay:.7s}
+.bf .net__ping circle.c{fill:#fff;stroke:none;animation:none;filter:drop-shadow(0 0 4px #FF5A69)}
+@keyframes netPing{0%{transform:scale(.2);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.bf .net__side.swap h3,.bf .net__side.swap dl{animation:netIn .5s cubic-bezier(.2,.7,.2,1) both}
+.bf .net__side.swap dl{animation-delay:.08s}
+@keyframes netIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

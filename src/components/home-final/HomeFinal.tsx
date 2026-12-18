@@ -17,6 +17,7 @@ import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
 import { ThreadMarks, startThread } from "./thread";
 import { FormatsSection } from "./FormatsSection";
+import { ChapterNav } from "./ChapterNav";
 import "./home-wide.css";
 
 /* Homepage "31 Final / Platform" (approved static design in
@@ -50,7 +51,7 @@ const LOGOS: [string, string, number][] = [
 /** "none" for the build-time prerender (headless Chrome reports
     navigator.webdriver), so the static HTML is the finished page. "calm" under
     prefers-reduced-motion: the story still plays as fades, typing and counting,
-    but nothing travels and videos keep their poster. "full" otherwise. */
+    and videos play inside their frames, but nothing travels. "full" otherwise. */
 const motionLevel = (): MotionLevel => {
   if (typeof window === "undefined" || navigator.webdriver) return "none";
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full";
@@ -91,14 +92,17 @@ export const HomeFinal: React.FC = () => {
 
     const canvas = canvasRef.current, spot = spotRef.current, hv = heroVideoRef.current;
     if (canvas && spot && hv) {
-      const player = startHeroPlayer(canvas, spot, hv, motion);
+      const player = startHeroPlayer(canvas, spot, hv, level !== "none");
       drawRef.current = player.draw;
       cleanups.push(player.destroy);
     }
 
-    // Reduced motion: every video keeps its poster frame. Otherwise play only while on screen.
-    root.querySelectorAll<HTMLVideoElement>("video:not(.hp-src)").forEach((v) => {
-      if (!motion) { v.pause(); return; }
+    // Videos play muted, only while on screen. They play under reduced motion
+    // too: they stay inside their frames, nothing on the page travels or
+    // zooms. The format cards and the Verify panel run their own loops.
+    root.querySelectorAll<HTMLVideoElement>("video:not(.hp-src):not(.det__vid)").forEach((v) => {
+      if (v.closest(".fcard")) return;
+      if (level === "none") { v.pause(); return; }
       const io = new IntersectionObserver(
         ([e]) => {
           if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.muted = true; v.play().catch(() => {}); }
@@ -315,6 +319,7 @@ export const HomeFinal: React.FC = () => {
         </div>
         </div>
       </main>
+      <ChapterNav />
 
 
       <FinalFooter />

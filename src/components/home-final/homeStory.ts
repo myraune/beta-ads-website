@@ -8,7 +8,7 @@
  *           the preview, !glorious is typed and answered, the poll fills in
  *   Live    the wall goes live stream by stream, the verification rows with it
  *   Report  the completed views count up, the scored chat comes in row by row
- *   Cases   each headline number counts up
+ *   Cases   each result under the campaign grid counts up
  *   The big panels grow into place on scroll.
  *
  * "full"  everything.
@@ -169,10 +169,11 @@ export function startHomeStory(root: HTMLElement, level: MotionLevel): () => voi
     });
   }
 
-  const cases = root.querySelector("#samsung .cases");
-  const caseNums = cases ? [...cases.querySelectorAll<HTMLElement>(".case__n")] : [];
-  const starts = caseNums.map((n) => (n.firstChild instanceof Text ? countUp(n.firstChild, 1400) : () => {}));
-  whenSeen(cases, 0.25, () => starts.forEach((go, i) => later(go, i * 90)));
+  // Case results under the campaign grid ("800K+ views") count up when seen.
+  const cases = root.querySelector("#samsung .gal__grid");
+  const caseNums = cases ? [...cases.querySelectorAll<HTMLElement>(".gal__cap em")].filter((n) => /^\d/.test(n.textContent ?? "")) : [];
+  const starts = caseNums.map((n) => countUp(n, 1400));
+  whenSeen(cases, 0.2, () => starts.forEach((go, i) => later(go, i * 120)));
 
   /* ---------- Full motion only: big surfaces grow into place on scroll ---------- */
   if (level === "full") {
