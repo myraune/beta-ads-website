@@ -525,7 +525,6 @@ export const FinalFooter: React.FC = () => {
         <span>Oslo, Norway</span>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
-        <span className="foot__mark">BETAADS&trade;</span>
       </div>
     </footer>
   );
