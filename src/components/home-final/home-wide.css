@@ -286,8 +286,8 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 
 .bf .pbtn{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--canvas);font-size:14.5px;font-weight:600;letter-spacing:-.01em;text-decoration:none;transition:background .2s}
 .bf .pbtn:hover{background:var(--sw);color:#fff}
-.bf .band--ink .pbtn{background:#fff;color:#0B0C0E}
-.bf .band--ink .pbtn:hover{background:var(--sw);color:#fff}
+.bf .band--ink .pbtn,.bf .trust .pbtn{background:#fff;color:#0B0C0E}
+.bf .band--ink .pbtn:hover,.bf .trust .pbtn:hover{background:var(--sw);color:#fff}
 .bf .qlinks .pbtn{margin-top:0}
 .bf .qlinks{align-items:center}
 
@@ -380,14 +380,13 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @media (prefers-reduced-motion:reduce){.bf .fcard__media{transition:none}.bf .fcard:hover .fcard__media{transform:none}}
 
 
-/* One light background all the way down: Verify sits on the paper band as a
-   rounded dark product panel, the same shape as the network map card and the
-   report window, instead of a full-bleed black band. */
-.bf .band--paper .trust{max-width:1276px;margin:96px auto 0;border-radius:20px;overflow:hidden}
-.bf .band--paper .trust__in{padding:64px 56px 56px}
+/* Verify runs edge to edge like every other section: a full-width dark band,
+   content on the same --gut line as the headings above and below it. */
+.bf .band--paper .trust{max-width:none;margin:120px 0 0;border-radius:0}
+.bf .band--paper .trust__in{max-width:none;padding:120px var(--gut)}
 @media (max-width:760px){
-  .bf .band--paper .trust{margin:64px 16px 0;border-radius:16px}
-  .bf .band--paper .trust__in{padding:36px 20px}
+  .bf .band--paper .trust{margin:72px 0 0}
+  .bf .band--paper .trust__in{padding:72px var(--gut)}
 }
 
 /* Formats: the card whose loop is playing gets a red ring and a Playing chip. */
