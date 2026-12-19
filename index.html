@@ -127,6 +127,9 @@
          blocks first paint. The latin file is preloaded because every page's
          LCP is text or sits under text set in Manrope. -->
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Nav logos (both are a few KB): without this the nav paints first and the logo pops in after. -->
+    <link rel="preload" href="/lovable-uploads/logo-red-white-nav.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/lovable-uploads/logo-color-nav.webp" as="image" fetchpriority="high" />
     <style>
       @font-face {
         font-family: 'Manrope';

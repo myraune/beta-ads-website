@@ -98,7 +98,7 @@ export const HomeFinal: React.FC = () => {
       off = Math.round(performance.now() - w.__beT0);
       h.style.setProperty("--he-off", `${off}ms`);
     }
-    window.setTimeout(() => { h.classList.remove("ba-enter"); h.style.removeProperty("--he-off"); }, Math.max(0, 3400 - off));
+    window.setTimeout(() => { h.classList.remove("ba-enter"); h.style.removeProperty("--he-off"); }, Math.max(0, 2000 - off));
   }, []);
 
   // Hero window rise, scroll reveals, hero player and the in-view videos.
@@ -188,13 +188,11 @@ export const HomeFinal: React.FC = () => {
 
           <div className="hp-stage" id="product" ref={stageRef}>
             <div className="hp-light" aria-hidden="true" />
-            <div className="hp-bloom" aria-hidden="true" />
             <div
               className="hp dui"
               role="img"
               aria-label="The Beta Ads platform: a live Samsung Galaxy S25 campaign. The animated overlay runs inside a Twitch stream, verified on stream, and a viewer's !samsung command is answered in chat."
             >
-              <i className="hp-sweep" aria-hidden="true" />
               <aside className="hp-side">
                 <div className="hp-brand">
                   <img className="for-light" src={LOGO_LIGHT} alt="" width={74} height={18} />

@@ -359,8 +359,8 @@ export const FinalNav: React.FC = () => {
     <header className={cls}>
       <div className="nav__in">
         <Link to="/" className="nav__logo" aria-label="Beta Ads home" onClick={toTop}>
-          <img className="for-light" src={LOGO_LIGHT} alt="Beta Ads" width={95} height={23} />
-          <img className="for-dark" src={LOGO_DARK} alt="Beta Ads" width={95} height={23} />
+          <img className="for-light" src={LOGO_LIGHT} alt="Beta Ads" width={95} height={23} fetchPriority="high" />
+          <img className="for-dark" src={LOGO_DARK} alt="Beta Ads" width={95} height={23} fetchPriority="high" />
         </Link>
         <nav className="nav__links" aria-label="Main">
           <PlatformMenu />
