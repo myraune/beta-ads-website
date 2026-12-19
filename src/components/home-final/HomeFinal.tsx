@@ -18,6 +18,7 @@ import { GallerySection } from "./GallerySection";
 import { ThreadMarks, startThread } from "./thread";
 import { FormatsSection } from "./FormatsSection";
 import { ChapterNav } from "./ChapterNav";
+import "./enter.css";
 import { SiteIntro } from "./SiteIntro";
 import "./home-wide.css";
 
@@ -58,6 +59,15 @@ const motionLevel = (): MotionLevel => {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full";
 };
 
+/** Headline words as separate pieces, so the entrance can bring them in one by one. */
+const words = (ws: string[], from: number) =>
+  ws.map((w, i) => (
+    <React.Fragment key={w}>
+      {i > 0 && " "}
+      <i className="w" style={{ "--k": from + i } as React.CSSProperties}>{w}</i>
+    </React.Fragment>
+  ));
+
 export const HomeFinal: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -79,7 +89,8 @@ export const HomeFinal: React.FC = () => {
     if (motion) {
       root.classList.add("js");
       const w = stageRef.current;
-      if (w) {
+      // With the entrance (html.ba-enter, enter.css) the window has its own rise.
+      if (w && !document.documentElement.classList.contains("ba-enter")) {
         w.classList.add("rise");
         requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add("in")));
       }
@@ -141,7 +152,7 @@ export const HomeFinal: React.FC = () => {
           <canvas className="hero__bg" ref={bgRef} aria-hidden="true" />
           <div className="hero__copy">
             <h1>
-              <b>The platform</b> <span>for livestream ads.</span>
+              <b>{words(["The", "platform"], 0)}</b> <span>{words(["for", "livestream", "ads."], 2)}</span>
             </h1>
             <p className="hero__sub">Find the streamers, launch the overlay and read the report. One login for Twitch, YouTube and Kick.</p>
             <div className="hero__cta">
@@ -154,11 +165,13 @@ export const HomeFinal: React.FC = () => {
 
           <div className="hp-stage" id="product" ref={stageRef}>
             <div className="hp-light" aria-hidden="true" />
+            <div className="hp-bloom" aria-hidden="true" />
             <div
               className="hp dui"
               role="img"
               aria-label="The Beta Ads platform: a live Samsung Galaxy S25 campaign. The animated overlay runs inside a Twitch stream, verified on stream, and a viewer's !samsung command is answered in chat."
             >
+              <i className="hp-sweep" aria-hidden="true" />
               <aside className="hp-side">
                 <div className="hp-brand">
                   <img className="for-light" src={LOGO_LIGHT} alt="" width={74} height={18} />

@@ -58,11 +58,14 @@
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <!-- canonical set per-page by react-helmet-async -->
 
-    <!-- First-visit intro on "/" (SiteIntro.tsx). Decided here, before first
-         paint, so the page never flashes before the intro: html.ba-intro is a
-         cover in the page colour that the intro takes over from. Never under
-         reduced motion, a #hash link or the prerender; ?intro=1 forces it.
-         The cover lifts itself after 4 s if the app never starts. -->
+    <!-- Homepage entrance (enter.css): html.ba-enter is set here, before first
+         paint, so the hero starts in its "before" state and never flashes.
+         Every visit to "/", never under reduced motion, a #hash link or the
+         prerender (?enter=1 forces it). The page is never hidden: the words
+         and the product window come in while it loads.
+         The full-screen logo intro (SiteIntro.tsx) only runs on ?intro=1;
+         html.ba-intro is a cover in the page colour that it takes over from,
+         lifted after 4 s if the app never starts. -->
     <style>
       html.ba-intro body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#FBFBFA}
       html.ba-intro.ba-intro-dark body::after{background:#08080A}
@@ -71,12 +74,15 @@
       (function () {
         try {
           if (location.pathname !== '/' || navigator.webdriver) return;
-          if (!/[?&]intro=1/.test(location.search) && (location.hash || localStorage.getItem('beta-intro') ||
-              matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-          var t = localStorage.getItem('beta-theme'), h = document.documentElement;
-          h.classList.add('ba-intro');
-          if (t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)) h.classList.add('ba-intro-dark');
-          setTimeout(function () { h.classList.remove('ba-intro', 'ba-intro-dark'); }, 4000);
+          var q = location.search, h = document.documentElement;
+          if (/[?&]intro=1/.test(q)) {
+            var t = localStorage.getItem('beta-theme');
+            h.classList.add('ba-intro');
+            if (t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)) h.classList.add('ba-intro-dark');
+            setTimeout(function () { h.classList.remove('ba-intro', 'ba-intro-dark'); }, 4000);
+            return;
+          }
+          if (/[?&]enter=1/.test(q) || (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('ba-enter');
         } catch (e) {}
       })();
     </script>
