@@ -1,19 +1,19 @@
-/* First-visit intro: the 3D Beta logo (the banner logo, streamers in the
-   petals) builds, lies flat, fills with the site and the left petal opens
-   over the whole screen. Timeline is --T; the hole in .sintro__bg is driven
-   from SiteIntro.tsx because its size depends on the viewport. */
+/* First-visit intro: the 3D Beta logo builds, lies flat and punches through
+   to the site: the logo grows and its left petal opens over the whole screen.
+   Timeline is --T; the hole in .sintro__bg and the red .sintro__fill that
+   grows with it are driven from SiteIntro.tsx (sizes depend on the viewport). */
 @property --si-d{syntax:"<number>";inherits:true;initial-value:0}
 @property --si-rx{syntax:"<angle>";inherits:true;initial-value:0deg}
 @property --si-rz{syntax:"<angle>";inherits:true;initial-value:0deg}
-@property --si-pz{syntax:"<length>";inherits:false;initial-value:230px}
 
-.sintro{position:fixed;inset:0;z-index:2147483000;--T:2000ms;transition:opacity .25s ease}
+.sintro{position:fixed;inset:0;z-index:2147483000;--T:1800ms;transition:opacity .25s ease}
 .sintro.is-out{opacity:0}
 .sintro__bg{position:absolute;inset:0;background:#FBFBFA;
   -webkit-mask:url(/home/intro/hole.svg) 0 0/0 0 no-repeat,linear-gradient(#000 0 0);
   mask:url(/home/intro/hole.svg) 0 0/0 0 no-repeat,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude}
 .sintro--dark .sintro__bg{background:#08080A}
+.sintro__fill{position:absolute;inset:0;background:url(/home/intro/mark.png) 0 0/0 0 no-repeat;pointer-events:none}
 
 .sintro__stage{position:absolute;left:50%;top:50%;width:0;height:0;opacity:0}
 .sintro__lg{position:absolute;left:-386px;top:-474.5px;width:772px;height:949px;transform-style:preserve-3d;
@@ -24,21 +24,8 @@
   -webkit-mask:url(/home/intro/mark.png) 0 0/100% 100%;mask:url(/home/intro/mark.png) 0 0/100% 100%;
   transform:translateZ(calc(var(--i)*5.6px*var(--si-d)))}
 .sintro__x--top{background:url(/home/intro/mark.png) 0 0/100% 100%;-webkit-mask:none;mask:none;filter:none!important}
-.sintro__ph{position:absolute;inset:0;transform:translateZ(var(--si-pz));background:#222 no-repeat;opacity:0}
-.sintro__ph--0{background-image:url(/home/intro/k_a1.webp);background-size:auto 72%;background-position:-560px -10px;
-  -webkit-mask:url(/home/intro/petal0.png) 0 0/100% 100%;mask:url(/home/intro/petal0.png) 0 0/100% 100%}
-.sintro__ph--1{background-image:url(/home/intro/k_a2.webp);background-size:auto 78%;background-position:-140px 60px;
-  -webkit-mask:url(/home/intro/petal1.png) 0 0/100% 100%;mask:url(/home/intro/petal1.png) 0 0/100% 100%}
-.sintro__ph--2{background-image:url(/home/intro/g_s1.webp);background-size:889px 500px;background-position:-240px 528px;
-  -webkit-mask:url(/home/intro/petal2.png) 0 0/100% 100%;mask:url(/home/intro/petal2.png) 0 0/100% 100%}
 
 .sintro.is-run .sintro__stage{animation:siStage var(--T) linear both}
 .sintro.is-run .sintro__lg{animation:siLogo var(--T) cubic-bezier(.65,0,.25,1) both}
-.sintro.is-run .sintro__ph--0{animation:siP0 var(--T) cubic-bezier(.2,.9,.3,1.1) both}
-.sintro.is-run .sintro__ph--1{animation:siP1 var(--T) cubic-bezier(.2,.9,.3,1.1) both}
-.sintro.is-run .sintro__ph--2{animation:siP2 var(--T) cubic-bezier(.2,.9,.3,1.1) both}
-@keyframes siStage{0%{opacity:0}5%,60%{opacity:1}63%,100%{opacity:0}}
-@keyframes siLogo{0%,4%{--si-d:0;--si-rx:0deg;--si-rz:0deg}24%,38%{--si-d:1;--si-rx:52deg;--si-rz:-34deg}54%,100%{--si-d:0;--si-rx:0deg;--si-rz:0deg}}
-@keyframes siP0{0%,8%{--si-pz:840px;opacity:0}20%,40%{--si-pz:230px;opacity:1}50%,100%{--si-pz:8px;opacity:0}}
-@keyframes siP1{0%,11%{--si-pz:840px;opacity:0}23%,40%{--si-pz:230px;opacity:1}50%,100%{--si-pz:8px;opacity:0}}
-@keyframes siP2{0%,14%{--si-pz:840px;opacity:0}26%,40%{--si-pz:230px;opacity:1}50%,100%{--si-pz:8px;opacity:0}}
+@keyframes siStage{0%{opacity:0}4%,59.9%{opacity:1}60%,100%{opacity:0}}
+@keyframes siLogo{0%,3%{--si-d:0;--si-rx:0deg;--si-rz:0deg}24%,34%{--si-d:1;--si-rx:52deg;--si-rz:-34deg}54%,100%{--si-d:0;--si-rx:0deg;--si-rz:0deg}}

@@ -1,9 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./intro.css";
 
-/** First-visit intro on the homepage: the 3D Beta logo with streamers in its
-    petals builds, lies flat, fills with the site and its left petal opens over
-    the whole screen.
+/** First-visit intro on the homepage: the 3D Beta logo builds, lies flat and
+    punches through to the site: it grows, its left petal opening over the
+    whole screen. A red copy of the logo grows with the hole and fades only
+    once it is large, so the site is never seen in small fragments.
 
     Whether it runs is decided before first paint by the inline script in
     index.html: it puts html.ba-intro (a plain cover in the page colour) on the
@@ -11,7 +12,7 @@ import "./intro.css";
     prerender. "/?intro=1" forces it. This component takes over from that cover,
     so the page never flashes before the intro. Any scroll, tap or key skips it. */
 
-const T = 2000;
+const T = 1800;
 const LAYERS = 24;
 // Left petal centre as a fraction of hole.svg's box (viewBox 267 x 330).
 const AX = 0.131, AY = 0.379, RATIO = 330 / 267;
@@ -20,6 +21,7 @@ export const SiteIntro: React.FC = () => {
   const [state, setState] = useState<null | { dark: boolean }>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
+  const fillRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const h = document.documentElement;
@@ -27,8 +29,8 @@ export const SiteIntro: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const root = rootRef.current, bg = bgRef.current;
-    if (!state || !root || !bg) return;
+    const root = rootRef.current, bg = bgRef.current, fill = fillRef.current;
+    if (!state || !root || !bg || !fill) return;
     const h = document.documentElement;
     h.classList.remove("ba-intro", "ba-intro-dark");
     try { localStorage.setItem("beta-intro", "1"); } catch { /* private mode */ }
@@ -46,32 +48,50 @@ export const SiteIntro: React.FC = () => {
       const size = `${W}px ${W * RATIO}px, 100% 100%`, pos = `${x}px ${y}px, 0px 0px`;
       return { maskSize: size, maskPosition: pos, webkitMaskSize: size, webkitMaskPosition: pos };
     };
+    const red = (W: number, x: number, y: number) => ({ backgroundSize: `${W}px ${W * RATIO}px`, backgroundPosition: `${x}px ${y}px` });
+    const big = [W1, ax - AX * W1, ay - AY * W1 * RATIO] as const;
 
-    let done = false, anim: Animation | undefined;
+    let done = false, anim: Animation | undefined, anim2: Animation | undefined, anim3: Animation | undefined;
     const end = () => {
       if (done) return;
       done = true;
       root.classList.add("is-out");
       window.setTimeout(() => setState(null), 260);
     };
-    const skip = () => { anim?.cancel(); end(); };
+    const skip = () => { anim?.cancel(); anim2?.cancel(); anim3?.cancel(); end(); };
     const evs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
     evs.forEach((e) => window.addEventListener(e, skip, { passive: true, once: true }));
 
-    // Start once the four pictures are decoded (or after 700 ms regardless).
-    const srcs = ["mark.png", "k_a1.webp", "k_a2.webp", "g_s1.webp"].map((f) => `/home/intro/${f}`);
-    const ready = Promise.all(srcs.map((s) => { const i = new Image(); i.src = s; return i.decode().catch(() => {}); }));
+    // Start once the logo is decoded (or after 700 ms regardless).
+    const img = new Image(); img.src = "/home/intro/mark.png";
+    const ready = img.decode().catch(() => {});
     Promise.race([ready, new Promise((r) => setTimeout(r, 700))]).then(() => {
       if (done) return;
       root.classList.add("is-run");
+      // Flat logo hands over to the hole + red fill at .6, then one fast
+      // ease-in punch: almost no time is spent half open.
+      const ZOOM = "cubic-bezier(.7,0,.84,.3)";
       anim = bg.animate([
         { offset: 0, ...frame(0, ax, ay) },
-        { offset: 0.5599, ...frame(0, ax, ay) },
-        { offset: 0.56, ...frame(w, x0, y0) },
-        { offset: 0.62, ...frame(w, x0, y0), easing: "cubic-bezier(.75,0,.2,1)" },
-        { offset: 0.96, ...frame(W1, ax - AX * W1, ay - AY * W1 * RATIO) },
-        { offset: 1, ...frame(W1, ax - AX * W1, ay - AY * W1 * RATIO) },
+        { offset: 0.5999, ...frame(0, ax, ay) },
+        { offset: 0.6, ...frame(w, x0, y0) },
+        { offset: 0.63, ...frame(w, x0, y0), easing: ZOOM },
+        { offset: 0.9, ...frame(...big) },
+        { offset: 1, ...frame(...big) },
       ] as Keyframe[], { duration: T, fill: "forwards" });
+      anim2 = fill.animate([
+        { offset: 0, ...red(w, x0, y0) },
+        { offset: 0.5999, ...red(w, x0, y0) },
+        { offset: 0.6, ...red(w, x0, y0) },
+        { offset: 0.63, ...red(w, x0, y0), easing: ZOOM },
+        { offset: 0.9, ...red(...big) },
+        { offset: 1, ...red(...big) },
+      ] as Keyframe[], { duration: T, fill: "forwards" });
+      // The red holds while the petal is small, then clears in one quick beat.
+      anim3 = fill.animate([
+        { offset: 0, opacity: 0 }, { offset: 0.5999, opacity: 0 }, { offset: 0.6, opacity: 1 },
+        { offset: 0.78, opacity: 1 }, { offset: 0.86, opacity: 0 }, { offset: 1, opacity: 0 },
+      ], { duration: T, fill: "forwards" });
       // End on the animation itself, not a clock: a throttled tab stays in step.
       anim.finished.then(end, () => {});
     });
@@ -79,6 +99,8 @@ export const SiteIntro: React.FC = () => {
     return () => {
       evs.forEach((e) => window.removeEventListener(e, skip));
       anim?.cancel();
+      anim2?.cancel();
+      anim3?.cancel();
     };
   }, [state]);
 
@@ -86,15 +108,13 @@ export const SiteIntro: React.FC = () => {
   return (
     <div className={`sintro${state.dark ? " sintro--dark" : ""}`} ref={rootRef} aria-hidden>
       <div className="sintro__bg" ref={bgRef} />
+      <div className="sintro__fill" ref={fillRef} />
       <div className="sintro__stage">
         <div className="sintro__lg">
           {Array.from({ length: LAYERS }, (_, i) => (
             <i key={i} className="sintro__x" style={{ "--i": i, filter: `brightness(${(0.62 + (0.38 * i) / LAYERS).toFixed(2)})` } as React.CSSProperties} />
           ))}
           <i className="sintro__x sintro__x--top" style={{ "--i": LAYERS } as React.CSSProperties} />
-          <i className="sintro__ph sintro__ph--0" />
-          <i className="sintro__ph sintro__ph--1" />
-          <i className="sintro__ph sintro__ph--2" />
         </div>
       </div>
     </div>
