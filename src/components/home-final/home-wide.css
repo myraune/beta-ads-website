@@ -435,7 +435,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 /* Plays on: each platform is a link, and its logo glows in its own colour
    when the wire reaches it and on hover. No red wash behind the row. */
 .bf .eng__list--out li>a{display:flex;align-items:center;gap:12px;width:100%;height:100%;color:inherit;text-decoration:none}
-.bf .eng__list--out li>a>span:last-child{margin-left:auto;flex:none;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.bf .eng__list--out li>a>span:last-child{margin-left:-4px;flex:none;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
 .bf .eng__list--out li>a:hover>span:last-child,.bf .eng__list--out li>a:focus-visible>span:last-child{opacity:1;transform:none}
 .bf .eng__logo{display:grid;place-items:center;flex:none}
 .bf .eng__logo .mark{transition:filter .25s}
