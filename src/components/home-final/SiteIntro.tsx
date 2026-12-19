@@ -12,7 +12,7 @@ import "./intro.css";
     prerender. "/?intro=1" forces it. This component takes over from that cover,
     so the page never flashes before the intro. Any scroll, tap or key skips it. */
 
-const T = 1800;
+const T = 1500;
 const LAYERS = 24;
 // Left petal centre as a fraction of hole.svg's box (viewBox 267 x 330).
 const AX = 0.131, AY = 0.379, RATIO = 330 / 267;
@@ -68,29 +68,21 @@ export const SiteIntro: React.FC = () => {
     Promise.race([ready, new Promise((r) => setTimeout(r, 700))]).then(() => {
       if (done) return;
       root.classList.add("is-run");
-      // Flat logo hands over to the hole + red fill at .6, then one fast
-      // ease-in punch: almost no time is spent half open.
-      const ZOOM = "cubic-bezier(.7,0,.84,.3)";
-      anim = bg.animate([
-        { offset: 0, ...frame(0, ax, ay) },
-        { offset: 0.5999, ...frame(0, ax, ay) },
-        { offset: 0.6, ...frame(w, x0, y0) },
-        { offset: 0.63, ...frame(w, x0, y0), easing: ZOOM },
-        { offset: 0.9, ...frame(...big) },
-        { offset: 1, ...frame(...big) },
-      ] as Keyframe[], { duration: T, fill: "forwards" });
-      anim2 = fill.animate([
-        { offset: 0, ...red(w, x0, y0) },
-        { offset: 0.5999, ...red(w, x0, y0) },
-        { offset: 0.6, ...red(w, x0, y0) },
-        { offset: 0.63, ...red(w, x0, y0), easing: ZOOM },
-        { offset: 0.9, ...red(...big) },
-        { offset: 1, ...red(...big) },
-      ] as Keyframe[], { duration: T, fill: "forwards" });
-      // The red holds while the petal is small, then clears in one quick beat.
+      // At .5 the flat 3D logo hands over to the hole + its red fill (same
+      // shape, same place). It gives a little (anticipation), then one fast
+      // ease-in punch. The red clears while the shape is still small, so the
+      // site never shows in small fragments and the screen never washes pink.
+      const ZOOM = "cubic-bezier(.75,0,.9,.4)";
+      const sm = 0.9 * w, xs = vw / 2 - sm / 2, ys = vh / 2 - (sm * RATIO) / 2;
+      const steps: [number, number, number, number][] = [
+        [0, 0, ax, ay], [0.4999, 0, ax, ay], [0.5, w, x0, y0], [0.56, sm, xs, ys], [0.92, ...big], [1, ...big],
+      ];
+      const ease = (o: number) => (o === 0.5 ? "cubic-bezier(.4,0,.6,1)" : o === 0.56 ? ZOOM : "linear");
+      anim = bg.animate(steps.map(([o, W, x, y]) => ({ offset: o, easing: ease(o), ...frame(W, x, y) })) as Keyframe[], { duration: T, fill: "forwards" });
+      anim2 = fill.animate(steps.map(([o, W, x, y]) => ({ offset: o, easing: ease(o), ...red(W, x, y) })) as Keyframe[], { duration: T, fill: "forwards" });
       anim3 = fill.animate([
-        { offset: 0, opacity: 0 }, { offset: 0.5999, opacity: 0 }, { offset: 0.6, opacity: 1 },
-        { offset: 0.78, opacity: 1 }, { offset: 0.86, opacity: 0 }, { offset: 1, opacity: 0 },
+        { offset: 0, opacity: 0 }, { offset: 0.4999, opacity: 0 }, { offset: 0.5, opacity: 1 },
+        { offset: 0.66, opacity: 1 }, { offset: 0.74, opacity: 0 }, { offset: 1, opacity: 0 },
       ], { duration: T, fill: "forwards" });
       // End on the animation itself, not a clock: a throttled tab stays in step.
       anim.finished.then(end, () => {});

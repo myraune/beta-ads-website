@@ -6,7 +6,7 @@
 @property --si-rx{syntax:"<angle>";inherits:true;initial-value:0deg}
 @property --si-rz{syntax:"<angle>";inherits:true;initial-value:0deg}
 
-.sintro{position:fixed;inset:0;z-index:2147483000;--T:1800ms;transition:opacity .25s ease}
+.sintro{position:fixed;inset:0;z-index:2147483000;--T:1500ms;transition:opacity .25s ease}
 .sintro.is-out{opacity:0}
 .sintro__bg{position:absolute;inset:0;background:#FBFBFA;
   -webkit-mask:url(/home/intro/hole.svg) 0 0/0 0 no-repeat,linear-gradient(#000 0 0);
@@ -25,7 +25,7 @@
   transform:translateZ(calc(var(--i)*5.6px*var(--si-d)))}
 .sintro__x--top{background:url(/home/intro/mark.png) 0 0/100% 100%;-webkit-mask:none;mask:none;filter:none!important}
 
-.sintro.is-run .sintro__stage{animation:siStage var(--T) linear both}
-.sintro.is-run .sintro__lg{animation:siLogo var(--T) cubic-bezier(.65,0,.25,1) both}
-@keyframes siStage{0%{opacity:0}4%,59.9%{opacity:1}60%,100%{opacity:0}}
-@keyframes siLogo{0%,3%{--si-d:0;--si-rx:0deg;--si-rz:0deg}24%,34%{--si-d:1;--si-rx:52deg;--si-rz:-34deg}54%,100%{--si-d:0;--si-rx:0deg;--si-rz:0deg}}
+.sintro.is-run .sintro__stage{animation:siStage var(--T) cubic-bezier(.2,.7,.2,1) both}
+.sintro.is-run .sintro__lg{animation:siLogo var(--T) cubic-bezier(.45,0,.35,1) both}
+@keyframes siStage{0%{opacity:0;transform:scale(.9)}10%{opacity:1;transform:scale(1)}49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes siLogo{0%{--si-d:0;--si-rx:0deg;--si-rz:0deg}25%{--si-d:1;--si-rx:30deg;--si-rz:-14deg}48%,100%{--si-d:0;--si-rx:0deg;--si-rz:0deg}}
