@@ -82,7 +82,10 @@
             setTimeout(function () { h.classList.remove('ba-intro', 'ba-intro-dark'); }, 4000);
             return;
           }
-          if (/[?&]enter=1/.test(q) || (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)) h.classList.add('ba-enter');
+          if (/[?&]enter=1/.test(q) || (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+            h.classList.add('ba-enter');
+            window.__beT0 = performance.now();
+          }
         } catch (e) {}
       })();
     </script>

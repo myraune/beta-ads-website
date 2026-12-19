@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { A, Arrow, BookDemo, FinalFooter, FinalNav, LOGO_DARK, LOGO_LIGHT } from "./FinalChrome";
 import { HERO_POSTER, HERO_VIDEO, startHeroPlayer } from "./heroPlayer";
@@ -77,6 +77,19 @@ export const HomeFinal: React.FC = () => {
   const drawRef = useRef<() => void>(() => {});
   const bgRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
+
+  // React has just replaced the prerendered hero, whose entrance was already
+  // running: shift the new one's clock so it carries on instead of restarting.
+  // The entrance is for the first load only: when it is over the class goes,
+  // so coming back to "/" inside the site gets the normal page transition.
+  // (A timer, not an unmount cleanup: StrictMode remounts in development.)
+  useLayoutEffect(() => {
+    const h = document.documentElement, t0 = (window as Window & { __beT0?: number }).__beT0;
+    if (!h.classList.contains("ba-enter")) return;
+    const off = h.dataset.pre && t0 != null ? Math.round(performance.now() - t0) : 0;
+    if (off) h.style.setProperty("--he-off", `${off}ms`);
+    window.setTimeout(() => { h.classList.remove("ba-enter"); h.style.removeProperty("--he-off"); }, Math.max(0, 3400 - off));
+  }, []);
 
   // Hero window rise, scroll reveals, hero player and the in-view videos.
   useEffect(() => {

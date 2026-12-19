@@ -16,6 +16,9 @@ import './index.css'
  * of for nothing. Everything else mounts immediately as before.
  */
 const mount = () => {
+  // Prerendered markup is about to be replaced. The homepage entrance
+  // (enter.css) uses this to carry on from where the static page had got to.
+  if (document.getElementById("root")?.firstElementChild) document.documentElement.dataset.pre = "1";
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <HelmetProvider>
