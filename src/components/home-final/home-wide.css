@@ -120,7 +120,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 @keyframes engWireIn{0%{stroke-dashoffset:1;opacity:1}18%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes engPortIn{0%,2%{background:var(--sw);border-color:var(--sw)}88%{background:var(--sw);border-color:var(--sw)}96%,100%{background:var(--paper);border-color:var(--ink-4)}}
 @keyframes engDraw{0%,18%{transform:scaleX(0);opacity:1}62%,88%{transform:scaleX(1);opacity:1}96%,100%{transform:scaleX(1);opacity:0}}
-@keyframes engHead{0%,17%{transform:translateX(-100%);opacity:0}18%{transform:translateX(-100%);opacity:1}62%{transform:translateX(0);opacity:1}66%,100%{transform:translateX(0);opacity:0}}
+@keyframes engHead{0%,17%{transform:translateX(-100%);opacity:0}18%{transform:translateX(-100%);opacity:1}61.5%{transform:translateX(0);opacity:1}62.5%,100%{transform:translateX(0);opacity:0}}
 @keyframes engDot{0%{transform:scale(1.35);background:var(--sw);border-color:var(--sw);color:#fff;box-shadow:0 0 0 6px rgba(232,57,74,.18)}5%{transform:none;box-shadow:0 0 0 0 rgba(232,57,74,0)}38%{background:var(--sw);border-color:var(--sw);color:#fff}44%,100%{transform:none;background:var(--paper);border-color:var(--ink);color:var(--ink);box-shadow:none}}
 @keyframes engWireOut{0%,61%{stroke-dashoffset:1;opacity:0}62%{stroke-dashoffset:1;opacity:1}74%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
 @keyframes engPortOut{0%,72%{background:var(--paper);border-color:var(--ink-4)}74%,88%{background:var(--sw);border-color:var(--sw)}96%,100%{background:var(--paper);border-color:var(--ink-4)}}
@@ -445,3 +445,13 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .eng__list--out li:nth-child(3){--glow:rgba(83,252,24,.85)}
 @keyframes engGlint{0%,72%{filter:none}76%{filter:brightness(1.5) drop-shadow(0 0 10px var(--glow)) drop-shadow(0 0 3px #fff)}90%{filter:brightness(1.15) drop-shadow(0 0 5px var(--glow))}97%,100%{filter:none}}
 .bf .eng__list--out li>a>b{white-space:nowrap}
+
+/* Wire heads: the same glowing dot as the head on the step line, one per
+   wire, so the run reads as one dot travelling in, along and out. */
+.bf .eng__wire .head{fill:#fff;stroke:var(--sw);stroke-width:3;offset-rotate:0deg;offset-distance:0%;opacity:0;filter:drop-shadow(0 0 5px rgba(232,57,74,.8))}
+@media (prefers-reduced-motion:no-preference){
+  .bf .eng.play .eng__wire--in .head{animation:engHeadIn var(--eng-t) linear infinite}
+  .bf .eng.play .eng__wire--out .head{animation:engHeadOut var(--eng-t) linear infinite}
+}
+@keyframes engHeadIn{0%{offset-distance:0%;opacity:1}18%{offset-distance:100%;opacity:1}18.5%,100%{offset-distance:100%;opacity:0}}
+@keyframes engHeadOut{0%,61.9%{offset-distance:0%;opacity:0}62%{offset-distance:0%;opacity:1}74%{offset-distance:100%;opacity:1}77%,100%{offset-distance:100%;opacity:0}}

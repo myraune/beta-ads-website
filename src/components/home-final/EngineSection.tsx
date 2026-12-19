@@ -45,6 +45,8 @@ const Wire: React.FC<{ side: "in" | "out" }> = ({ side }) => {
     <svg ref={ref} className={`eng__wire eng__wire--${side}`} viewBox={`0 0 ${w} 192`} aria-hidden="true">
       {paths.map((d, i) => <path key={i} d={d} />)}
       {paths.map((d, i) => <path key={`h${i}`} className="hot" d={d} pathLength={1} />)}
+      {/* A glowing head rides each wire as it draws (CSS offset-path). */}
+      {paths.map((d, i) => <circle key={`d${i}`} className="head" r={4.5} style={{ offsetPath: `path('${d}')` }} />)}
     </svg>
   );
 };
