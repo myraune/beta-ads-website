@@ -120,11 +120,21 @@ export const NetworkSection: React.FC = () => {
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg || cur == null) { setPing(null); return; }
-    const paths = [...svg.querySelectorAll<SVGPathElement>(`path[data-i="${cur}"]`)];
-    // A country can be several shapes (islands): ping the biggest one.
-    let best: DOMRect | null = null;
-    paths.forEach((p) => { const b = p.getBBox(); if (!best || b.width * b.height > best.width * best.height) best = b as DOMRect; });
-    const b = best as DOMRect | null;
+    const path = svg.querySelector<SVGPathElement>(`path[data-i="${cur}"]`);
+    // One path can hold several shapes (Alaska, Svalbard, French Guiana): the
+    // ping goes on the biggest one, not on the centre of them all, which can
+    // be out at sea.
+    let b: DOMRect | null = null;
+    if (path) {
+      const tmp = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      svg.appendChild(tmp);
+      for (const part of (path.getAttribute("d") || "").split(/(?=M)/)) {
+        tmp.setAttribute("d", part);
+        const r = tmp.getBBox();
+        if (!b || r.width * r.height > b.width * b.height) b = r;
+      }
+      tmp.remove();
+    }
     setPing(b ? [b.x + b.width / 2, b.y + b.height / 2] : null);
     // Replay the fade-in of the name and numbers for the new market.
     const side = sideRef.current;
