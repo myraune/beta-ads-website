@@ -58,6 +58,29 @@
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <!-- canonical set per-page by react-helmet-async -->
 
+    <!-- First-visit intro on "/" (SiteIntro.tsx). Decided here, before first
+         paint, so the page never flashes before the intro: html.ba-intro is a
+         cover in the page colour that the intro takes over from. Never under
+         reduced motion, a #hash link or the prerender; ?intro=1 forces it.
+         The cover lifts itself after 4 s if the app never starts. -->
+    <style>
+      html.ba-intro body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#FBFBFA}
+      html.ba-intro.ba-intro-dark body::after{background:#08080A}
+    </style>
+    <script>
+      (function () {
+        try {
+          if (location.pathname !== '/' || navigator.webdriver) return;
+          if (!/[?&]intro=1/.test(location.search) && (location.hash || localStorage.getItem('beta-intro') ||
+              matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+          var t = localStorage.getItem('beta-theme'), h = document.documentElement;
+          h.classList.add('ba-intro');
+          if (t === 'dark' || ((!t || t === 'system') && matchMedia('(prefers-color-scheme: dark)').matches)) h.classList.add('ba-intro-dark');
+          setTimeout(function () { h.classList.remove('ba-intro', 'ba-intro-dark'); }, 4000);
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Pre-render: force all scroll-gated / framer-motion elements visible
          so their text is present in the static HTML captured by Puppeteer.
          The .prerendering class is injected only during the build step. -->

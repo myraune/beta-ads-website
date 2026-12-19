@@ -18,6 +18,7 @@ import { GallerySection } from "./GallerySection";
 import { ThreadMarks, startThread } from "./thread";
 import { FormatsSection } from "./FormatsSection";
 import { ChapterNav } from "./ChapterNav";
+import { SiteIntro } from "./SiteIntro";
 import "./home-wide.css";
 
 /* Homepage "31 Final / Platform" (approved static design in
@@ -320,6 +321,7 @@ export const HomeFinal: React.FC = () => {
         </div>
       </main>
       <ChapterNav />
+      <SiteIntro />
 
 
       <FinalFooter />
