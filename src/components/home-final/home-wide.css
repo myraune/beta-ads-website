@@ -171,9 +171,9 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .gal__cap a{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 
 /* ---------- Network band ---------- */
-.bf .band--ink .sec.net{max-width:none;margin:0;padding:0 0 120px}
-.bf .band--ink .sec.net>.net__in{max-width:none;margin:0;padding:0 var(--gut);background:transparent;border-radius:0}
-.bf .band--ink .net h2{font-size:clamp(40px,3.6vw,64px)}
+.bf .band--ink .sec.net,.bf .band--paper .sec.net{max-width:none;margin:0;padding:0 0 120px}
+.bf .band--ink .sec.net>.net__in,.bf .band--paper .sec.net>.net__in{max-width:none;margin:0;padding:0 var(--gut);background:transparent;border-radius:0}
+.bf .band--ink .net h2,.bf .band--paper .net h2{font-size:clamp(40px,3.6vw,64px)}
 
 /* ---------- Billing | Questions | Plan your first campaign, on sand ---------- */
 .bf .band--sand .trio{padding:0 var(--gut) 150px}
@@ -335,8 +335,8 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .fmt__facts dd+dd{margin-top:2px;color:var(--ink-3)}
 
 /* Network now opens the dark band, verification follows it */
-.bf .band--ink .net .wide-h{margin-bottom:8px}
-.bf .band--ink .net__sub{margin-top:0}
+.bf .band--ink .net .wide-h,.bf .band--paper .net .wide-h{margin-bottom:8px}
+.bf .band--ink .net__sub,.bf .band--paper .net__sub{margin-top:0}
 
 @media (max-width:1100px){
   .bf .fmt__grid{grid-template-columns:1fr;gap:24px}
