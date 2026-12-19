@@ -78,16 +78,26 @@ export const HomeFinal: React.FC = () => {
   const bgRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
 
-  // React has just replaced the prerendered hero, whose entrance was already
-  // running: shift the new one's clock so it carries on instead of restarting.
+  // Release the held entrance now that React has mounted (index.html holds it so
+  // start-up work can't freeze it). If its 1.5 s fallback already started it on
+  // the prerendered hero, shift the new hero's clock so it carries on instead.
   // The entrance is for the first load only: when it is over the class goes,
   // so coming back to "/" inside the site gets the normal page transition.
   // (A timer, not an unmount cleanup: StrictMode remounts in development.)
   useLayoutEffect(() => {
-    const h = document.documentElement, t0 = (window as Window & { __beT0?: number }).__beT0;
+    const w = window as Window & { __beT0?: number; __beHold?: number };
+    const h = document.documentElement;
     if (!h.classList.contains("ba-enter")) return;
-    const off = h.dataset.pre && t0 != null ? Math.round(performance.now() - t0) : 0;
-    if (off) h.style.setProperty("--he-off", `${off}ms`);
+    let off = 0;
+    if (h.classList.contains("ba-hold")) {
+      // Normal case: start now, from the first frame.
+      window.clearTimeout(w.__beHold);
+      h.classList.remove("ba-hold");
+    } else if (h.dataset.pre && w.__beT0 != null) {
+      // The 1.5 s fallback already started it on the prerendered page.
+      off = Math.round(performance.now() - w.__beT0);
+      h.style.setProperty("--he-off", `${off}ms`);
+    }
     window.setTimeout(() => { h.classList.remove("ba-enter"); h.style.removeProperty("--he-off"); }, Math.max(0, 3400 - off));
   }, []);
 

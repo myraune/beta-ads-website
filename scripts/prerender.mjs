@@ -278,9 +278,13 @@ function saveHtml(route, html) {
   // served <html> keeps its opacity/transform overrides permanently active for
   // real visitors, which silently disables every scroll reveal on the site.
   clean = clean.replace(/(<html[^>]*\bclass=")([^"]*)"/i, (m, head, cls) => {
-    const kept = cls.split(/\s+/).filter((c) => c && c !== "prerendering").join(" ");
+    // The theme class is set per visitor before paint (index.html), never baked in.
+    const kept = cls.split(/\s+/).filter((c) => c && !["prerendering", "light", "dark"].includes(c)).join(" ");
     return `${head}${kept}"`;
   });
+  clean = clean.replace(/(<html[^>]*?)\sstyle="color-scheme:\s*(light|dark);?"/i, "$1");
+  // main.tsx marks a page that mounted over prerendered markup; a capture can see that.
+  clean = clean.replace(/(<html[^>]*?)\sdata-pre="1"/i, "$1");
 
   // Drop modulepreload hints for chunks we deliberately defer.
   //

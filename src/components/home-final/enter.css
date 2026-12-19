@@ -6,22 +6,24 @@
    All CSS: if JS is late or fails, the animations still end with everything
    in place. Fill is backwards only: once over, no filter, transform or glow
    stays on the elements (a leftover blur(0) keeps text on a soft layer). */
-.dark .bf .hp-bloom{--bloom:.7}
+.dark .bf .hp-bloom{--bloom:.6}
+.bf .hp{--ring-glow:0 0 36px rgba(232,57,74,.18)}
+.dark .bf .hp{--ring-glow:0 0 80px rgba(232,57,74,.42)}
 @keyframes heWord{from{opacity:0;transform:translateY(.32em);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 @keyframes heUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes heWin{from{opacity:0;transform:perspective(1800px) translateY(90px) rotateX(24deg) scale(.93)}
-  18%{opacity:1}to{opacity:1;transform:none}}
+@keyframes heWin{from{opacity:0;transform:perspective(2000px) translateY(56px) rotateX(13deg) scale(.96)}
+  9%{opacity:1}to{opacity:1;transform:none}}
 @keyframes heSweep{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-@keyframes heRing{0%,100%{box-shadow:var(--shadow-win),0 0 0 1px rgba(232,57,74,0),0 0 0 rgba(232,57,74,0)}45%{box-shadow:var(--shadow-win),0 0 0 1px rgba(255,66,86,.9),0 0 80px rgba(232,57,74,.45)}}
+@keyframes heRing{0%,100%{box-shadow:var(--shadow-win),0 0 0 1px rgba(232,57,74,0),0 0 0 rgba(232,57,74,0)}45%{box-shadow:var(--shadow-win),0 0 0 1px rgba(255,66,86,.9),var(--ring-glow)}}
 @keyframes heFade{from{opacity:0}}
 @keyframes heBloom{0%{opacity:0;transform:scale(.7)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 
 .bf .hero h1 .w{font-style:normal}
-.bf .hp-sweep{position:absolute;left:0;right:0;top:0;height:3px;z-index:6;pointer-events:none;opacity:0;
-  background:linear-gradient(90deg,transparent,#FF4256 30%,#FFD0D5 50%,#FF4256 70%,transparent);
-  box-shadow:0 0 28px 6px rgba(232,57,74,.75),0 0 90px 20px rgba(232,57,74,.35)}
+.bf .hp-sweep{position:absolute;left:0;right:0;top:0;height:2px;z-index:6;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,transparent,#FF4256 25%,#FFE3E6 50%,#FF4256 75%,transparent);
+  box-shadow:0 1px 6px rgba(232,57,74,.55)}
 .bf .hp-bloom{position:absolute;left:4%;right:4%;top:-120px;height:560px;pointer-events:none;opacity:0;
-  background:radial-gradient(closest-side,rgba(232,57,74,var(--bloom,.4)),rgba(232,57,74,0));filter:blur(50px)}
+  background:radial-gradient(closest-side,rgba(232,57,74,var(--bloom,.26)),rgba(232,57,74,0));filter:blur(50px)}
 
 html.ba-enter .bf .hero h1 .w{display:inline-block;animation:heWord .95s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(60ms + var(--k) * 75ms - var(--he-off, 0ms))}
 html.ba-enter .bf .hero__sub{animation:heUp .8s calc(.42s - var(--he-off, 0ms)) cubic-bezier(.2,.7,.2,1) backwards}
@@ -31,3 +33,6 @@ html.ba-enter .bf .hp-sweep{transform-origin:50% 50%;animation:heSweep 1.2s calc
 html.ba-enter .bf .hp-bloom{animation:heBloom 2.4s calc(.9s - var(--he-off, 0ms)) cubic-bezier(.2,.7,.2,1) backwards}
 /* The soft top light belongs to the window: without this it shows alone as a grey smudge first. */
 html.ba-enter .bf .hp-light{animation:heFade 1s calc(.5s - var(--he-off, 0ms)) ease-out backwards}
+/* Held on the first frame until React mounts (index.html, HomeFinal). */
+html.ba-hold .bf .hero h1 .w,html.ba-hold .bf .hero__sub,html.ba-hold .bf .hero__cta,html.ba-hold .bf .hp-stage .hp,
+html.ba-hold .bf .hp-sweep,html.ba-hold .bf .hp-bloom,html.ba-hold .bf .hp-light{animation-play-state:paused}

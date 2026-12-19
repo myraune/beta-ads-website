@@ -176,10 +176,12 @@ const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   // After the first page, mark <html> so the next page's <main> fades in
   // (index.css). The first paint stays untouched: prerendered, no fade, no LCP cost.
-  const first = useRef(true);
+  // Compares paths, not a "first run" flag: StrictMode runs effects twice on mount,
+  // which used the flag up and faded the first page in on top of the entrance.
+  const prev = useRef(pathname);
   useEffect(() => {
-    if (first.current) first.current = false;
-    else document.documentElement.dataset.nav = "1";
+    if (prev.current !== pathname) document.documentElement.dataset.nav = "1";
+    prev.current = pathname;
   }, [pathname]);
   useEffect(() => {
     const id = decodeURIComponent(hash.slice(1));
