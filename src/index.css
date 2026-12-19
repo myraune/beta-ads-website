@@ -478,3 +478,22 @@ section, div, footer, header, nav, main {
 html[data-nav] main#main-content {
   animation: route-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* One page frame for the whole site, the same as the homepage (home-wide.css):
+   content runs out to --gut and stays at most 1600 px wide, centred. The nav
+   logo, the page content and the footer all start on the same line, so nothing
+   jumps sideways when you move between pages. Below 1101 px every page keeps
+   its own mobile padding. */
+:root{--gut:16px}
+@media (min-width:761px){:root{--gut:32px}}
+@media (min-width:1101px){
+  :root{--gut:max(clamp(40px,3.4vw,88px),calc((100vw - 1600px) / 2))}
+  .bf.site-nav .nav__in{max-width:none;padding:0 var(--gut)}
+  .bf.site-foot .foot{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+  .bf.site-foot .foot__top,.bf.site-foot .foot__bot{padding-left:0;padding-right:0}
+  /* Page wrappers: max-w-7xl (older marketing pages), 1392 and 1600 (platform pages). */
+  main :is(.max-w-7xl,.max-w-\[1392px\],.max-w-\[1600px\]).mx-auto:not(:is(.max-w-7xl,.max-w-\[1392px\],.max-w-\[1600px\]) *){max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+  /* Platform pages: .sec bands. */
+  main .bf .sec{padding-left:var(--gut);padding-right:var(--gut)}
+  main .bf .sec > *{max-width:none;padding-left:0;padding-right:0}
+}
