@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { A, Arrow, BookDemo, FinalFooter, FinalNav, LOGO_DARK, LOGO_LIGHT } from "./FinalChrome";
 import { HERO_POSTER, HERO_VIDEO, startHeroPlayer } from "./heroPlayer";
@@ -13,6 +13,7 @@ import { TrustSection } from "./TrustSection";
 import "./trust.css";
 import { Corners } from "./panels";
 import { EngineSection } from "./EngineSection";
+import { StepsTabs, StepsMetro } from "./StepsSection";
 import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
 import { ThreadMarks, startThread } from "./thread";
@@ -70,6 +71,8 @@ const words = (ws: string[], from: number) =>
 
 export const HomeFinal: React.FC = () => {
   const rootRef = useRef<HTMLDivElement>(null);
+  const [stepsView, setStepsView] = useState<string | null>(null);
+  useEffect(() => { setStepsView(new URLSearchParams(window.location.search).get("steps")); }, []);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const spotRef = useRef<HTMLDivElement>(null);
@@ -288,7 +291,8 @@ export const HomeFinal: React.FC = () => {
             sand   pricing, questions, book a demo */}
         <div className="band band--light band--paper band--from-page">
           <ThreadMarks spots={[[1.6, 16, .08], [98.4, 24, .06], [1.6, 40, .1], [98.4, 52, .12], [1.6, 66, .05], [98.4, 80, .09], [1.6, 92, .07]]} />
-          <EngineSection />
+          {/* Comparing layouts for "Four steps, one login": ?steps=tabs or ?steps=metro. */}
+          {stepsView === "tabs" ? <StepsTabs /> : stepsView === "metro" ? <StepsMetro /> : <EngineSection />}
           <FormatsSection />
         </div>
 

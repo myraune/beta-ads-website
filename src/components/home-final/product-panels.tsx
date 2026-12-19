@@ -635,3 +635,68 @@ export const ClipReviewPanel: React.FC<{ variant: "flagged" | "clean" }> = ({ va
     </div>
   );
 };
+
+/* ── 9. Samsung Galaxy S25 Ultra: format and report ───────────────────────── */
+
+/* The homepage "four steps" story follows one real campaign. Totals are from
+   the campaign report (21 Mar to 15 May 2025): 500,131 completed views, 43
+   streamers, 14,642 clicks. The chat exchange matches the hero window. */
+const FORMAT_NAMES = ["Virtual Product Placement", "Rich Media", "Sidebar", "Snipe", "Video overlay", "Interactive", "Trivia"];
+
+export const S25FormatPanel: React.FC = () => (
+  <div
+    className="panel pp-fmt dui"
+    role="img"
+    aria-label="Format step for the Samsung Galaxy S25 Ultra campaign: Rich Media is picked from seven formats, the animated overlay is previewed on a real Norwegian stream, and a viewer's !samsung command is answered in chat with the link. Illustrative UI."
+  >
+    <div className="b-head pp-fmt__head">
+      <div>
+        <div className="b-title">Format</div>
+        <div className="b-k">Samsung Galaxy S25 Ultra · step 1 of 4</div>
+      </div>
+      <span className="tbtn tbtn--dark">Next: streamers</span>
+    </div>
+    <div className="pp-fmt__body">
+      <ul className="pp-cbs pp-fmt__list">
+        {FORMAT_NAMES.map((n) => <Cb key={n} on={n === "Rich Media"}>{n}</Cb>)}
+      </ul>
+      <div className="pp-fmt__r">
+        <Shot src="/home/samsung-s25-stream-a.webp" tag="Preview · Rich Media" pick={[3, 62, 25, 28]} />
+        <div className="bcard pp-fmt__chat">
+          <div className="bcard-h">Chat command <span>!samsung</span></div>
+          <p><b>queendr82</b><code>!samsung</code></p>
+          <p className="bot"><b>beta ads</b>Sjekk ut nye Galaxy S25 Ultra <span className="url">samsung.com/no</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+export const S25ReportPanel: React.FC = () => (
+  <div
+    className="panel pp-rep dui"
+    role="img"
+    aria-label="Report for the Samsung Galaxy S25 Ultra campaign, 21 March to 15 May 2025: 500,131 completed views, 14,642 clicks, 43 streamers, with recorded streams and a PDF download. Illustrative UI."
+  >
+    <div className="b-head pp-fmt__head">
+      <div>
+        <div className="b-title">Report</div>
+        <div className="b-k">Samsung Galaxy S25 Ultra · 21 Mar to 15 May 2025</div>
+      </div>
+      <span className="tbtn tbtn--dark">Download PDF</span>
+    </div>
+    <div className="pp-rep__kpis">
+      <div><span>Completed views</span><b className="num">500,131</b></div>
+      <div><span>Clicks</span><b className="num">14,642</b></div>
+      <div><span>Streamers</span><b className="num">43</b></div>
+    </div>
+    <div className="pp-rep__body">
+      <Shot src="/home/samsung-s25-wall.jpg" tag="Recorded streams" />
+      <ul className="bcard pp-checks">
+        <li><span>Overlay on screen</span><b className="pp-ok">Checked</b></li>
+        <li><span>Plays clipped</span><b className="pp-ok">Yes</b></li>
+        <li><span>Chat command</span><b className="pp-ok">!samsung</b></li>
+      </ul>
+    </div>
+  </div>
+);

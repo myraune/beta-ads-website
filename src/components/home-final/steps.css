@@ -1,0 +1,95 @@
+/* "Four steps, one login" (StepsSection.tsx): one real campaign, one large panel. */
+.bf .stp{--stp-red:#E8394A}
+.bf .stp__stage{position:relative;min-width:0;transition:height .5s cubic-bezier(.4,0,.2,1);overflow:clip;overflow-clip-margin:48px}
+.bf .stp__pane{position:absolute;left:0;right:0;top:0;min-width:0;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.bf .stp__pane.on{position:relative;opacity:1;transform:none;pointer-events:auto}
+.bf .stp__camp{margin-top:20px;font-size:13px;color:var(--ink-3);font-weight:500}
+.bf .stp__camp--c{text-align:center}
+
+/* A. Tabs: four across, the panel full width under them */
+.bf .stp__grid{display:flex;flex-direction:column;gap:28px;margin:64px auto 0;max-width:1180px}
+.bf .stp__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bf .stp__tab{position:relative;display:grid;grid-template-columns:28px 1fr;column-gap:12px;row-gap:6px;text-align:left;padding:18px 0 0;border-top:1px solid var(--line);color:var(--ink-3);cursor:pointer;background:none;font:inherit;align-content:start}
+.bf .stp__tab .num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--ink-3);transition:background .25s,color .25s,border-color .25s}
+.bf .stp__tab b{font-size:17px;font-weight:600;color:var(--ink-2);line-height:28px;transition:color .25s}
+.bf .stp__tab>span:not(.stp__bar){grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--ink-3);transition:color .25s}
+.bf .stp__tab:hover b,.bf .stp__tab.on b{color:var(--ink)}
+.bf .stp__tab.on>span:not(.stp__bar){color:var(--ink-2)}
+.bf .stp__tab.on .num{background:var(--stp-red);border-color:var(--stp-red);color:#fff}
+.bf .stp__bar{position:absolute;left:0;right:0;top:-1px;height:2px;overflow:hidden}
+.bf .stp__bar i{display:block;height:100%;width:100%;background:var(--stp-red);transform:scaleX(0);transform-origin:0 50%}
+.bf .stp__tab.on .stp__bar i{transform:scaleX(1)}
+.bf .stp.playing .stp__tab.on .stp__bar i{animation:stpBar 7s linear both}
+@keyframes stpBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bf .stp--tabs .stp__camp{margin-top:0;order:3}
+
+/* B. Metro line */
+.bf .stp__map{display:grid;grid-template-columns:auto minmax(48px,96px) minmax(0,1fr) minmax(48px,96px) auto;align-items:center;margin-top:64px}
+.bf .stp__ends{display:flex;flex-direction:column;justify-content:space-between;height:120px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+.bf .stp__ends li{display:flex;align-items:center;gap:8px;line-height:1;height:20px}
+.bf .stp__ends--in li{justify-content:flex-end}
+.bf .stp__mark{width:16px;height:16px;display:inline-grid}
+.bf .stp__mark .mark,.bf .stp__mark svg{width:16px;height:16px}
+.bf .stp__fork{width:100%;height:120px;display:block;overflow:visible}
+.bf .stp__fork path{fill:none;stroke:var(--line);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.bf .stp__fork path.h{stroke:var(--stp-red);stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.bf .stp__fork.hot path.h{stroke-dashoffset:0}
+.bf .stp__line{position:relative;display:grid;grid-template-columns:repeat(4,1fr);height:120px;align-items:center}
+.bf .stp__track{position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--line)}
+.bf .stp__track i{position:absolute;inset:0;background:var(--stp-red);transform-origin:0 50%;transform:scaleX(calc((var(--on) * 2 + 1) / 8));transition:transform .8s cubic-bezier(.4,0,.2,1)}
+.bf .stp__stn{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;background:none;font:inherit;cursor:pointer;color:var(--ink-3);padding:0;transform:translateY(15px)}
+.bf .stp__stn .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;background:var(--bg);border:1.5px solid var(--line);color:var(--ink-3);transition:background .3s,border-color .3s,color .3s,box-shadow .3s}
+.bf .stp__stn b{font-size:14px;font-weight:600;transition:color .25s}
+.bf .stp__stn:hover b,.bf .stp__stn.on b{color:var(--ink)}
+.bf .stp__stn.done .num{border-color:var(--stp-red);color:var(--stp-red)}
+.bf .stp__stn.on .num{background:var(--stp-red);border-color:var(--stp-red);color:#fff;box-shadow:0 0 0 6px rgba(232,57,74,.16)}
+.bf .stp__cap{margin:40px auto 24px;max-width:640px;text-align:center;font-size:16px;color:var(--ink-2)}
+.bf .stp__cap b{color:var(--ink);font-weight:600;margin-right:4px}
+.bf .stp--metro .stp__stage{max-width:1180px;margin:0 auto}
+.bf .stp--metro .stp__map{max-width:1180px;margin-left:auto;margin-right:auto}
+
+@media (max-width:900px){
+  .bf .stp__grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:40px}
+  .bf .stp__list{display:flex;overflow-x:auto;gap:8px;scrollbar-width:none}
+  .bf .stp__tab{border:0;display:flex;align-items:center;gap:8px;flex:none;padding:6px 14px 6px 6px;border-radius:99px;background:var(--surface)}
+  .bf .stp__tab>span:not(.stp__bar){display:none}
+  .bf .stp__tab b{font-size:14px;line-height:1}
+  .bf .stp__bar{display:none}
+  .bf .stp__map{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .bf .stp__ends,.bf .stp__fork{display:none}
+  .bf .stp__line{height:80px}
+  .bf .stp__stn{transform:translateY(12px)}
+  .bf .stp__stn b{font-size:12.5px}
+  .bf .stp__cap{margin:24px 0 16px;font-size:15px}
+}
+
+/* Samsung S25 format and report panels (product-panels.tsx), built for the steps story. */
+.bf .pp-fmt__head{padding:22px 24px 0}
+.bf .pp-fmt__body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:18px 24px 24px;align-items:start}
+.bf .pp-fmt__list{padding-top:4px}
+.bf .pp-fmt__r{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bf .pp-fmt__r .preview{margin-top:0}
+.bf .pp-fmt__chat p{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.bf .pp-fmt__chat p + p{margin-top:6px}
+.bf .pp-fmt__chat p b{color:var(--ink-3);font-weight:600;margin-right:8px}
+.bf .pp-fmt__chat p.bot b{color:#FF4256}
+.bf .pp-fmt__chat code{font-family:inherit;font-weight:600;color:var(--ink);padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.08)}
+.bf .pp-fmt__chat .url{margin-left:4px;color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+.bf .pp-rep__kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 24px 0;border:1px solid var(--line);border-radius:var(--r);background:rgba(255,255,255,.018)}
+.bf .pp-rep__kpis>div{padding:16px 18px;box-shadow:-1px 0 0 var(--line-2)}
+.bf .pp-rep__kpis span{display:block;font-size:12.5px;color:var(--ink-3);font-weight:500}
+.bf .pp-rep__kpis b{display:block;margin-top:4px;font-size:clamp(22px,2.2vw,30px);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.bf .pp-rep__body{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;padding:18px 24px 24px;align-items:start}
+.bf .pp-rep__body .preview{margin-top:0}
+@media (max-width:700px){
+  .bf .pp-fmt__head{padding:16px 16px 0}
+  .bf .pp-fmt__body,.bf .pp-rep__body{grid-template-columns:minmax(0,1fr);padding:14px 16px 16px}
+  .bf .pp-fmt__list{flex-direction:row;flex-wrap:wrap;gap:6px 12px}
+  .bf .pp-rep__kpis{margin:14px 16px 0}
+  .bf .pp-rep__kpis>div{padding:12px}
+}
+/* Panels follow their own width here, not the viewport. */
+.bf .stp__stage{container-type:inline-size}
+@container (max-width:760px){
+  .bf .pp-fmt__body,.bf .pp-rep__body,.bf .pp-clip__body,.bf .pp-prof__body{grid-template-columns:minmax(0,1fr)}
+}
