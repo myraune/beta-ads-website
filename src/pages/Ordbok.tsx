@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Search, X } from "lucide-react";
 import { SEO } from "@/components/SEO";
-import { SALES_MAIL, W, kicker, h2, GhostBtn, GhostLink } from "@/components/working/shared";
+import { SALES_MAIL, W, kicker, h2, GhostBtn, GhostLink, Faq, faqLd } from "@/components/working/shared";
+import { CATS, terms, faqs, type Cat, type Term } from "@/data/ordbok";
 
 /* Norwegian glossary for livestream advertising. One page, one anchor per term.
    Rules:
@@ -18,45 +19,6 @@ const PAGE_URL = `https://beta-ads.no${PATH}`;
 const TITLE = "Ordbok: livestream-annonsering, Twitch og streamere | Beta Ads";
 const DESCRIPTION =
   "Ord og forkortelser du møter når du kjøper reklame på Twitch, YouTube, Kick og TikTok LIVE: CPM, fullført visning, overlay, samtidige seere, VOD og flere, forklart kort på norsk.";
-
-type Cat = "Pris" | "Måling" | "Format" | "Plattform" | "Kjøp";
-const CATS: Cat[] = ["Pris", "Måling", "Format", "Plattform", "Kjøp"];
-type Term = { term: string; cat: Cat; text: string; link?: [string, string] };
-
-const terms: Term[] = [
-  { term: "Adblock", cat: "Format", text: "Programmer som skjuler annonser i nettleseren. De stopper vanlige annonser som Twitch legger inn før eller midt i sendingen. En annonse som er en del av selve bildet i sendingen, blir ikke stoppet." },
-  { term: "Brand safety", cat: "Kjøp", text: "At annonsen ikke dukker opp ved siden av innhold merkevaren ikke vil bli forbundet med. I livestreaming handler det om hvilke streamere, spill og kategorier kampanjen får gå i, og hva som blir sagt i sendingen.", link: ["/brand-safety", "Slik jobber vi med brand safety"] },
-  { term: "Brief", cat: "Kjøp", text: "Bestillingen fra annonsøren: mål, målgruppe, budsjett, tidsrom, budskap og hva som ikke er lov. Jo tydeligere brief, jo enklere er det å velge riktige streamere." },
-  { term: "Chat-kommando", cat: "Format", text: "Et ord seerne skriver i chatten, for eksempel !samsung, som får en bot til å svare med en lenke. Slik får seerne lenken uten at streameren må lese den opp.", link: ["/livestream-chat-engagement", "Mer om chat i kampanjer"] },
-  { term: "CPM", cat: "Pris", text: "Pris per 1 000 visninger (cost per mille). Den vanligste måten å prise digital reklame på. Spør alltid hva som teller som en visning, for det varierer mye mellom leverandører.", link: ["/twitch-annonsering-pris", "Hva Twitch-annonsering koster"] },
-  { term: "CPV", cat: "Pris", text: "Pris per visning (cost per view). Brukes særlig om video, der en visning ofte betyr at et bestemt antall sekunder er sett." },
-  { term: "Effektiv CPM", cat: "Pris", text: "Det du faktisk betaler per 1 000 visninger når hele kampanjen er levert. Hos Beta Ads ligger den på 100 til 300 kr, avhengig av kampanjen.", link: ["/twitch-annonsering-pris", "Se hva som avgjør prisen"] },
-  { term: "Fullført visning", cat: "Måling", text: "En visning der annonsen ble spilt helt ferdig på skjermen. Beta Ads tar betalt per 1 000 fullførte visninger, og visninger som ikke blir levert, får du tilbake.", link: ["/pricing", "Slik prises kampanjene"] },
-  { term: "Gaming-influencer", cat: "Kjøp", text: "En person som lager innhold om spill, ofte både live på Twitch eller YouTube og i korte videoer. Et samarbeid kan være alt fra én sponset sending til en lengre avtale.", link: ["/gaming-influencer-byra-norge", "Slik når du gamere i Norge"] },
-  { term: "Influencermarkedsføring", cat: "Kjøp", text: "Når en merkevare betaler personer med et publikum for å vise eller snakke om produktet. På Twitch skjer det enten som avtale med én streamer, eller som én annonse som går hos mange samtidig.", link: ["/gaming-influencer-byra-norge", "Forskjellen på de to"] },
-  { term: "Just Chatting", cat: "Plattform", text: "Kategorien på Twitch der streameren prater med chatten i stedet for å spille." },
-  { term: "Kampanjerapport", cat: "Måling", text: "Oppsummeringen etter kampanjen: visninger, klikk, hvilke streamere som sendte og når. En god rapport viser tall per sending, ikke bare totalen.", link: ["/case-studies", "Se kundesaker med tall"] },
-  { term: "Kategori", cat: "Plattform", text: "Det en sending er merket med på Twitch, som regel spillet eller Just Chatting. Kategorien sier mye om hvem som ser på, og brukes til å velge streamere." },
-  { term: "Kick", cat: "Plattform", text: "En strømmeplattform som ligner Twitch, startet i 2022. Mange streamere sender både på Twitch og Kick.", link: ["/kick-annonsering", "Annonsering på Kick"] },
-  { term: "Klikkrate", cat: "Måling", text: "Andelen av dem som så annonsen, som også klikket (CTR, click-through rate). Regnes som klikk delt på visninger." },
-  { term: "Livestream-annonsering", cat: "Kjøp", text: "Reklame som vises mens noen sender direkte, enten som annonser plattformen legger inn, eller som en del av sendingen hos streameren.", link: ["/norge", "Twitch-annonsering i Norge"] },
-  { term: "Native annonsering", cat: "Format", text: "Reklame som er en del av innholdet i stedet for å avbryte det. I en livestream betyr det at annonsen ligger i bildet mens streameren fortsetter.", link: ["/twitch-byra-norge", "Slik ser det ut på Twitch"] },
-  { term: "Overlay", cat: "Format", text: "Grafikk som ligger oppå bildet i sendingen, for eksempel en logo eller en animert annonse i et hjørne. Den vises mens innholdet fortsetter, i stedet for å avbryte det.", link: ["/twitch-byra-norge", "Slik brukes overlay i kampanjer"] },
-  { term: "Pre-roll og midroll", cat: "Format", text: "Videoannonser som Twitch selv legger inn før sendingen starter (pre-roll) eller midt i den (midroll). Twitchs egne annonser selges av Amazon.", link: ["/twitch-advertising-companies-nordics", "Hvem som selger Twitch-annonser i Norden"] },
-  { term: "Programmatisk kjøp", cat: "Kjøp", text: "Annonser kjøpt automatisk gjennom en kjøpsplattform, der prisen settes i en auksjon. Twitchs egne annonser kan kjøpes slik gjennom Amazon DSP.", link: ["/programmatic", "Programmatisk kjøp hos Beta Ads"] },
-  { term: "Raid", cat: "Plattform", text: "Når en streamer avslutter sendingen og sender alle seerne sine videre til en annen kanal. Det gir et kortvarig hopp i antall seere hos den som mottar." },
-  { term: "Rekkevidde", cat: "Måling", text: "Hvor mange ulike personer som har sett annonsen minst én gang. Ikke det samme som visninger, der samme person kan telles flere ganger." },
-  { term: "Repris (VOD)", cat: "Plattform", text: "Opptaket av sendingen som ligger på kanalen etterpå (video on demand). Grafikk som var med i sendingen, er med i reprisen også, og kan få visninger etter at sendingen er slutt." },
-  { term: "Samtidige seere", cat: "Måling", text: "Hvor mange som ser på en sending i samme øyeblikk (concurrent viewers). Gjennomsnittet over sendingen er det vanligste målet på hvor stor en streamer er." },
-  { term: "Sponsorat", cat: "Kjøp", text: "En avtale der én streamer får betalt for å vise eller snakke om et produkt, ofte til en fast pris for et bestemt antall sendinger.", link: ["/sponse-streamer-pris", "Hva det koster å sponse en streamer"] },
-  { term: "Streamer", cat: "Plattform", text: "En person som sender direkte på nett, ofte mens de spiller eller prater med chatten. Kalles også skaper eller creator." },
-  { term: "TikTok LIVE", cat: "Plattform", text: "Direktesendinger på TikTok. Mange streamere sender på TikTok LIVE ved siden av Twitch eller YouTube.", link: ["/tiktok-live-advertising", "Annonser på TikTok LIVE"] },
-  { term: "Twitch", cat: "Plattform", text: "Plattform for direktesendinger, mest kjent for spill. Eid av Amazon siden 2014.", link: ["/twitch-byra-norge", "Twitch-byrå i Norge"] },
-  { term: "Twitch-reklame", cat: "Kjøp", text: "Samlebegrep for reklame på Twitch. Det kan være Twitchs egne videoannonser, en sponset streamer eller en annonse inne i sendingen hos mange streamere samtidig.", link: ["/twitch-annonsering-pris", "Hva de ulike typene koster"] },
-  { term: "Unike seere", cat: "Måling", text: "Antall ulike personer som har vært innom en sending eller kampanje. Brukes for å skille mellom mange visninger hos få og færre visninger hos mange." },
-  { term: "Visningsbevis", cat: "Måling", text: "Dokumentasjon på at annonsen faktisk ble vist. Hos Beta Ads tas hver visning opp som et klipp, så du kan se den i ettertid.", link: ["/how-it-works", "Slik fungerer det"] },
-  { term: "YouTube Live", cat: "Plattform", text: "Direktesendinger på YouTube. Sendingen blir som regel liggende som en vanlig video på kanalen etterpå.", link: ["/youtube-advertising", "Annonser på YouTube"] },
-];
 
 const slug = (s: string) =>
   s.toLowerCase().replace(/æ/g, "ae").replace(/ø/g, "o").replace(/å/g, "a").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -129,7 +91,7 @@ const StreamFigure: React.FC = () => (
           <span>
             <span className="font-semibold group-hover:underline underline-offset-2">{s.term}</span>
             <span className="block text-muted-foreground">
-              {sorted.find((t) => t.term === s.term)!.text.split(". ")[0]}.
+              {sorted.find((t) => t.term === s.term)!.short}
             </span>
           </span>
         </a>
@@ -142,14 +104,58 @@ const StreamFigure: React.FC = () => (
   </figure>
 );
 
+const TermCard: React.FC<{ t: Term }> = ({ t }) => (
+  <div id={slug(t.term)} className="scroll-mt-40 flex flex-col rounded-[12px] border border-border p-6 transition-colors hover:border-foreground/25 target:border-signal">
+    <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t.cat}</div>
+    <dt className="mt-2 text-xl font-semibold tracking-tight">
+      <a href={`#${slug(t.term)}`} className="hover:underline underline-offset-4">{t.term}</a>
+      {t.aka && <span className="ml-2 text-[13px] font-normal text-muted-foreground">{t.aka}</span>}
+    </dt>
+    <dd className="m-0 mt-2 text-[15px] leading-relaxed text-foreground/90">{t.short}</dd>
+    {t.more && <dd className="m-0 mt-2 text-[15px] leading-relaxed text-muted-foreground">{t.more}</dd>}
+    {t.eks && (
+      <dd className="m-0 mt-4 border-l-2 border-signal pl-3 text-[14px] leading-relaxed">
+        <span className="font-semibold">Eksempel: </span>
+        <span className="text-muted-foreground">{t.eks[0]} </span>
+        <Link to={t.eks[1]} className="whitespace-nowrap underline underline-offset-2 hover:opacity-80">Kundesaken</Link>
+      </dd>
+    )}
+    {(t.rel?.length || t.link) && (
+      <dd className="m-0 mt-auto pt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {t.link && (
+          <Link to={t.link[0]} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-foreground hover:gap-2.5 transition-all">
+            {t.link[1]} <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        )}
+        {t.rel && (
+          <span className="flex flex-wrap gap-1.5 text-[12.5px]">
+            <span className="text-muted-foreground">Se også</span>
+            {t.rel.map((r) => (
+              <a key={r} href={`#${slug(r)}`} className="rounded-full border border-border px-2 py-px text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors">{r}</a>
+            ))}
+          </span>
+        )}
+      </dd>
+    )}
+  </div>
+);
+
 const Ordbok: React.FC = () => {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<Cat | "Alle">("Alle");
 
+  /* Deep links like /ordbok#cpm: the lazy route mounts after the browser tried the hash. */
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 50);
+    return () => window.clearTimeout(t);
+  }, []);
+
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return sorted.filter(
-      (t) => (cat === "Alle" || t.cat === cat) && (!needle || t.term.toLowerCase().includes(needle) || t.text.toLowerCase().includes(needle)),
+      (t) => (cat === "Alle" || t.cat === cat) && (!needle || [t.term, t.aka, t.short, t.more].some((x) => x?.toLowerCase().includes(needle))),
     );
   }, [q, cat]);
   const groups = useMemo(() => {
@@ -178,11 +184,13 @@ const Ordbok: React.FC = () => {
             hasDefinedTerm: sorted.map((t) => ({
               "@type": "DefinedTerm",
               name: t.term,
-              description: t.text,
+              ...(t.aka ? { alternateName: t.aka } : {}),
+              description: t.short,
               url: `${PAGE_URL}#${slug(t.term)}`,
               inDefinedTermSet: `${PAGE_URL}#ordbok`,
             })),
           },
+          faqLd(faqs),
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -290,27 +298,16 @@ const Ordbok: React.FC = () => {
               <div className="text-5xl md:text-7xl font-bold tracking-tight leading-none text-foreground/15" aria-hidden="true">{l}</div>
               <dl className="m-0 grid gap-4 md:grid-cols-2">
                 {items.map((t) => (
-                  <div key={t.term} id={slug(t.term)} className="scroll-mt-40 rounded-[12px] border border-border p-6 transition-colors hover:border-foreground/25 target:border-signal">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t.cat}</div>
-                    <dt className="mt-2 text-xl font-semibold tracking-tight">
-                      <a href={`#${slug(t.term)}`} className="hover:underline underline-offset-4">{t.term}</a>
-                    </dt>
-                    <dd className="m-0 mt-2 text-[15px] leading-relaxed text-muted-foreground">{t.text}</dd>
-                    {t.link && (
-                      <dd className="m-0 mt-4">
-                        <Link to={t.link[0]} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-foreground hover:gap-2.5 transition-all">
-                          {t.link[1]} <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </dd>
-                    )}
-                  </div>
+                  <TermCard key={t.term} t={t} />
                 ))}
               </dl>
             </div>
           </section>
         ))}
 
-        <section className="py-16 md:py-24">
+        <Faq title="Spørsmål og svar" faqs={faqs} />
+
+        <section className="border-t border-border py-16 md:py-24">
           <div className={`${W} flex flex-col md:flex-row md:items-end md:justify-between gap-8`}>
             <div className="max-w-2xl">
               <h2 className={h2}>Vil du se hvordan det ser ut i en ekte sending?</h2>
