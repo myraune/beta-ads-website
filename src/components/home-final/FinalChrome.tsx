@@ -49,11 +49,26 @@ const ThemeSwitch: React.FC = () => {
   const toggle = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark";
     const root = document.documentElement;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.classList.add("theming");
-      window.setTimeout(() => root.classList.remove("theming"), 260);
-    }
-    setTheme(next === systemTheme ? "system" : next);
+    // Paint the new look on <html> right away (next-themes does the same a tick
+    // later and saves it), so the browser has the finished page to fade to.
+    const apply = () => {
+      // No element may run its own colour transition during the switch (cards,
+      // buttons and links have transition-colors); they would lag behind.
+      const still = document.createElement("style");
+      still.textContent = "*,*::before,*::after{transition:none!important}";
+      document.head.appendChild(still);
+      requestAnimationFrame(() => requestAnimationFrame(() => still.remove()));
+      root.classList.remove("light", "dark");
+      root.classList.add(next);
+      root.style.colorScheme = next;
+      setTheme(next === systemTheme ? "system" : next);
+    };
+    // One cross-fade of the whole page: every colour, gradient, logo and image
+    // changes at the same moment instead of some parts fading and others snapping.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (doc.startViewTransition && !reduce) doc.startViewTransition(apply);
+    else apply();
   };
   // Pages with a forced theme (/streamers is always dark) have nothing to switch.
   if (forcedTheme) return null;
@@ -525,7 +540,6 @@ export const FinalFooter: React.FC = () => {
         <span>Oslo, Norway</span>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
-        <span className="foot__mark">BETAADS&trade;</span>
       </div>
     </footer>
   );

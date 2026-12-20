@@ -101,7 +101,8 @@
 .bf :focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
 .dark .bf .for-light,html:not(.dark) .bf .for-dark,.bf .dui .for-light{display:none!important}
 html:not(.dark) .bf .dui .for-dark{display:block!important}
-html.theming .bf,html.theming .bf *,html.theming .bf *:before,html.theming .bf *:after{transition:background-color .2s ease,border-color .2s ease,color .2s ease,fill .2s ease,box-shadow .2s ease!important}
+/* Theme switch: one cross-fade of the whole page (ThemeSwitch in FinalChrome.tsx). */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 .bf .btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-weight:600;font-size:14.5px;letter-spacing:-.005em;transition:background .2s}
 .bf .btn:hover{background:var(--btn-h)}
 .bf .btn--sm{height:34px;padding:0 15px;font-size:14px}
@@ -342,7 +343,6 @@ html:not(.dark) .bf .dui.panel,html:not(.dark) .bf .hp.dui{border-color:#1b1c20;
 .bf .foot__cols a{display:block;padding:4px 0}
 .bf .foot a:hover{color:var(--ink)}
 .bf .foot__bot{display:flex;gap:24px;padding:20px 34px 0;border-top:1px solid var(--line);font-size:12.5px}
-.bf .foot__mark{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){
 .bf .live-dot:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--sw);opacity:0;animation:bf-ping 2.2s ease-out infinite}
 @keyframes bf-ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.8);opacity:0}}
@@ -355,9 +355,6 @@ html:not(.dark) .bf .dui.panel,html:not(.dark) .bf .hp.dui{border-color:#1b1c20;
 .bf .hp-msgs .late{animation:bf-pop .5s ease both 4.2s}
 @keyframes bf-pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .bf.js .rise.in{transform:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-}
-@media (prefers-reduced-motion:reduce){
-html.theming .bf,html.theming .bf *,html.theming .bf *:before,html.theming .bf *:after{transition:none!important}
 }
 @media (max-width:1100px){
 .bf .nav__links{display:none}
@@ -455,7 +452,6 @@ html.theming .bf,html.theming .bf *,html.theming .bf *:before,html.theming .bf *
 .bf .foot__top{padding:48px 20px 40px}
 .bf .foot__cols{grid-template-columns:1fr 1fr;gap:28px 16px}
 .bf .foot__bot{flex-wrap:wrap;gap:6px 16px;padding:18px 20px 0}
-.bf .foot__mark{margin-left:0;width:100%;margin-top:10px}
 }
 .bf .nav__side{margin-left:auto;margin-right:-28px;font-size:13.5px;font-weight:500;color:var(--ink-3);white-space:nowrap}
 .bf .nav__side:hover{color:var(--ink)}
