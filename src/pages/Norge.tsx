@@ -341,12 +341,18 @@ const Norge: React.FC = () => {
               </Link>
             ))}
           </div>
-          <div className="mt-12">
+          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
             <Link
               to="/blog"
               className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:gap-3 transition-all duration-300"
             >
               Se hele bloggen <ArrowRight size={14} />
+            </Link>
+            <Link
+              to="/ordbok"
+              className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:gap-3 transition-all duration-300"
+            >
+              Ordbok for livestream-annonsering <ArrowRight size={14} />
             </Link>
           </div>
         </div>

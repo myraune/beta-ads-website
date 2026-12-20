@@ -395,6 +395,12 @@ const STATIC_PAGES = [
       "Which companies can run Twitch advertising in Norway, Sweden, Denmark and Finland, grouped by what you need to buy. Every fact is sourced.",
   },
   {
+    route: "/ordbok",
+    title: "Ordbok: livestream-annonsering, Twitch og streamere | Beta Ads",
+    description:
+      "Ord og forkortelser du møter når du kjøper reklame på Twitch, YouTube, Kick og TikTok LIVE: CPM, fullført visning, overlay, samtidige seere, VOD og flere, forklart kort på norsk.",
+  },
+  {
     route: "/beste-twitch-byra-norge",
     title: "Twitch-byråer i Norge 2026: oversikt med kilder | Beta Ads",
     description:

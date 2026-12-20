@@ -47,8 +47,8 @@ const SECTIONS = [
   },
   {
     title: "Guides for buyers in Norway",
-    note: "Norwegian-language guides: agency types, what a streamer sponsorship costs, and a sourced overview of agencies.",
-    routes: ["/gaming-influencer-byra-norge", "/sponse-streamer-pris", "/beste-twitch-byra-norge"],
+    note: "Norwegian-language guides: agency types, what a streamer sponsorship costs, a sourced overview of agencies and a glossary of livestream advertising terms.",
+    routes: ["/gaming-influencer-byra-norge", "/sponse-streamer-pris", "/beste-twitch-byra-norge", "/ordbok"],
   },
   {
     title: "Campaign results",
