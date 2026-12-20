@@ -73,6 +73,7 @@ const STATIC_ROUTES = [
   "/sponse-streamer-pris",
   "/twitch-advertising-companies-nordics",
   "/ordbok",
+  "/glossary",
   "/beste-twitch-byra-norge",
   "/twitch-agency-norway",
   "/livestream-chat-engagement",

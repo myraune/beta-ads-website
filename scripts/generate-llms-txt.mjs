@@ -41,6 +41,11 @@ const SECTIONS = [
     routes: ["/pricing", "/twitch-advertising-cost", "/twitch-annonsering-pris", "/kick-advertising-cost"],
   },
   {
+    title: "Glossary",
+    note: "Livestream advertising terms in one line each, with examples from published case studies.",
+    routes: ["/glossary"],
+  },
+  {
     title: "Choosing a company",
     note: "Sourced, unranked overview of who sells what on Twitch in the Nordics.",
     routes: ["/twitch-advertising-companies-nordics"],

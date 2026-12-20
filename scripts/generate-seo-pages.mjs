@@ -395,10 +395,28 @@ const STATIC_PAGES = [
       "Which companies can run Twitch advertising in Norway, Sweden, Denmark and Finland, grouped by what you need to buy. Every fact is sourced.",
   },
   {
+    route: "/glossary",
+    title: "Livestream Advertising Glossary: Twitch, Kick and Streamer Terms | Beta Ads",
+    description:
+      "The terms you meet when you buy ads on Twitch, YouTube, Kick and TikTok LIVE: CPM, completed view, overlay, concurrent viewers, VOD and more, explained in one line each.",
+    locale: "en",
+    alternates: [
+      { hreflang: "no", href: "/ordbok" },
+      { hreflang: "en", href: "/glossary" },
+      { hreflang: "x-default", href: "/glossary" },
+    ],
+  },
+  {
     route: "/ordbok",
     title: "Ordbok: livestream-annonsering, Twitch og streamere | Beta Ads",
     description:
       "Ord og forkortelser du møter når du kjøper reklame på Twitch, YouTube, Kick og TikTok LIVE: CPM, fullført visning, overlay, samtidige seere, VOD og flere, forklart kort på norsk.",
+    locale: "no",
+    alternates: [
+      { hreflang: "no", href: "/ordbok" },
+      { hreflang: "en", href: "/glossary" },
+      { hreflang: "x-default", href: "/glossary" },
+    ],
   },
   {
     route: "/beste-twitch-byra-norge",

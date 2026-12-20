@@ -14,10 +14,10 @@
 export type Cat = "Pris" | "Måling" | "Format" | "Plattform" | "Kjøp";
 export const CATS: Cat[] = ["Pris", "Måling", "Format", "Plattform", "Kjøp"];
 
-export type Term = {
+export type GlossaryTerm = {
   term: string;
   aka?: string;
-  cat: Cat;
+  cat: string;
   short: string;
   more?: string;
   eks?: [string, string];
@@ -25,7 +25,7 @@ export type Term = {
   link?: [string, string];
 };
 
-export const terms: Term[] = [
+export const terms: GlossaryTerm[] = [
   // ── Pris ──
   { term: "CPM", aka: "cost per mille", cat: "Pris", short: "CPM er prisen per 1 000 visninger av en annonse.", more: "Det er den vanligste måten å prise digital reklame på. Tallet sier lite før du vet hva som teller som en visning. En annonse som startet, en som ble spilt helt ferdig og antall seere i sendingen er tre ulike tall.", rel: ["Effektiv CPM", "Fullført visning", "Visning"], link: ["/twitch-annonsering-pris", "Hva Twitch-annonsering koster"] },
   { term: "Effektiv CPM", aka: "eCPM", cat: "Pris", short: "Effektiv CPM er det du faktisk betaler per 1 000 visninger når hele kampanjen er levert.", more: "Hos Beta Ads ligger den på 100 til 300 kr. Hvor i spennet en kampanje lander, avhenger av kategori, hvor publikum bor, sesong, streamernes størrelse og format.", rel: ["CPM", "Minstebudsjett"], link: ["/twitch-annonsering-pris", "Se hva som avgjør prisen"] },
