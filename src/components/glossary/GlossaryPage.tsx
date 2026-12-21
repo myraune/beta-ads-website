@@ -31,7 +31,7 @@ const COPY = {
     sortLocale: "nb",
     title: "Ordbok: livestream-annonsering, Twitch og streamere | Beta Ads",
     description:
-      "Ord og forkortelser du møter når du kjøper reklame på Twitch, YouTube, Kick og TikTok LIVE: CPM, fullført visning, overlay, samtidige seere, VOD og flere, forklart kort på norsk.",
+      "Ordene du møter når du kjøper reklame på Twitch, YouTube, Kick og TikTok LIVE: CPM, fullført visning, overlay, samtidige seere og VOD, forklart på norsk.",
     setName: "Ordbok for livestream-annonsering",
     home: "Hjem",
     crumb: "Ordbok",
@@ -76,9 +76,9 @@ const COPY = {
     locale: "en" as const,
     inLanguage: "en",
     sortLocale: "en",
-    title: "Livestream Advertising Glossary: Twitch, Kick and Streamer Terms | Beta Ads",
+    title: "Livestream Advertising Glossary: Twitch and Kick Terms",
     description:
-      "The terms you meet when you buy ads on Twitch, YouTube, Kick and TikTok LIVE: CPM, completed view, overlay, concurrent viewers, VOD and more, explained in one line each.",
+      "The terms you meet when you buy ads on Twitch, YouTube, Kick and TikTok LIVE: CPM, completed view, overlay, concurrent viewers and VOD, in one line each.",
     setName: "Livestream advertising glossary",
     home: "Home",
     crumb: "Glossary",
