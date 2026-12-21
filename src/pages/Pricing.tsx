@@ -88,7 +88,7 @@ const Pricing: React.FC = () => (
               Pay only for views that played.
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
-              One model on every platform: priced per 1,000 views that fully played on a live stream.
+              One model on every platform: priced per 1,000 <Link to="/glossary#completed-view" className="underline underline-offset-4 text-foreground">views that fully played</Link> on a live stream.
               Anything undelivered is refunded.
             </p>
           </div>

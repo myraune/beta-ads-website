@@ -232,7 +232,7 @@ const TwitchAdvertisingCost: React.FC = () => {
             <div className="mt-10 pt-8 border-t border-border">
               <div className="text-6xl md:text-7xl font-bold text-primary tracking-tight leading-none">100–300 kr</div>
               <div className="text-sm text-muted-foreground mt-4 max-w-sm leading-relaxed">
-                Blended effective CPM for a managed Nordic campaign, per 1,000 verified impressions, across overlay and creator formats.
+                Blended <Link to="/glossary#effective-cpm" className="underline underline-offset-4 text-foreground">effective CPM</Link> for a managed Nordic campaign, per 1,000 verified <Link to="/glossary#impression" className="underline underline-offset-4 text-foreground">impressions</Link>, across overlay and creator formats.
               </div>
             </div>
           </div>

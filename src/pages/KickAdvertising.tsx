@@ -370,7 +370,7 @@ const KickAdvertising: React.FC<{ lang?: KickLang }> = ({ lang = "en" }) => {
             <p className="text-lg md:text-xl font-bold tracking-tight uppercase leading-tight m-0" style={{ color: brandInk(KICK_GREEN) }}>{t.routes.kick.title}</p>
             <div>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mb-0">{t.routes.kick.lead}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mt-3 mb-0">{t.routes.kick.buying}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mt-3 mb-0">{t.routes.kick.buying.split("USD CPM")[0]}USD <Link to={lang === "no" ? "/ordbok#cpm" : "/glossary#cpm"} className="underline underline-offset-4 text-foreground">CPM</Link>{t.routes.kick.buying.split("USD CPM")[1]}</p>
               <p className="text-sm text-muted-foreground mt-3 mb-0">
                 {t.routes.kick.contact.split("sales@beta-ads.no")[0]}
                 <a href="mailto:sales@beta-ads.no" className="font-semibold text-foreground underline underline-offset-4 hover:text-primary">sales@beta-ads.no</a>

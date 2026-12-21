@@ -244,7 +244,7 @@ const TwitchAnnonseringPris: React.FC = () => {
             <div className="mt-10 pt-8 border-t border-border">
               <div className="text-6xl md:text-7xl font-bold text-primary tracking-tight leading-none">100-300 kr</div>
               <div className="text-sm text-muted-foreground mt-4 max-w-sm leading-relaxed">
-                Blandet effektiv CPM for en administrert nordisk kampanje, per 1 000 verifiserte visninger, på tvers av overlay- og kreatørformater.
+                Blandet <Link to="/ordbok#effektiv-cpm" className="underline underline-offset-4 text-foreground">effektiv CPM</Link> for en administrert nordisk kampanje, per 1 000 verifiserte <Link to="/ordbok#visning" className="underline underline-offset-4 text-foreground">visninger</Link>, på tvers av overlay- og kreatørformater.
               </div>
             </div>
           </div>
