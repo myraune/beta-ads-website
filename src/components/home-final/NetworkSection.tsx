@@ -143,7 +143,7 @@ export const NetworkSection: React.FC = () => {
 
   return (
     <section className="sec net" id="network" aria-label="Creator network">
-      <div className="net__in dui" ref={ref}>
+      <div className="net__in" ref={ref}>
         <header className="wide-h">
           <div>
             <Chapter n="02" t="Streamers" />

@@ -12,6 +12,7 @@
 .bf .net__grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;margin-top:36px;align-items:center}
 .bf .net__map svg{display:block;width:100%;height:auto}
 .bf .net__map path{fill:rgba(255,255,255,.045);stroke:#0E0F12;stroke-width:.5}
+html:not(.dark) .bf .net__map path{fill:rgba(15,16,18,.06);stroke:#F4F2EE}
 .bf .net__map path.mk{cursor:pointer;transition:opacity .15s}
 .bf .net__map path.mk.on{fill:#FF7A85!important}
 .bf .net__ph{aspect-ratio:1000/460}
