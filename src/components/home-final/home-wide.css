@@ -452,4 +452,11 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .gal__grid>:nth-child(n+7){display:none}
   .bf .close__art{display:none}
   .bf .trio .sec__h,.bf .trio .tcards,.bf.bf--home .trio .faq h2,.bf .trio .faq__list,.bf .trio .close__in{padding-left:0;padding-right:0}
+  /* one rhythm between sections: about 120 px from the last thing in one
+     section to the eyebrow of the next */
+  .bf .band--ink .sec.net,.bf .band--paper .sec.net{padding-bottom:48px}
+  .bf.bf--home .trio .tcards--2{padding-bottom:40px}
+  /* text links stay 23 px tall to the eye but take a 44 px thumb */
+  .bf .qlink,.bf .eng__t{position:relative}
+  .bf .qlink:after,.bf .eng__t:after{content:"";position:absolute;inset:-11px -6px}
 }
