@@ -2,8 +2,9 @@ import React, { useEffect, useRef } from "react";
 import { CHAPTERS } from "./Chapter";
 
 /* The five chapters of a campaign as a small floating pill at the bottom of
-   the screen (after Apple's product pages). On phones it steps aside while you scroll down. It shows up once the first
-   chapter is reached and leaves after the last one. The chapter you are in is
+   the screen (after Apple's product pages). It steps aside while you scroll
+   down and comes back when you scroll up. It shows up once the first chapter
+   is reached and leaves as soon as the end of the last one is in view. The chapter you are in is
    lit red, the ones behind you are marked done, and a red line under the
    pill fills as you read. Plain anchor links, so it also works without script.
    (A full-width sticky bar under the nav was tried and removed on 3 Dec.) */
@@ -20,7 +21,7 @@ export const ChapterNav: React.FC = () => {
     let raf = 0, lastY = window.scrollY;
     const frame = () => {
       raf = 0;
-      // On phones the pill hides while scrolling down (it would sit on the content).
+      // The pill hides while scrolling down (it would sit on the content).
       const y = window.scrollY;
       if (Math.abs(y - lastY) > 6) { bar.classList.toggle("hid", y > lastY); lastY = y; }
       if (!first || !last) return;
@@ -33,7 +34,7 @@ export const ChapterNav: React.FC = () => {
         if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
       const a = first.getBoundingClientRect().top, b = last.getBoundingClientRect().bottom;
-      bar.classList.toggle("is-on", a < vh * 0.6 && b > vh * 0.5);
+      bar.classList.toggle("is-on", a < vh * 0.6 && b > vh * 0.92);
       if (fill) fill.style.transform = `scaleX(${Math.min(1, Math.max(0, (line - a) / (b - a))).toFixed(4)})`;
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(frame); };

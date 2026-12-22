@@ -6,10 +6,10 @@ import { NearImg, PosterVideo } from "./lazyMedia";
 /* Campaigns as one calm grid: four across, every tile the same 16:9 frame
    from the stream (still or short loop), the brand and the result under it.
    Row one is the four biggest results, then the rest, then the recap films
-   and the free sponsor checker. Numbers are the headline results on each
+   and the free sponsor checker (its poster, linking to the tool). Numbers are the headline results on each
    case page. */
 
-type Tile = { to: string; b: string; n: string; img?: string; vid?: string; tool?: true };
+type Tile = { to: string; b: string; n: string; img?: string; vid?: string };
 
 const TILES: Tile[] = [
   { to: "/case-study/samsung", b: "Samsung", n: "800K+ views", img: "/lovable-uploads/home-case-samsung.webp" },
@@ -23,7 +23,7 @@ const TILES: Tile[] = [
   { to: "/case-study/nki", b: "NKI", n: "Recap film", vid: "/home/gal-nki" },
   { to: "/case-study/gokstad", b: "Gokstad Akademiet", n: "Recap film", vid: "/home/gal-gokstad" },
   { to: "/case-study/surfshark-finland", b: "Surfshark Finland", n: "2,833 poll answers", vid: "/videos/home-recap-surfshark-finland" },
-  { to: "/twitch-sponsorship-checker", b: "Sponsorship checker", n: "Free tool", tool: true },
+  { to: "/twitch-sponsorship-checker", b: "Sponsorship checker", n: "Free tool", img: "/videos/sponsor-checker-poster.webp" },
 ];
 
 const Media: React.FC<{ t: Tile }> = ({ t }) =>
@@ -48,24 +48,12 @@ export const GallerySection: React.FC = () => (
       </div>
     </header>
     <div className="gal__grid">
-      {TILES.map((t, i) =>
-        t.tool ? (
-          /* The free sponsor checker: its launch film, with its own controls. */
-          <div className="gal__t" id="sponsor-checker" key={i}>
-            <span className="gal__m">
-              <PosterVideo controls playsInline preload="none" poster="/videos/sponsor-checker-poster.webp">
-                <source src="/videos/sponsor-checker.mp4" type="video/mp4" />
-              </PosterVideo>
-            </span>
-            <span className="gal__cap"><b>{t.b}</b><A href={t.to}>{t.n}, try it <Arrow /></A></span>
-          </div>
-        ) : (
-          <A className="gal__t" href={t.to} key={i}>
-            <span className="gal__m"><Media t={t} /></span>
-            <span className="gal__cap"><b>{t.b}</b><em>{t.n}</em></span>
-          </A>
-        ),
-      )}
+      {TILES.map((t, i) => (
+        <A className="gal__t" href={t.to} key={i}>
+          <span className="gal__m"><Media t={t} /></span>
+          <span className="gal__cap"><b>{t.b}</b><em>{t.n}</em></span>
+        </A>
+      ))}
     </div>
   </section>
 );

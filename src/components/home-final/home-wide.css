@@ -2,7 +2,6 @@
    - content runs out to a small gutter (--gut), capped at 1600 px wide and centred
    - the sections sit on bands that change colour, faded into each other:
      page (theme) > paper (light) > ink (dark) > paper > ink > sand
-   - a thread of 25 stream markers in the band backgrounds (thread.tsx)
    - the product as one full-width engine picture (EngineSection.tsx), the
      screens behind tabs (ShowSection.tsx), campaigns as a masonry wall
      (GallerySection.tsx). */
@@ -33,10 +32,10 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .band--sand{background:var(--sand)}
 .bf .band--ink,.bf .band--trust{background:var(--ink-bg);color:#F2F2F2}
 .bf .band:before{content:"";position:absolute;left:0;right:0;top:0;height:160px;pointer-events:none;z-index:0;background:linear-gradient(to bottom,var(--from,transparent),transparent)}
-.bf .band--from-page{--from:var(--page);padding-top:170px}
+.bf .band--from-page{--from:var(--page);padding-top:140px}
 .bf .band--from-dark{--from:var(--ink-bg);padding-top:180px}
-.bf .band--from-paper,.bf .band--trust{--from:var(--paper);padding-top:180px}
-.bf .band>*:not(.thread){position:relative;z-index:1}
+.bf .band--from-paper,.bf .band--trust{--from:var(--paper);padding-top:140px}
+.bf .band>*{position:relative;z-index:1}
 
 /* Dark site theme: the light bands turn graphite instead of staying bright.
    Three tiers, never pure black: ink band deepest, paper band graphite, sand
@@ -154,12 +153,12 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 /* ---------- Verification band ---------- */
 .bf .band--trust .trust,.bf .band--ink .trust{margin-top:0;background:transparent}
 .bf .band--trust .trust__in,.bf .band--ink .trust__in{max-width:none;padding:0 var(--gut) 140px}
-.bf .band--trust .trust h2,.bf .band--ink .trust h2{font-size:clamp(40px,3.6vw,64px)}
+.bf .band--trust .trust h2,.bf .band--ink .trust h2,.bf .band--paper .trust h2{font-size:clamp(40px,3.6vw,64px)}
 /* Same for the frame: the still is 960px wide, so it stops at 1120px. */
 @media (min-width:1101px){.bf .band--ink .trust__grid,.bf .band--trust .trust__grid{grid-template-columns:minmax(0,1120px) minmax(320px,1fr)}}
 
 /* ---------- Campaign grid ---------- */
-.bf .gal{padding:0 var(--gut) 110px}
+.bf .gal{padding:0 var(--gut) 80px}
 .bf .gal__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px;margin-top:64px}
 .bf .gal__t{display:block;min-width:0;color:inherit;text-decoration:none}
 .bf .gal__m{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#141519;box-shadow:0 0 0 1px rgba(15,16,18,.06)}
@@ -196,23 +195,6 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 }
 .bf .band--sand .tcard{background:transparent}
 
-/* ---------- The thread: 25 stream markers and the counter ---------- */
-.bf .thread{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bf .tm{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;display:grid;place-items:center;border-radius:5px;border:1px solid var(--ink-4);color:var(--ink-3);background:var(--canvas);transition:border-color .35s,color .35s,background .35s;will-change:transform}
-.bf .band--ink .tm,.bf .band--trust .tm{background:#141519}
-.bf .tm svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.bf .tm .tm__v{display:none}
-.bf .tm.ok{border-color:var(--sw);color:var(--sw);background:var(--sw-tint)}
-.bf .tm.ok .tm__q{display:none}
-.bf .tm.ok .tm__v{display:block}
-.bf.story--full .tm.ok svg{animation:tmPop .4s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes tmPop{from{transform:scale(.4)}to{transform:none}}
-
-.bf .tcount{position:fixed;right:var(--gut);bottom:20px;z-index:40;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:7px;font-size:12px!important;background:rgba(10,10,12,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#E9E9EB;font-weight:500;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.bf.thread-on .tcount.is-on{opacity:1;visibility:visible}
-.bf .tcount i{width:8px;height:8px;border-radius:50%;background:#8A8F98}
-.bf .tcount b{font-variant-numeric:tabular-nums;color:#fff}
-.bf .tcount.done i{background:var(--sw)}
 
 /* ---------- Tablet and phone ---------- */
 @media (min-width:761px) and (max-width:1100px){
@@ -249,9 +231,8 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .trio .close__in{padding-top:72px;padding-bottom:88px}
   .bf .prod__grid{grid-template-columns:1fr;gap:28px}
   .bf .gal__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .bf .band--from-page,.bf .band--from-dark,.bf .band--from-paper,.bf .band--trust{padding-top:140px}
-  .bf .band--trust .trust__in{padding:0 var(--gut) 110px}
-  .bf .tm--mid{display:none}
+  .bf .band--from-page,.bf .band--from-dark,.bf .band--from-paper,.bf .band--trust{padding-top:110px}
+  .bf .band--trust .trust__in{padding:0 var(--gut) 96px}
   .bf .band:before{height:120px}
 }
 @media (max-width:760px){
@@ -269,8 +250,6 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .gal__cap{flex-direction:column;gap:2px;margin-top:10px;padding-top:8px}
   .bf .gal__cap b{font-size:14px}
   .bf .gal__cap em,.bf .gal__cap a{font-size:13px}
-  .bf .tm{display:none}
-  .bf .tcount{left:16px;right:auto;bottom:16px}
   .bf .band--from-page,.bf .band--from-dark,.bf .band--from-paper,.bf .band--trust{padding-top:110px}
   .bf .band:before{height:90px}
 }
@@ -293,7 +272,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 
 
 /* ---------- 01 Formats ---------- */
-.bf .fmt{padding:0 var(--gut) 150px}
+.bf .fmt{padding:0 var(--gut) 80px}
 .bf .fmt__grid{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:56px;margin-top:64px;align-items:start}
 /* One block, no void: the list, then the video filling the width, then the
    facts in a column of their own on the right (same width as the header copy
@@ -349,7 +328,7 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .fmt__list small{margin-left:0}
 }
 @media (max-width:760px){
-  .bf .fmt{padding-bottom:110px}
+  .bf .fmt{padding-bottom:72px}
   .bf .fmt__head b{font-size:22px}
   .bf .fmt__pane .fmt__facts{grid-template-columns:1fr;gap:14px}
 }
@@ -376,16 +355,15 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .btn--light{background:#fff;color:#0F1012;gap:8px}
 .bf .btn--light:hover{background:#ECEBE7}
 @media (max-width:1100px){.bf .fcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.bf .fcards{gap:22px 10px;margin-top:32px}.bf .fcard__media,.bf .fcard,.bf .fcard--demo{border-radius:12px}.bf .fcard__tag{left:6px;top:6px;font-size:10px;padding:3px 7px}.bf .fcard__body{padding:10px 2px 0}.bf .fcard__body b{font-size:15px}.bf .fcard__d{display:none}.bf .fcard__spec{font-size:11.5px;margin-top:3px}.bf .fcard--demo{padding:14px;gap:10px}.bf .fcard--demo b{font-size:15px}.bf .fcard--demo span{display:none}}
+@media (max-width:560px){.bf .fcards{gap:22px 10px;margin-top:32px}.bf .fcard__media,.bf .fcard,.bf .fcard--demo{border-radius:12px}.bf .fcard__tag{left:6px;top:6px;font-size:11px;padding:3px 7px}.bf .fcard__body{padding:10px 2px 0}.bf .fcard__body b{font-size:15px}.bf .fcard__d{display:none}.bf .fcard__spec{font-size:11.5px;margin-top:3px}.bf .fcard--demo{padding:14px;gap:10px}.bf .fcard--demo b{font-size:15px}.bf .fcard--demo span{display:none}}
 @media (prefers-reduced-motion:reduce){.bf .fcard__media{transition:none}.bf .fcard:hover .fcard__media{transform:none}}
 
 
 /* Verify runs edge to edge like every other section: a full-width dark band,
    content on the same --gut line as the headings above and below it. */
-.bf .band--paper .trust{max-width:none;margin:120px 0 0;border-radius:0}
+.bf .band--paper .trust{max-width:none;margin:0;border-radius:0}
 .bf .band--paper .trust__in{max-width:none;padding:120px var(--gut)}
 @media (max-width:760px){
-  .bf .band--paper .trust{margin:72px 0 0}
   .bf .band--paper .trust__in{padding:72px var(--gut)}
 }
 
@@ -397,11 +375,14 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .fcard.is-on .fcard__live{opacity:1;transform:none}
 .bf .fcard.is-on .fcard__body b{color:#E8394A;transition:color .3s}
 @keyframes fcLive{0%{box-shadow:0 0 0 0 rgba(232,57,74,.6)}100%{box-shadow:0 0 0 7px rgba(232,57,74,0)}}
-@media (max-width:560px){.bf .fcard__live{right:6px;top:6px;font-size:9.5px;padding:3px 7px 3px 6px}}
+/* Phones: the chip is just the red dot (the card already has the red ring), so it never runs into the New / Our favourite tag. */
+@media (max-width:560px){.bf .fcard__live{right:6px;top:6px;font-size:0;gap:0;padding:5px}}
 
 /* Chapter pill (ChapterNav.tsx): floats at the bottom while the five chapters are on screen. */
 .bf .cpill{position:fixed;z-index:40;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);background:rgba(15,16,18,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-radius:999px;padding:6px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
 .bf .cpill.is-on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+/* On every screen size the pill steps aside while you scroll down (it would sit on the content) and comes back on the way up. */
+.bf .cpill.is-on.hid{opacity:0;transform:translate(-50%,24px);pointer-events:none}
 .bf .cpill ol{display:flex;gap:2px;margin:0;padding:0;list-style:none}
 .bf .cpill a{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
 .bf .cpill a:hover{color:#fff;background:rgba(255,255,255,.08)}
@@ -428,8 +409,6 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .band:before{height:60px}
   .bf.bf--home .trio #billing .sec__h{padding-top:0}
   .bf .band--sand .trio{padding-bottom:96px}
-  /* The chapter pill steps aside while you scroll down and comes back on the way up. */
-  .bf .cpill.is-on.hid{opacity:0;transform:translate(-50%,24px);pointer-events:none}
 }
 
 /* Plays on: each platform is a link, and its logo glows in its own colour
