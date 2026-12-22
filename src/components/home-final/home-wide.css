@@ -434,3 +434,22 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 }
 @keyframes engHeadIn{0%{offset-distance:0%;opacity:1}18%{offset-distance:100%;opacity:1}18.5%,100%{offset-distance:100%;opacity:0}}
 @keyframes engHeadOut{0%,61.9%{offset-distance:0%;opacity:0}62%{offset-distance:0%;opacity:1}74%{offset-distance:100%;opacity:1}77%,100%{offset-distance:100%;opacity:0}}
+
+/* ---------- Phones: one message per section ----------
+   On a phone every section keeps its heading, its text, its button and one
+   picture. The desktop detail around it (the hero chat, the in/out lists and
+   pictures around the four steps, format specs, the map legend, the channel
+   risk bars, the build form, the second half of the case wall and the logo art
+   in the closing card) is left out, and the pricing/FAQ/close row sits on the
+   same 16 px edge as everything above it. */
+@media (max-width:760px){
+  .bf .hp-chat{display:none}
+  .bf .eng__grid>.eng__col--in,.bf .eng__arts,.bf .eng__status,.bf .eng__mid>.eng__k{display:none}
+  .bf .fcard__spec{display:none}
+  .bf .net__legend{display:none}
+  .bf .tside__box{display:none}
+  .bf .panel--build .b-side{display:none}
+  .bf .gal__grid>:nth-child(n+7){display:none}
+  .bf .close__art{display:none}
+  .bf .trio .sec__h,.bf .trio .tcards,.bf.bf--home .trio .faq h2,.bf .trio .faq__list,.bf .trio .close__in{padding-left:0;padding-right:0}
+}
