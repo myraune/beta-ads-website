@@ -11,7 +11,13 @@
 .bf .net__sub{margin-top:14px;font-size:17px;color:var(--ink-3);font-weight:500}
 .bf .net__grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;margin-top:36px;align-items:center}
 .bf .net__map svg{display:block;width:100%;height:auto}
-.bf .net__map path{fill:rgba(255,255,255,.045);stroke:#0E0F12;stroke-width:.5}
+/* Map tones: base grey for markets without data, then five red steps. */
+.bf .net{--net-base:#25272C;--net-line:#0E0F12;--net-on:#fff}
+html:not(.dark) .bf .net{--net-base:#E3E0DB;--net-line:#F4F2EE;--net-on:#0F1012}
+/* Dark: one clean red hue from deep wine to Beta red (mixing with grey turned brown). */
+.bf .net{--net-0:#3B1D22;--net-1:#5A2029;--net-2:#842633;--net-3:#B42E3E;--net-4:#E8394A}
+html:not(.dark) .bf .net{--net-0:color-mix(in oklab,#E8394A 16%,var(--net-base));--net-1:color-mix(in oklab,#E8394A 32%,var(--net-base));--net-2:color-mix(in oklab,#E8394A 50%,var(--net-base));--net-3:color-mix(in oklab,#E8394A 72%,var(--net-base))}
+.bf .net__map path{fill:var(--net-base);stroke:var(--net-line);stroke-width:.5}
 .bf .net__map path.mk{cursor:pointer;transition:opacity .15s}
 .bf .net__map path.mk.on{fill:#FF7A85!important}
 .bf .net__ph{aspect-ratio:1000/460}
@@ -51,7 +57,7 @@
 .bf .net__side dl>div{display:flex;flex-direction:column;justify-content:space-between}
 
 /* Map tour: the market in view gets a red ping, its name and numbers fade in. */
-.bf .net__map path.mk.on{fill:#fff!important;transition:fill .4s}
+.bf .net__map path.mk.on{fill:var(--net-on)!important;transition:fill .4s}
 .bf .net__ping circle{fill:none;stroke:#FF5A69;stroke-width:1.6;transform-origin:0 0;animation:netPing 2.2s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
 .bf .net__ping circle:nth-child(2){animation-delay:.7s}
 .bf .net__ping circle.c{fill:#fff;stroke:none;animation:none;filter:drop-shadow(0 0 4px #FF5A69)}

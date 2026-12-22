@@ -15,7 +15,6 @@ import { Corners } from "./panels";
 import { EngineSection } from "./EngineSection";
 import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
-import { ThreadMarks, startThread } from "./thread";
 import { FormatsSection } from "./FormatsSection";
 import { ChapterNav } from "./ChapterNav";
 import "./enter.css";
@@ -107,7 +106,7 @@ export const HomeFinal: React.FC = () => {
     if (!root) return;
     const level = motionLevel();
     const motion = level === "full";
-    const cleanups: (() => void)[] = [startHomeStory(root, level), startThread(root, level)];
+    const cleanups: (() => void)[] = [startHomeStory(root, level)];
 
     if (motion) {
       root.classList.add("js");
@@ -287,25 +286,21 @@ export const HomeFinal: React.FC = () => {
             paper  04 Report, 05 Results
             sand   pricing, questions, book a demo */}
         <div className="band band--light band--paper band--from-page">
-          <ThreadMarks spots={[[1.6, 16, .08], [98.4, 24, .06], [1.6, 40, .1], [98.4, 52, .12], [1.6, 66, .05], [98.4, 80, .09], [1.6, 92, .07]]} />
           <EngineSection />
           <FormatsSection />
         </div>
 
         <div className="band band--light band--paper band--from-paper">
-          <ThreadMarks spots={[[98.4, 14, .1], [1.6, 26, .06], [98.4, 40, .12], [1.6, 54, .08], [98.4, 68, .1], [1.6, 82, .07], [98.4, 94, .09]]} />
           <NetworkSection />
           <TrustSection />
         </div>
 
         <div className="band band--light band--paper band--from-paper">
-          <ThreadMarks spots={[[1.6, 18, .1], [98.4, 30, .07], [1.6, 46, .12], [98.4, 60, .06], [1.6, 74, .09], [98.4, 88, .08]]} />
           <ShowSection />
           <GallerySection />
         </div>
 
         <div className="band band--light band--sand band--from-paper">
-        <ThreadMarks spots={[[98.4, 30, .08], [1.6, 46, .1], [98.4, 66, .06], [1.6, 86, .1], [98.4, 92, .07]]} />
         <div className="trio">
         {/* 5 BILLING */}
         <section className="sec" id="billing" aria-label="Billing and price">

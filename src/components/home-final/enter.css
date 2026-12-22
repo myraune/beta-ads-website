@@ -1,22 +1,15 @@
 /* Homepage entrance. html.ba-enter is set before first paint by index.html
-   (never under reduced motion or in the prerender), so every piece starts in
-   its "before" state and the page never flashes. One calm move: the headline
-   rises in word by word, the subline and buttons follow, and the product
-   window fades up a short distance. No tilt, no glow, no light effects.
+   (never under reduced motion or in the prerender). Text never moves: the
+   headline, subline and buttons are simply there. Only the product window
+   fades in, in place, with its soft top light. No rising, no word-by-word.
    Fill is backwards only, so nothing stays on the elements afterwards. */
-@keyframes heWord{from{opacity:0;transform:translateY(.28em)}to{opacity:1;transform:none}}
-@keyframes heUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes heWin{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 @keyframes heFade{from{opacity:0}}
 
 .bf .hero h1 .w{font-style:normal}
 
-html.ba-enter .bf .hero h1 .w{display:inline-block;animation:heWord .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(60ms + var(--k) * 60ms - var(--he-off, 0ms))}
-html.ba-enter .bf .hero__sub{animation:heUp .8s calc(.36s - var(--he-off, 0ms)) cubic-bezier(.2,.7,.2,1) backwards}
-html.ba-enter .bf .hero__cta{animation:heUp .8s calc(.46s - var(--he-off, 0ms)) cubic-bezier(.2,.7,.2,1) backwards}
-html.ba-enter .bf .hp-stage .hp{animation:heWin 1.1s calc(.58s - var(--he-off, 0ms)) cubic-bezier(.16,.84,.3,1) backwards}
+html.ba-enter .bf .hp-stage .hp{animation:heFade .9s calc(.15s - var(--he-off, 0ms)) ease-out backwards}
 /* The soft top light belongs to the window: it fades in with it, never alone. */
-html.ba-enter .bf .hp-light{animation:heFade 1.1s calc(.58s - var(--he-off, 0ms)) ease-out backwards}
+html.ba-enter .bf .hp-light{animation:heFade .9s calc(.15s - var(--he-off, 0ms)) ease-out backwards}
 /* Held on the first frame until React mounts (index.html, HomeFinal). */
-html.ba-hold .bf .hero h1 .w,html.ba-hold .bf .hero__sub,html.ba-hold .bf .hero__cta,html.ba-hold .bf .hp-stage .hp,
+html.ba-hold .bf .hp-stage .hp,
 html.ba-hold .bf .hp-light{animation-play-state:paused}
