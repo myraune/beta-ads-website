@@ -15,13 +15,14 @@ import { useNearViewport } from "./lazyMedia";
 type Market = [name: string, creators: number, watchHours: string, views: string];
 type MapData = { w: number; h: number; markets: Market[]; countries: { d: string; i: number | null }[] };
 
-/* Five steps from few to many creators, in Beta Ads red on the dark surface. */
+/* Five steps from few to many creators: solid tones that run from the
+   neutral map grey to Beta Ads red (--net-0..4 in network.css, per theme),
+   so only the biggest markets are full red and nothing turns muddy. */
 const STEPS = [10, 60, 200, 700, 1500];
-const ALPHA = [0.2, 0.36, 0.55, 0.78, 1];
 const fill = (n: number) => {
   let k = 0;
   while (k < STEPS.length - 1 && n >= STEPS[k + 1]) k++;
-  return `rgba(232,57,74,${ALPHA[k]})`;
+  return `var(--net-${k})`;
 };
 
 const CATS: [string, string, number][] = [
@@ -190,7 +191,7 @@ export const NetworkSection: React.FC = () => {
           </aside>
         </div>
         <div className="net__legend">
-          <span className="net__scale">Fewer {ALPHA.map((a) => <i key={a} style={{ background: `rgba(232,57,74,${a})` }} />)} More creators</span>
+          <span className="net__scale">Fewer {STEPS.map((_, k) => <i key={k} style={{ background: `var(--net-${k})` }} />)} More creators</span>
           <span>Hover a market to see the detail.</span>
         </div>
 
