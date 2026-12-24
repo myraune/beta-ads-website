@@ -39,7 +39,7 @@ const formats = [
             <div className="text-white font-bold text-base leading-tight mb-1">Live Streaming Ads<br/>That Actually Work</div>
             <div className="text-white/60 text-xs">Native overlays · Non-skippable · Verified delivery</div>
           </div>
-          <button className="bg-primary text-primary-foreground font-semibold text-sm px-6 py-2 rounded-full w-full">Book a Demo</button>
+          <button className="bg-primary text-primary-foreground font-semibold text-sm px-6 py-2 rounded-full w-full">Book a demo</button>
           <div className="text-white/30 text-[10px]">SPONSORED · beta-ads.no</div>
         </div>
       </div>

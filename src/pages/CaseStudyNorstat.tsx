@@ -61,7 +61,7 @@ const CaseStudyNorstat: React.FC = () => {
           }
         ]}
       />
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 pt-28 md:pt-36 pb-20">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-28 md:pt-36 pb-20">
         <Link
           to="/case-studies"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -83,13 +83,13 @@ const CaseStudyNorstat: React.FC = () => {
               <span className="text-xs text-muted-foreground">Case Study · June 2024</span>
             </div>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Norstat × Beta Ads</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight max-w-3xl">Norstat × Beta Ads</h1>
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
             How Norstat put its survey panel in front of young Norwegian men, in the streams they watch every evening.
           </p>
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-8 max-w-4xl">
           {/* Recap film - real clips from the campaign's streams, cut to the final report numbers */}
           <div>
             <RecapFilm slug="norstat" label="Norstat × Beta Ads campaign recap" />

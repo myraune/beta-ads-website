@@ -70,7 +70,7 @@ const TwitchAdvertising: React.FC = () => {
       cta={{
         heading: "Ready to advertise on Twitch?",
         subtext: "Book a free demo call and we'll show you what your brand looks like live on Nordic Twitch streams.",
-        primaryLabel: "Book a Demo",
+        primaryLabel: "Book a demo",
         primaryHref: "/demo",
         secondaryLabel: "See case studies",
         secondaryHref: "/case-studies",
@@ -96,7 +96,7 @@ const TwitchAdvertising: React.FC = () => {
             <div className="flex flex-wrap gap-3">
               <Link to="/demo">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  Book a Demo <ArrowRight className="ml-2 w-4 h-4" />
+                  Book a demo <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
               <Link to="/case-studies">

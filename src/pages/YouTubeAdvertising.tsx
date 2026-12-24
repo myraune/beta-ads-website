@@ -75,7 +75,7 @@ const YouTubeAdvertising: React.FC = () => {
       cta={{
         heading: "Start advertising on YouTube Live",
         subtext: "Reach Nordic audiences beyond Twitch. Book a demo to see YouTube Live overlay ads in action.",
-        primaryLabel: "Book a Demo",
+        primaryLabel: "Book a demo",
         primaryHref: "/demo",
         secondaryLabel: "See Twitch Ads",
         secondaryHref: "/twitch-advertising",
@@ -101,7 +101,7 @@ const YouTubeAdvertising: React.FC = () => {
             <div className="flex flex-wrap gap-3">
               <Link to="/demo">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  Book a Demo <ArrowRight className="ml-2 w-4 h-4" />
+                  Book a demo <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </Link>
               <Link to="/case-studies">

@@ -574,7 +574,7 @@ export const SPHero: React.FC = () => {
           <div className="flex flex-wrap gap-3 mb-8 md:mb-16 justify-center">
             <Link to="/demo">
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-7 text-sm font-semibold rounded-full shadow-lg hover:shadow-xl transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-0.5">
-                Book a Demo <ArrowRight className="ml-2 h-4 w-4" />
+                Book a demo <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
             <Link to="/case-studies">

@@ -51,7 +51,7 @@ const CaseStudyGokstad: React.FC = () => {
           }
         ]}
       />
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 pt-28 md:pt-36 pb-20">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-28 md:pt-36 pb-20">
         <Link
           to="/case-studies"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
@@ -84,16 +84,16 @@ const CaseStudyGokstad: React.FC = () => {
               </span>
             </div>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight max-w-3xl">
             Gokstad Akademiet × Beta Ads
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
             How Gokstad Akademiet recruited the next generation of IT and design
             students through native Twitch stream overlays.
           </p>
         </div>
 
-        <GokstadCaseStudy />
+        <div className="max-w-4xl"><GokstadCaseStudy /></div>
       </div>
     </>
   );
