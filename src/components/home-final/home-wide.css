@@ -516,3 +516,21 @@ html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3
   .bf .eng__mid{margin-top:0}
   .bf.bf--home .eng__grid{margin-top:36px;row-gap:0}
 }
+
+/* Phones: one even rhythm between sections. Every section owns the same top
+   gap (--sg) and no bottom padding, so the space between two sections is the
+   same everywhere instead of 70 to 230 px depending on which paddings stack. */
+@media (max-width:760px){
+  .bf.bf--home{--sg:64px}
+  .bf.bf--home .band{padding-top:0}
+  .bf.bf--home #how,.bf.bf--home #formats,.bf.bf--home #network,.bf.bf--home #tour,.bf.bf--home #samsung{padding-top:var(--sg);padding-bottom:0;margin-top:0}
+  .bf.bf--home #verification{margin-top:0}
+  .bf.bf--home #verification .trust__in{padding-top:var(--sg);padding-bottom:0}
+  .bf.bf--home .trio{padding-top:var(--sg);padding-bottom:0}
+  .bf.bf--home .trio>.sec,.bf.bf--home .trio>.faq,.bf.bf--home .trio>.close{margin:0;padding-top:0;padding-bottom:0}
+  .bf.bf--home .trio .faq h2{padding-top:var(--sg)}
+  .bf.bf--home .trio .faq__list{padding-bottom:0}
+  .bf.bf--home .trio .close__in{padding-top:var(--sg);padding-bottom:40px}
+  .bf.bf--home .foot__top{padding-top:40px}
+}
+@media (max-width:760px){.bf.bf--home .prod__stage{justify-content:flex-start}}
