@@ -118,7 +118,7 @@
   /* report rows wrap instead of cutting the chat message with an ellipsis */
   .bf.bf--home .r-row{grid-template-columns:64px minmax(0,1fr) auto;align-items:start}
   .bf.bf--home .r-row span{white-space:normal;overflow:visible;text-overflow:clip}
-  .bf.bf--home .r-row:nth-child(n+5){display:none}
+  .bf.bf--home .r-row:nth-child(n+6){display:none}
 
   .bf.bf--home .tcards--2{gap:28px}
   .bf .foot{padding:0 20px 32px}

@@ -534,3 +534,14 @@ html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3
   .bf.bf--home .foot__top{padding-top:40px}
 }
 @media (max-width:760px){.bf.bf--home .prod__stage{justify-content:flex-start}}
+/* Phones: the shorter Report panes stretch their card to the reserved height,
+   so the spare room sits inside the card instead of as a gap before Results. */
+@media (max-width:760px){
+  .bf.bf--home .prod__pane:not([hidden]){flex:1;display:flex;flex-direction:column}
+  .bf.bf--home .prod__pane>.panel{flex:1}
+}
+@media (max-width:760px){
+  .bf.bf--home .prod__pane>.panel--build{grid-template-rows:auto 1fr}
+  .bf.bf--home .prod__pane>.panel--build .b-main{display:flex;flex-direction:column}
+  .bf.bf--home .prod__pane>.panel--build .preview{flex:1 0 auto;aspect-ratio:auto;min-height:165px}
+}
