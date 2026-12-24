@@ -173,7 +173,6 @@ export const HomeFinal: React.FC = () => {
           <div className="hero__pin">
           <div className="hero__wash" aria-hidden="true" />
           <canvas className="hero__bg" ref={bgRef} aria-hidden="true" />
-          <HeroSnow />
           <div className="hero__copy">
             <h1>
               <b>{words(["The", "platform"], 0)}</b> <span>{words(["for", "livestream", "ads."], 2)}</span>
@@ -357,6 +356,7 @@ export const HomeFinal: React.FC = () => {
 
 
       <FinalFooter />
+      <HeroSnow />
     </div>
   );
 };

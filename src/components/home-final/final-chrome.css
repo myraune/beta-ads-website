@@ -180,17 +180,21 @@
 
 /* Christmas easter egg (xmas.tsx): hat sits on the tip of the tall petal,
    brim tilted along the petal's sloping top so it reads as worn, not pasted;
-   snow behind the hero copy and product window. */
+   snow falling over the whole page, under the nav. */
 .bf .nav__logo{position:relative}
 .bf .xhat{position:absolute;left:-2.5px;top:-8px;width:12px;height:auto;transform:rotate(24deg);transform-origin:42% 85%;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
-.bf .xsnow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.bf .xsnow{position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none;z-index:35}
 /* Beta peeking over the product window (HeroPeek). The window edge cuts the
    picture at 86% of its height (upper chest), so --pw sets how much shows. */
 .bf .hp-stage .hp{z-index:1}
 .bf .xpeek{--pw:200px;position:absolute;z-index:0;top:calc(var(--pw) * -0.858);left:calc(var(--gut, 24px) + 19% - var(--pw) * .548);width:var(--pw);height:auto;pointer-events:none;user-select:none}
 html.dark .bf .xpeek,.bf .dui .xpeek{filter:drop-shadow(0 -6px 24px rgba(232,57,74,.18))}
 @media (prefers-reduced-motion:no-preference){
-  .bf .xpeek{animation:xpeek .7s cubic-bezier(.2,.8,.25,1.15) 1.2s backwards}
-  @keyframes xpeek{from{transform:translateY(100%)}}
+  /* Hidden until the product window has faded in (enter.css: .15s + .9s),
+     otherwise he shows through the half-transparent window; then he rises
+     from behind its edge. Paused with the window while the page is held. */
+  .bf .xpeek{animation:xpeek .7s cubic-bezier(.2,.8,.25,1.15) calc(1.35s - var(--he-off, 0ms)) backwards}
+  html.ba-hold .bf .xpeek{animation-play-state:paused}
+  @keyframes xpeek{0%{opacity:0;transform:translateY(100%)}0.1%{opacity:1;transform:translateY(100%)}100%{opacity:1;transform:none}}
 }
 @media (max-width:760px){.bf .xpeek{--pw:104px;left:12px}}

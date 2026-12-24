@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 /* Christmas easter egg: a santa hat on the logo mark in the nav and light snow
-   behind the homepage hero, from 1 December to 6 January (Norwegian
+   over the whole homepage (a fixed layer above the page, under the nav), from 1 December to 6 January (Norwegian
    Christmas runs until Epiphany). `?snow` shows it on any date, for checking.
    The date is read after mount so the prerendered HTML never carries it. */
 
@@ -57,21 +57,24 @@ export const HeroSnow: React.FC = () => {
       w = c.clientWidth; h = c.clientHeight;
       c.width = w * dpr; c.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(90, (w * h) / 16000));
-      flakes = Array.from({ length: n }, () => make(false));
+      const n = Math.round(Math.min(110, (w * h) / 14000));
+      // Keep the flakes that are falling (a phone's URL bar resizes the
+      // viewport on scroll); only top up or trim to the new count.
+      flakes = flakes.slice(0, n).concat(Array.from({ length: Math.max(0, n - flakes.length) }, () => make(false)));
     };
     const draw = (t: number) => {
       const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
       last = t;
       ctx.clearRect(0, 0, w, h);
-      const ink = document.documentElement.classList.contains("dark") ? "255,255,255" : "150,160,176";
+      // White flakes in dark mode; on the light page a cool blue-grey, since
+      // white on off-white disappears.
+      ctx.fillStyle = document.documentElement.classList.contains("dark") ? "#fff" : "#9FAEC3";
       for (const f of flakes) {
         f.y += f.v * f.r * 0.5 * dt;
         f.p += dt * 0.8;
         const x = f.x + Math.sin(f.p) * 10 * f.r;
         if (f.y > h + 4) Object.assign(f, make(true));
         ctx.globalAlpha = f.a;
-        ctx.fillStyle = `rgb(${ink})`;
         ctx.beginPath();
         ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
