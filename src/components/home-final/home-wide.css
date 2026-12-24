@@ -468,3 +468,29 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .dark .bf.bf--home .band--light{--canvas:#08080A}
 .dark .bf.bf--home .band--paper,.dark .bf.bf--home .band--sand{background:#08080A}
 .dark .bf.bf--home .trust{background:#08080A}
+
+/* Light mode, same idea: one page colour all the way down. The Verify section
+   joins the page (its stream frame stays dark, like the hero product window),
+   and the paper and sand bands drop their own tints and dot grid. */
+html:not(.dark) .bf.bf--home{--paper:#FBFBFA;--sand:#FBFBFA;--ink-bg:#FBFBFA}
+html:not(.dark) .bf.bf--home .band--paper,html:not(.dark) .bf.bf--home .band--sand{background:#FBFBFA}
+html:not(.dark) .bf.bf--home .hero__wash,html:not(.dark) .bf.bf--home .close__in{background:none}
+html:not(.dark) .bf.bf--home .trust{background:#FBFBFA;color:#0F1012}
+html:not(.dark) .bf.bf--home .trust h2 b{color:#0F1012}
+html:not(.dark) .bf.bf--home .trust h2 span{color:#6B7079}
+html:not(.dark) .bf.bf--home .trust__h p{color:#4B5059}
+html:not(.dark) .bf.bf--home .trust .qlink{color:#0F1012}
+html:not(.dark) .bf.bf--home .trust .pbtn{background:#0F1012;color:#fff}
+html:not(.dark) .bf.bf--home .det__frame{box-shadow:0 0 0 1px rgba(15,16,18,.08),0 24px 60px -24px rgba(15,16,18,.35)}
+html:not(.dark) .bf.bf--home .tside__box{border-top-color:#E8E8E6}
+html:not(.dark) .bf.bf--home .tside__k,html:not(.dark) .bf.bf--home .tside__rec li em,html:not(.dark) .bf.bf--home .tside__ex{color:#6B7079}
+html:not(.dark) .bf.bf--home .tside__rec li,html:not(.dark) .bf.bf--home .tside__row{color:#2A2D33}
+html:not(.dark) .bf.bf--home .tside__row .bar{background:rgba(15,16,18,.06)}
+html:not(.dark) .bf.bf--home .trust i.b0{background:rgba(15,16,18,.14)}
+html:not(.dark) .bf.bf--home .trust i.b1{background:rgba(15,16,18,.3)}
+html:not(.dark) .bf.bf--home .trust i.b2{background:rgba(15,16,18,.55)}
+html:not(.dark) .bf.bf--home .tside__row .on{color:#12985E}
+html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3E1}
+/* With no colour change around Verify, its old band margin reads as a hole. */
+.bf.bf--home .trust{margin-top:24px}
+@media (max-width:760px){.bf.bf--home .trust{margin-top:16px}}
