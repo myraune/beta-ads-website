@@ -34,7 +34,7 @@ const Contact: React.FC = () => {
 
       {/* Hero */}
       <section className="relative overflow-clip">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-28">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-12 lg:pb-28">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="max-w-2xl">
               <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-4 block">Contact</span>
@@ -61,7 +61,7 @@ const Contact: React.FC = () => {
       </section>
 
       {/* Contact options */}
-      <section className="py-20 md:py-28">
+      <section className="pt-4 pb-20 md:py-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid lg:grid-cols-3 gap-8">
 
@@ -70,7 +70,7 @@ const Contact: React.FC = () => {
               href="https://calendar.app.google/coW5NLQJtLxfRer19"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative group col-span-1 lg:col-span-2 rounded-3xl p-10 md:p-14 border border-border hover:border-primary/30 transition-colors"
+              className="relative group col-span-1 lg:col-span-2 rounded-3xl p-7 md:p-14 border border-border hover:border-primary/30 transition-colors"
             >
                 {/* Beta stands on the top edge of the booking card, facing the copy. */}
                 <PeekingBeta pose="cool" placement="stand" side="right" inset={12} size={24} />

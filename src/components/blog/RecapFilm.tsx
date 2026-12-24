@@ -24,7 +24,7 @@ export const RecapFilm: React.FC<{ slug: string; label: string; className?: stri
 export const RecapFilmLink: React.FC<{ slug: string; className?: string }> = ({ slug, className = "mt-3" }) => (
   <Link
     to={`/films/${slug}`}
-    className={`inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors ${className}`}
+    className={`inline-flex items-center gap-1.5 py-2 -my-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors ${className}`}
   >
     Watch the film <ArrowRight className="w-3.5 h-3.5" aria-hidden />
   </Link>

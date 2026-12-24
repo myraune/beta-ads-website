@@ -146,7 +146,7 @@ const BlogLocaleHub: React.FC<{ hubSlug?: string }> = ({ hubSlug }) => {
                 <Link
                   key={m.code}
                   to={`/blog/${m.hubSlug}`}
-                  className="font-medium text-foreground/80 hover:text-primary transition-colors underline-offset-4 hover:underline"
+                  className="py-2 -my-1 font-medium text-foreground/80 hover:text-primary transition-colors underline-offset-4 hover:underline"
                   hrefLang={m.htmlLang}
                 >
                   {m.switchLabel}
@@ -154,7 +154,7 @@ const BlogLocaleHub: React.FC<{ hubSlug?: string }> = ({ hubSlug }) => {
               ))}
               <Link
                 to="/blog"
-                className="font-medium text-foreground/80 hover:text-primary transition-colors underline-offset-4 hover:underline"
+                className="py-2 -my-1 font-medium text-foreground/80 hover:text-primary transition-colors underline-offset-4 hover:underline"
                 hrefLang="en"
               >
                 English

@@ -142,11 +142,11 @@ const SeForskjellen: React.FC = () => {
       : "Illustrasjon av en pre-roll. Annonsen spilles før sendingen, og blokkeres ofte av adblock.";
   return (
     <div>
-      <div role="tablist" aria-label="Tre måter å nå gamere på" className="inline-flex flex-wrap gap-1 rounded-full border border-border p-1">
+      <div role="tablist" aria-label="Tre måter å nå gamere på" className="flex w-full sm:inline-flex sm:w-auto gap-1 rounded-[22px] sm:rounded-full border border-border p-1">
         {VEIER.map((v) => (
           <button
             key={v.id} type="button" role="tab" aria-selected={vei === v.id} aria-controls="vei-panel" onClick={() => setVei(v.id)}
-            className={`h-10 rounded-full px-4 md:px-5 text-[14px] font-semibold transition-colors ${vei === v.id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}
+            className={`flex-1 sm:flex-none min-h-10 py-1.5 leading-tight rounded-[18px] sm:rounded-full px-2 sm:px-4 md:px-5 text-[13px] sm:text-[14px] font-semibold transition-colors ${vei === v.id ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"}`}
           >
             {v.t}
           </button>

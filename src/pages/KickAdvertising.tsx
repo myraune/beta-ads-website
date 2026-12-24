@@ -483,7 +483,7 @@ const KickAdvertising: React.FC<{ lang?: KickLang }> = ({ lang = "en" }) => {
               <span className="text-xs text-muted-foreground block mb-3">{t.otherLanguages}</span>
               <nav className="flex flex-wrap gap-x-5 gap-y-2">
                 {KICK_LANGS.filter((l) => l !== lang).map((l) => (
-                  <Link key={l} to={KICK_ROUTES[l]} hrefLang={l} className="text-sm font-medium text-foreground hover:text-primary underline-offset-4 hover:underline">
+                  <Link key={l} to={KICK_ROUTES[l]} hrefLang={l} className="py-2 -my-1 text-sm font-medium text-foreground hover:text-primary underline-offset-4 hover:underline">
                     {KICK_LANG_NAMES[l]}
                   </Link>
                 ))}

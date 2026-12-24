@@ -478,7 +478,7 @@ const OffersView: React.FC<{
       ))}
     </div>
 
-    <p className="text-[9px] text-white/15 text-center mt-4">
+    <p className="text-[11px] text-white/40 text-center mt-4">
       Click an offer to preview how it looks on your stream
     </p>
   </div>
