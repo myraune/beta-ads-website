@@ -7,6 +7,7 @@ import "./home-final.css";
 import "./final-chrome.css";
 import "./home-overrides.css";
 import { KickMark, TikTokMark, TwitchMark, YouTubeMark } from "./marks";
+import { SantaHat } from "./xmas";
 
 /* Nav, footer and shared bits of the final-platform design. The homepage ("/")
    renders them inside its own .bf root; every other route gets them from
@@ -376,6 +377,7 @@ export const FinalNav: React.FC = () => {
         <Link to="/" className="nav__logo" aria-label="Beta Ads home" onClick={toTop}>
           <img className="for-light" src={LOGO_LIGHT} alt="Beta Ads" width={95} height={23} fetchPriority="high" />
           <img className="for-dark" src={LOGO_DARK} alt="Beta Ads" width={95} height={23} fetchPriority="high" />
+          <SantaHat />
         </Link>
         <nav className="nav__links" aria-label="Main">
           <PlatformMenu />

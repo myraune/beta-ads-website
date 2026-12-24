@@ -19,6 +19,7 @@ import { FormatsSection } from "./FormatsSection";
 import { ChapterNav } from "./ChapterNav";
 import "./enter.css";
 import { SiteIntro } from "./SiteIntro";
+import { HeroSnow } from "./xmas";
 import "./home-wide.css";
 
 /* Homepage "31 Final / Platform" (approved static design in
@@ -172,6 +173,7 @@ export const HomeFinal: React.FC = () => {
           <div className="hero__pin">
           <div className="hero__wash" aria-hidden="true" />
           <canvas className="hero__bg" ref={bgRef} aria-hidden="true" />
+          <HeroSnow />
           <div className="hero__copy">
             <h1>
               <b>{words(["The", "platform"], 0)}</b> <span>{words(["for", "livestream", "ads."], 2)}</span>
