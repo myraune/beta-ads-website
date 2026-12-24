@@ -113,7 +113,9 @@ export const HeroSnow: React.FC = () => {
    product window on the left. It sits behind the window, so the window hides
    everything below his chest; on load he rises from behind it, then waves,
    blinks and winks on a slow loop. Four light layers animated in CSS (body,
-   waving arm, each glowing eye) instead of one heavy animated image. */
+   waving arm, each glowing eye) instead of one heavy animated image.
+   Click him and the pixel Christmas show plays over the page (xmasShow.ts);
+   click again or press Escape to stop it. */
 export const HeroPeek: React.FC = () => {
   const on = useXmas();
   const ref = useRef<HTMLDivElement>(null);
@@ -133,14 +135,29 @@ export const HeroPeek: React.FC = () => {
     ]).then(() => { if (live) el.classList.add("ready"); });
     return () => { live = false; };
   }, [on]);
+  const stop = useRef<(() => void) | null>(null);
+  const gone = useRef(false);
+  useEffect(() => { gone.current = false; return () => { gone.current = true; stop.current?.(); }; }, []);
+  const busy = useRef(false);
+  const play = async () => {
+    if (stop.current) { stop.current(); return; }
+    if (busy.current) return;
+    busy.current = true;
+    try {
+      const { startXmasShow } = await import("./xmasShow");
+      if (!gone.current) stop.current = startXmasShow(() => { stop.current = null; });
+    } catch { /* the show is a bonus: if the chunk cannot load, nothing happens */ }
+    busy.current = false;
+  };
   if (!on) return null;
   const img = (n: string, c: string) => <img className={c} src={`/home/beta-santa-${n}.webp`} alt="" width={420} height={418} decoding="async" />;
   return (
-    <div className="xpeek" aria-hidden="true" ref={ref}>
+    <div className="xpeek" ref={ref}>
       {img("body", "xpeek__body")}
       {img("arm", "xpeek__arm")}
       {img("eye-l", "xpeek__eye xpeek__eye--l")}
       {img("eye-r", "xpeek__eye xpeek__eye--r")}
+      <button type="button" className="xpeek__hit" aria-label="Merry Christmas from Beta" onClick={play} />
     </div>
   );
 };
