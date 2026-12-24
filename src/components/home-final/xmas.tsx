@@ -111,5 +111,5 @@ export const HeroSnow: React.FC = () => {
 export const HeroPeek: React.FC = () => {
   const on = useXmas();
   if (!on) return null;
-  return <img className="xpeek" src="/home/beta-santa-peek.webp" alt="" aria-hidden="true" width={473} height={615} decoding="async" />;
+  return <img className="xpeek" src="/home/beta-santa-peek.webp" alt="" aria-hidden="true" width={473} height={608} decoding="async" />;
 };
