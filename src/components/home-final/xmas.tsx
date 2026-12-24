@@ -108,11 +108,20 @@ export const HeroSnow: React.FC = () => {
 };
 
 /* Beta, the mascot, in a santa hat peeking over the top edge of the hero
-   product window on the left, waving. It sits behind the window, so the
-   window itself hides everything below his chin; on load he rises from
-   behind it once. */
+   product window on the left. It sits behind the window, so the window hides
+   everything below his chest; on load he rises from behind it, then waves,
+   blinks and winks on a slow loop. Four light layers animated in CSS (body,
+   waving arm, each glowing eye) instead of one heavy animated image. */
 export const HeroPeek: React.FC = () => {
   const on = useXmas();
   if (!on) return null;
-  return <img className="xpeek" src="/home/beta-santa-peek.webp" alt="" aria-hidden="true" width={420} height={418} decoding="async" />;
+  const img = (n: string, c: string) => <img className={c} src={`/home/beta-santa-${n}.webp`} alt="" width={420} height={418} decoding="async" />;
+  return (
+    <div className="xpeek" aria-hidden="true">
+      {img("body", "xpeek__body")}
+      {img("arm", "xpeek__arm")}
+      {img("eye-l", "xpeek__eye xpeek__eye--l")}
+      {img("eye-r", "xpeek__eye xpeek__eye--r")}
+    </div>
+  );
 };

@@ -460,3 +460,11 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
   .bf .qlink,.bf .eng__t{position:relative}
   .bf .qlink:after,.bf .eng__t:after{content:"";position:absolute;inset:-11px -6px}
 }
+
+/* Dark mode: one continuous page background. Bands, the trust section and the
+   closing band all sit on the page colour, so there are no hard colour seams
+   between sections; cards keep their own raised surfaces. */
+.dark .bf.bf--home{--paper:#08080A;--sand:#08080A;--ink-bg:#08080A}
+.dark .bf.bf--home .band--light{--canvas:#08080A}
+.dark .bf.bf--home .band--paper,.dark .bf.bf--home .band--sand{background:#08080A}
+.dark .bf.bf--home .trust{background:#08080A}
