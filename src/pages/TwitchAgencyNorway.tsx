@@ -5,6 +5,8 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MascotBand } from "@/components/sections/MascotBand";
+import { SeoHero } from "@/components/sections/SeoHero";
+import { PanelFrame, DashboardPanel } from "@/components/home-final/product-panels";
 
 /**
  * English twin of /twitch-byra-norge, targeting "twitch agency norway" and
@@ -216,52 +218,16 @@ const TwitchAgencyNorway: React.FC = () => {
       }}
     >
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-foreground/[0.04] text-foreground backdrop-blur-sm mb-7">
-              Beta Agency AS · Registered in Norway · Org.nr 933 303 136
-            </span>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight">
-              Twitch agency
-              <br />
-              <span className="hl">
-                in Norway
-              </span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
-              We are a Norwegian Twitch agency that works inside the broadcast. An overlay in the
-              layout, a chat command in the title, and the streamer saying it in their own words.
-              Not a pre-roll most of the audience blocks.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/contact">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  Book a demo <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link to="/case-studies">
-                <Button
-                  size="lg"
-                  variant="ghost"
-                  className="text-foreground hover:bg-foreground/[0.06] rounded-full px-8 h-12 border border-border"
-                >
-                  See campaigns we have run
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-20 border border-border rounded-2xl overflow-hidden bg-border">
-            {heroStats.map((s) => (
-              <div key={s.label} className="bg-card backdrop-blur-sm px-6 py-5">
-                <div className="text-2xl font-bold text-foreground tracking-tight">{s.value}</div>
-                <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SeoHero
+        crumb="Twitch agency in Norway"
+        kicker="Beta Agency AS · Registered in Norway · Org.nr 933 303 136"
+        title="Twitch agency in Norway"
+        lead="We are a Norwegian Twitch agency that works inside the broadcast. An overlay in the layout, a chat command in the title, and the streamer saying it in their own words. Not a pre-roll most of the audience blocks."
+        primary={{ label: "Book a demo", to: "/contact" }}
+        secondary={{ label: "See campaigns we have run", to: "/case-studies" }}
+        visual={<PanelFrame><DashboardPanel /></PanelFrame>}
+        stats={heroStats}
+      />
 
       {/* ── What a Twitch agency does ── */}
       <section className="py-20 md:py-28 border-t border-border">

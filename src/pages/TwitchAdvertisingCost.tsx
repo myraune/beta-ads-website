@@ -5,6 +5,8 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MascotBand } from "@/components/sections/MascotBand";
+import { SeoHero } from "@/components/sections/SeoHero";
+import { PanelFrame, DeliveryPanel } from "@/components/home-final/product-panels";
 
 
 const stats = [
@@ -181,45 +183,16 @@ const TwitchAdvertisingCost: React.FC = () => {
       }}
     >
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden">
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-28">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-foreground/[0.04] text-foreground backdrop-blur-sm mb-7">
-              <img src="/lovable-uploads/platform-twitch.png" alt="Twitch" className="h-3.5 w-auto" />
-              Twitch Advertising Cost
-            </span>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight">
-              What Twitch advertising{" "}
-              <span className="hl">actually costs</span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-lg">
-              No platform publishes a rate card, not even Twitch. Here is how live-stream advertising is really priced in the Nordics, the five things that move the number, and how to get a real quote instead of a guess.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/contact">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  Get a quote <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link to="/case-studies">
-                <Button size="lg" variant="ghost" className="text-foreground hover:bg-foreground/[0.06] rounded-full px-8 h-12 border border-border">
-                  Case Studies
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-20 border border-border rounded-2xl overflow-hidden bg-border">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-card backdrop-blur-sm px-6 py-5">
-                <div className="text-2xl font-bold text-foreground tracking-tight">{s.value}</div>
-                <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SeoHero
+        crumb="Twitch advertising cost"
+        kicker="Twitch advertising cost"
+        title="What Twitch advertising actually costs"
+        lead="No platform publishes a rate card, not even Twitch. Here is how live-stream advertising is really priced in the Nordics, the five things that move the number, and how to get a real quote instead of a guess."
+        primary={{ label: "Get a quote", to: "/contact" }}
+        secondary={{ label: "Case studies", to: "/case-studies" }}
+        visual={<PanelFrame><DeliveryPanel /></PanelFrame>}
+        stats={stats}
+      />
 
       {/* ── The honest opening (two-column, full width) ── */}
       <section className="py-20 md:py-28 border-t border-border">

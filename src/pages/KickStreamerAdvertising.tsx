@@ -6,6 +6,9 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { Button } from "@/components/ui/button";
 import "@/components/home-final/home-final.css";
 import { PanelFrame, ExplorerPanel } from "@/components/home-final/product-panels";
+import { SeoHero } from "@/components/sections/SeoHero";
+import { BuildPanel } from "@/components/home-final/panels";
+const HOME: Record<string, string> = { en: "Home", no: "Hjem", sv: "Hem", da: "Forside", fi: "Etusivu" };
 
 /**
  * Beta Ads on Kick: the creator route. Where /kick-advertising sells Kick's
@@ -435,40 +438,17 @@ const KickStreamerAdvertising: React.FC<{ lang?: Lang }> = ({ lang = "en" }) => 
       cta={{ heading: t.cta.heading, subtext: t.cta.subtext, primaryLabel: t.cta.primary, primaryHref: "/demo", secondaryLabel: t.cta.secondary, secondaryHref: "/pricing" }}
     >
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24">
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-foreground/[0.04] text-foreground backdrop-blur-sm mb-7">{t.badge}</span>
-              <h1 className="text-5xl md:text-6xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight">
-                {t.h1Accent}
-                <br />
-                <span className="hl">{t.h1Rest}</span>
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-lg">{t.sub}</p>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  <Link to="/demo">{t.primary} <ArrowRight className="ml-2 w-4 h-4" /></Link>
-                </Button>
-                <Button asChild size="lg" variant="ghost" className="text-foreground hover:bg-foreground/[0.06] rounded-full px-8 h-12 border border-border">
-                  <Link to={kickPage}>{t.secondary}</Link>
-                </Button>
-              </div>
-            </div>
-            <figure className="m-0 lg:justify-self-end w-full max-w-xl">
-              <img src={HERO_IMG} alt="Beta, the Beta Ads mascot, live on air at a streaming desk" width={1200} height={685} className="w-full h-auto rounded-2xl ring-1 ring-border" loading="eager" />
-            </figure>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-20 border border-border rounded-2xl overflow-hidden bg-border">
-            {t.stats.map((s) => (
-              <div key={s.label} className="bg-card backdrop-blur-sm px-6 py-5">
-                <div className="text-2xl font-bold text-foreground tracking-tight tabular-nums">{s.value}</div>
-                <div className="text-xs text-muted-foreground mt-0.5 leading-snug">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SeoHero
+        homeLabel={HOME[lang]}
+        crumb={t.badge}
+        kicker={t.badge}
+        title={<>{t.h1Accent} {t.h1Rest}</>}
+        lead={t.sub}
+        primary={{ label: t.primary, to: "/demo" }}
+        secondary={{ label: t.secondary, to: kickPage }}
+        visual={<PanelFrame><BuildPanel reveal={false} /></PanelFrame>}
+        stats={t.stats}
+      />
 
       {/* Formats + real overlay clips */}
       <section className="border-t border-border py-20 md:py-28">

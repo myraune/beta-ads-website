@@ -5,6 +5,8 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MascotBand } from "@/components/sections/MascotBand";
+import { SeoHero } from "@/components/sections/SeoHero";
+import { PanelFrame, DashboardPanel } from "@/components/home-final/product-panels";
 
 /**
  * "Twitch-byrå i Norge" — the page that answers the query in its own words.
@@ -261,52 +263,17 @@ const TwitchByraNorge: React.FC = () => {
       }}
     >
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-foreground/[0.04] text-foreground backdrop-blur-sm mb-7">
-              Beta Agency AS · org.nr 933 303 136
-            </span>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight">
-              Twitch-byrå
-              <br />
-              <span className="hl">
-                i Norge
-              </span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-2xl">
-              Vi er et norsk Twitch-byrå som jobber inne i selve sendingen. Overlay i layouten,
-              chat-kommando i tittelen, og streameren som sier det med sine egne ord. Ikke en
-              pre-roll de fleste blokkerer bort.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/contact">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  Book en demo <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link to="/case-studies">
-                <Button
-                  size="lg"
-                  variant="ghost"
-                  className="text-foreground hover:bg-foreground/[0.06] rounded-full px-8 h-12 border border-border"
-                >
-                  Se kampanjer vi har kjørt
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-20 border border-border rounded-2xl overflow-hidden bg-border">
-            {heroStats.map((s) => (
-              <div key={s.label} className="bg-card backdrop-blur-sm px-6 py-5">
-                <div className="text-2xl font-bold text-foreground tracking-tight">{s.value}</div>
-                <div className="text-xs text-muted-foreground mt-0.5">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SeoHero
+        homeLabel="Hjem"
+        crumb="Twitch-byrå i Norge"
+        kicker="Beta Agency AS · org.nr 933 303 136"
+        title="Twitch-byrå i Norge"
+        lead="Vi er et norsk Twitch-byrå som jobber inne i selve sendingen. Overlay i layouten, chat-kommando i tittelen, og streameren som sier det med sine egne ord. Ikke en pre-roll de fleste blokkerer bort."
+        primary={{ label: "Book en demo", to: "/contact" }}
+        secondary={{ label: "Se kampanjer vi har kjørt", to: "/case-studies" }}
+        visual={<PanelFrame><DashboardPanel /></PanelFrame>}
+        stats={heroStats}
+      />
 
       {/* ── Hva et Twitch-byrå gjør ── */}
       <section className="py-20 md:py-28 border-t border-border">

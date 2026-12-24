@@ -26,6 +26,9 @@ import {
   MARKET_SHARE,
   type KickLang,
 } from "@/data/kickAds";
+import { SeoHero } from "@/components/sections/SeoHero";
+import { PanelFrame, ExplorerPanel } from "@/components/home-final/product-panels";
+const HOME: Record<string, string> = { en: "Home", no: "Hjem", sv: "Hem", da: "Forside", fi: "Etusivu" };
 
 /**
  * Kick advertising, one component for five languages.
@@ -145,53 +148,17 @@ const KickAdvertising: React.FC<{ lang?: KickLang }> = ({ lang = "en" }) => {
       }}
     >
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24">
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-foreground/[0.04] text-foreground backdrop-blur-sm mb-7">
-                <img src={KICK_LOGO} alt="" className="h-3.5 w-auto" width={3840} height={2160} />
-                {t.hero.badge}
-              </span>
-              <h1 className="text-5xl md:text-6xl font-bold text-foreground leading-[1.05] mb-6 tracking-tight">
-                {t.hero.h1Accent}
-                <br />
-                <span className="hl">{t.hero.h1Rest}</span>
-              </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-lg">{t.hero.sub}</p>
-              <div className="flex flex-wrap gap-3">
-                <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  <Link to="/demo">
-                    {t.hero.primary} <ArrowRight className="ml-2 w-4 h-4" />
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="ghost" className="text-foreground hover:bg-foreground/[0.06] rounded-full px-8 h-12 border border-border">
-                  <Link to="/kick-advertising-cost">{t.hero.secondary}</Link>
-                </Button>
-              </div>
-            </div>
-            <figure className="m-0 lg:justify-self-end w-full max-w-xl">
-              <img
-                src={MASCOT}
-                alt="Beta, the Beta Ads mascot, streaming in front of two green Kick monitors"
-                width={1200}
-                height={685}
-                className="w-full h-auto rounded-2xl ring-1 ring-border"
-                loading="eager"
-              />
-            </figure>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-20 border border-border rounded-2xl overflow-hidden bg-border">
-            {t.hero.stats.map((s) => (
-              <div key={s.label} className="bg-card backdrop-blur-sm px-6 py-5">
-                <div className="text-2xl font-bold text-foreground tracking-tight tabular-nums">{s.value}</div>
-                <div className="text-xs text-muted-foreground mt-0.5 leading-snug">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SeoHero
+        homeLabel={HOME[lang]}
+        crumb={t.hero.badge}
+        kicker={t.hero.badge}
+        title={<>{t.hero.h1Accent} {t.hero.h1Rest}</>}
+        lead={t.hero.sub}
+        primary={{ label: t.hero.primary, to: "/demo" }}
+        secondary={{ label: t.hero.secondary, to: "/kick-advertising-cost" }}
+        visual={<PanelFrame><ExplorerPanel /></PanelFrame>}
+        stats={t.hero.stats}
+      />
 
       {/* Kick in numbers: one dense overview, six charts */}
       <section className="border-t border-border py-20 md:py-28">

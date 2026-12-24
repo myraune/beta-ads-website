@@ -5,6 +5,8 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MascotBand } from "@/components/sections/MascotBand";
+import { SeoHero } from "@/components/sections/SeoHero";
+import { PanelFrame, ExplorerPanel } from "@/components/home-final/product-panels";
 
 
 // Scope is stated on every label on purpose. "105M monthly Twitch viewers" is a
@@ -87,43 +89,16 @@ const NordicLivestreamAdvertising: React.FC = () => {
       }}
     >
       {/* ── Hero ── */}
-      <section className="relative overflow-hidden">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full bg-foreground/[0.04] text-foreground backdrop-blur-sm mb-7">
-              Field guide, 2026
-            </span>
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.04] mb-6 tracking-tight">
-              The Nordic audience nobody
-              <br />
-              <span className="hl">else can reach.</span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-10 max-w-xl">
-              Young, engaged, ad-block-proof, and watching millions of hours of Nordic streaming a year. Here is who the global Twitch audience is, what the Nordic slice of it looks like, and what a native campaign actually delivers.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/contact">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 h-12">
-                  Book a demo <ArrowRight className="ml-2 w-4 h-4" />
-                </Button>
-              </Link>
-              <Link to="/twitch-advertising-cost">
-                <Button size="lg" variant="ghost" className="text-foreground hover:bg-foreground/[0.06] rounded-full px-8 h-12 border border-border">
-                  What it costs
-                </Button>
-              </Link>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px mt-16 border border-border rounded-2xl overflow-hidden bg-border">
-            {heroStats.map((s) => (
-              <div key={s.label} className="bg-card backdrop-blur-sm px-6 py-6">
-                <div className="text-3xl font-bold text-foreground tracking-tight">{s.value}</div>
-                <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SeoHero
+        crumb="Nordic livestream advertising"
+        kicker="Field guide, 2026"
+        title="The Nordic audience nobody else can reach."
+        lead="Young, engaged, ad-block-proof, and watching millions of hours of Nordic streaming a year. Here is who the global Twitch audience is, what the Nordic slice of it looks like, and what a native campaign actually delivers."
+        primary={{ label: "Book a demo", to: "/contact" }}
+        secondary={{ label: "What it costs", to: "/twitch-advertising-cost" }}
+        visual={<PanelFrame><ExplorerPanel /></PanelFrame>}
+        stats={heroStats}
+      />
 
       {/* ── The audience ── */}
       <section className="py-20 md:py-28 border-t border-border">
