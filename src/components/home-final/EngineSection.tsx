@@ -82,7 +82,7 @@ export const EngineSection: React.FC = () => {
       <header className="wide-h">
         <h2><b>Creative in, report out.</b> <span>Four steps, one login.</span></h2>
         <div>
-          <p>Find the streamers, launch the overlay and read the report. One login for Twitch, YouTube and Kick.</p>
+          <p>Send one creative and pick the streamers. We run it on every stream, check each play on screen and send the report when it ends.</p>
           <div className="qlinks">
             <A className="pbtn" href="/campaign-builder">See it in the platform <Arrow /></A>
             <A className="qlink" href="/streamer-explorer">Streamer Explorer <Arrow /></A>

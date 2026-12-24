@@ -503,3 +503,16 @@ html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3
   .bf .prod__pane:not([hidden]){animation:paneIn .45s ease both}
   @keyframes paneIn{from{opacity:0}}
 }
+
+/* Phones: the four steps as one tight numbered list (number beside the title,
+   a rule between steps) instead of a sparse 2 x 2 grid. */
+@media (max-width:760px){
+  .bf .eng__steps{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .bf .eng__step{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+  .bf .eng__dot{grid-row:1/3;margin-top:1px}
+  .bf .eng__t{margin-top:0;font-size:17px}
+  .bf .eng__t svg{opacity:1;transform:none}
+  .bf .eng__step>span{grid-column:2;margin-top:4px;max-width:none;font-size:15px}
+  .bf .eng__mid{margin-top:0}
+  .bf.bf--home .eng__grid{margin-top:36px;row-gap:0}
+}
