@@ -187,7 +187,7 @@
 /* Beta peeking over the product window (HeroPeek). The window edge cuts the
    picture at 86% of its height (upper chest), so --pw sets how much shows. */
 .bf .hp-stage .hp{z-index:1}
-.bf .xpeek{--pw:200px;position:absolute;z-index:0;top:calc(var(--pw) * -0.858);left:calc(var(--gut, 24px) + 19% - var(--pw) * .548);width:var(--pw);height:auto;pointer-events:none;user-select:none}
+.bf .xpeek{--pw:200px;position:absolute;z-index:0;top:calc(var(--pw) * -0.858);left:calc(var(--gut, 24px) + 7% - var(--pw) * .548);width:var(--pw);height:auto;pointer-events:none;user-select:none}
 html.dark .bf .xpeek,.bf .dui .xpeek{filter:drop-shadow(0 -6px 24px rgba(232,57,74,.18))}
 @media (prefers-reduced-motion:no-preference){
   /* Hidden until the product window has faded in (enter.css: .15s + .9s),
