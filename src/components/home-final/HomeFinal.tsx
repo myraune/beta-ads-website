@@ -19,7 +19,7 @@ import { FormatsSection } from "./FormatsSection";
 import { ChapterNav } from "./ChapterNav";
 import "./enter.css";
 import { SiteIntro } from "./SiteIntro";
-import { HeroSnow } from "./xmas";
+import { HeroPeek, HeroSnow } from "./xmas";
 import "./home-wide.css";
 
 /* Homepage "31 Final / Platform" (approved static design in
@@ -189,6 +189,7 @@ export const HomeFinal: React.FC = () => {
 
           <div className="hp-stage" id="product" ref={stageRef}>
             <div className="hp-light" aria-hidden="true" />
+            <HeroPeek />
             <div
               className="hp dui"
               role="img"

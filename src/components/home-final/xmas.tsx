@@ -103,3 +103,13 @@ export const HeroSnow: React.FC = () => {
 
   return on ? <canvas className="xsnow" ref={ref} aria-hidden="true" /> : null;
 };
+
+/* Beta, the mascot, in a santa hat peeking over the top edge of the hero
+   product window on the left, waving. It sits behind the window, so the
+   window itself hides everything below his chin; on load he rises from
+   behind it once. */
+export const HeroPeek: React.FC = () => {
+  const on = useXmas();
+  if (!on) return null;
+  return <img className="xpeek" src="/home/beta-santa-peek.webp" alt="" aria-hidden="true" width={439} height={476} decoding="async" />;
+};

@@ -178,8 +178,19 @@
    in in-app browsers (LinkedIn on iPhone) the blur does not run at all. */
 .bf .nav{background:var(--canvas);-webkit-backdrop-filter:none;backdrop-filter:none}
 
-/* Christmas easter egg (xmas.tsx): hat on the tall petal of the logo mark,
+/* Christmas easter egg (xmas.tsx): hat sits on the tip of the tall petal,
+   brim tilted along the petal's sloping top so it reads as worn, not pasted;
    snow behind the hero copy and product window. */
 .bf .nav__logo{position:relative}
-.bf .xhat{position:absolute;left:-5px;top:-9px;width:15px;height:auto;transform:rotate(-14deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.bf .xhat{position:absolute;left:-2.5px;top:-8px;width:12px;height:auto;transform:rotate(24deg);transform-origin:42% 85%;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .bf .xsnow{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+/* Beta peeking over the product window (HeroPeek). The window edge cuts the
+   picture at 90% of its height (his chin), so --pw sets how much shows. */
+.bf .hp-stage .hp{z-index:1}
+.bf .xpeek{--pw:132px;position:absolute;z-index:0;top:calc(var(--pw) * -0.97);left:calc(var(--gut, 24px) + 19% - var(--pw) * .61);width:var(--pw);height:auto;pointer-events:none;user-select:none}
+html.dark .bf .xpeek,.bf .dui .xpeek{filter:drop-shadow(0 -6px 24px rgba(232,57,74,.18))}
+@media (prefers-reduced-motion:no-preference){
+  .bf .xpeek{animation:xpeek .7s cubic-bezier(.2,.8,.25,1.15) 1.2s backwards}
+  @keyframes xpeek{from{transform:translateY(100%)}}
+}
+@media (max-width:760px){.bf .xpeek{--pw:84px;left:calc(16px + 3%)}}
