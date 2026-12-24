@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { A, Arrow } from "./FinalChrome";
 import { Chapter } from "./Chapter";
 import { BuildPanel, LivePanel, ReportPanel } from "./panels";
@@ -35,6 +35,40 @@ export const ShowSection: React.FC = () => {
     return () => { io.disconnect(); window.clearInterval(timer); };
   }, []);
 
+  // The three panels and the open tab texts differ in height. Reserve the
+  // tallest of each, so switching tabs never moves the rest of the page. The
+  // hidden panes are shown, measured and hidden again inside one task, so the
+  // browser never paints them and their scenes do not start.
+  const stage = useRef<HTMLDivElement>(null);
+  const tabs = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const st = stage.current, tb = tabs.current;
+    if (!st || !tb) return;
+    const measure = () => {
+      st.style.minHeight = tb.style.minHeight = "";
+      let ph = 0, th = 0;
+      for (const el of Array.from(st.children) as HTMLElement[]) {
+        const was = el.hidden; el.hidden = false; ph = Math.max(ph, el.offsetHeight); el.hidden = was;
+      }
+      const items = Array.from(tb.children) as HTMLElement[];
+      const open = items.map((el) => el.classList.contains("on"));
+      items.forEach((el, k) => {
+        items.forEach((o, j) => o.classList.toggle("on", j === k));
+        th = Math.max(th, tb.offsetHeight);
+      });
+      items.forEach((el, k) => el.classList.toggle("on", open[k]));
+      st.style.minHeight = `${ph}px`;
+      tb.style.minHeight = `${th}px`;
+    };
+    measure();
+    let w = st.offsetWidth;
+    const ro = new ResizeObserver(() => { if (st.offsetWidth !== w) { w = st.offsetWidth; measure(); } });
+    ro.observe(st);
+    window.addEventListener("load", measure);
+    document.fonts?.ready.then(measure);
+    return () => { ro.disconnect(); window.removeEventListener("load", measure); };
+  }, []);
+
   const pick = (i: number) => {
     picked.current = true;
     ref.current?.classList.remove("ticking");
@@ -54,7 +88,7 @@ export const ShowSection: React.FC = () => {
         </div>
       </header>
       <div className="prod__grid">
-        <div className="prod__tabs" role="tablist" aria-label="Product">
+        <div className="prod__tabs" role="tablist" aria-label="Product" ref={tabs}>
           {TABS.map((t, i) => (
             <div className={`prod__tab${i === on ? " on" : ""}`} key={t.id}>
               <button type="button" role="tab" id={`tab-${t.id}`} aria-selected={i === on} aria-controls={t.id} onClick={() => pick(i)}>
@@ -70,7 +104,7 @@ export const ShowSection: React.FC = () => {
             </div>
           ))}
         </div>
-        <div className="prod__stage">
+        <div className="prod__stage" ref={stage}>
           <div className="prod__pane" id="build" role="tabpanel" aria-labelledby="tab-build" hidden={on !== 0}><BuildPanel lazyMedia reveal={false} /></div>
           <div className="prod__pane" id="live" role="tabpanel" aria-labelledby="tab-live" hidden={on !== 1}><LivePanel lazyMedia reveal={false} /></div>
           <div className="prod__pane" id="report" role="tabpanel" aria-labelledby="tab-report" hidden={on !== 2}><ReportPanel reveal={false} /></div>

@@ -494,3 +494,12 @@ html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3
 /* With no colour change around Verify, its old band margin reads as a hole. */
 .bf.bf--home .trust{margin-top:24px}
 @media (max-width:760px){.bf.bf--home .trust{margin-top:16px}}
+
+/* Report tabs: the stage keeps the tallest panel's height (ShowSection.tsx),
+   the smaller panels sit centred in it, and the new panel fades in in place. */
+.bf .prod__stage{display:flex;flex-direction:column;justify-content:center}
+.bf .prod__tabs{align-self:start}
+@media (prefers-reduced-motion:no-preference){
+  .bf .prod__pane:not([hidden]){animation:paneIn .45s ease both}
+  @keyframes paneIn{from{opacity:0}}
+}
