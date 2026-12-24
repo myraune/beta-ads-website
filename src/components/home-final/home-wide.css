@@ -56,8 +56,11 @@ html:not(.dark) .bf.bf--home{color-scheme:light;--canvas:#FBFBFA; --surface:#FFF
 .bf .wide-h .qlinks{display:flex;gap:20px;flex-wrap:wrap}
 
 /* ---------- Full width: nav, hero window, logos ---------- */
+/* nav and footer sit on the same --gut edge as the page at every width */
+.bf.bf--home .nav__in{max-width:none;padding:0 var(--gut)}
+.bf.bf--home .foot{max-width:none;padding-left:var(--gut);padding-right:var(--gut)}
+.bf.bf--home .foot__top,.bf.bf--home .foot__bot{padding-left:0;padding-right:0}
 @media (min-width:1101px){
-  .bf.bf--home .nav__in{max-width:none;padding:0 var(--gut)}
   .bf.bf--home .hp-stage{max-width:none;padding:0 var(--gut)}
   .bf.bf--home .logos{max-width:none;padding:56px var(--gut) 0}
   .bf.bf--home .lg{padding:0}
@@ -517,16 +520,19 @@ html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3
   .bf.bf--home .eng__grid{margin-top:36px;row-gap:0}
 }
 
-/* Phones: one even rhythm between sections. Every section owns the same top
+/* One even rhythm between sections (140 / 104 / 64 px). Every section owns the same top
    gap (--sg) and no bottom padding, so the space between two sections is the
    same everywhere instead of 70 to 230 px depending on which paddings stack. */
+.bf.bf--home{--sg:140px}
+.bf.bf--home .band{padding-top:0}
+.bf.bf--home #how,.bf.bf--home #formats,.bf.bf--home #network,.bf.bf--home #tour,.bf.bf--home #samsung{padding-top:var(--sg);padding-bottom:0;margin-top:0}
+.bf.bf--home #verification{margin-top:0}
+.bf.bf--home #verification .trust__in{padding-top:var(--sg);padding-bottom:0}
+.bf.bf--home .trio{padding-top:var(--sg);padding-bottom:0}
+@media (max-width:1100px){.bf.bf--home{--sg:104px}.bf.bf--home .trio{padding-bottom:64px}}
 @media (max-width:760px){
   .bf.bf--home{--sg:64px}
-  .bf.bf--home .band{padding-top:0}
-  .bf.bf--home #how,.bf.bf--home #formats,.bf.bf--home #network,.bf.bf--home #tour,.bf.bf--home #samsung{padding-top:var(--sg);padding-bottom:0;margin-top:0}
-  .bf.bf--home #verification{margin-top:0}
-  .bf.bf--home #verification .trust__in{padding-top:var(--sg);padding-bottom:0}
-  .bf.bf--home .trio{padding-top:var(--sg);padding-bottom:0}
+  .bf.bf--home .trio{padding-bottom:0}
   .bf.bf--home .trio>.sec,.bf.bf--home .trio>.faq,.bf.bf--home .trio>.close{margin:0;padding-top:0;padding-bottom:0}
   .bf.bf--home .trio .faq h2{padding-top:var(--sg)}
   .bf.bf--home .trio .faq__list{padding-bottom:0}
@@ -544,4 +550,10 @@ html:not(.dark) .bf.bf--home .trust.armed.play .tside__rec li i{background:#E3E3
   .bf.bf--home .prod__pane>.panel--build{grid-template-rows:auto 1fr}
   .bf.bf--home .prod__pane>.panel--build .b-main{display:flex;flex-direction:column}
   .bf.bf--home .prod__pane>.panel--build .preview{flex:1 0 auto;aspect-ratio:auto;min-height:165px}
+}
+/* Closing card on wide screens: the email link keeps the button's left edge
+   when it wraps under it (no pill padding on a plain text link). */
+@media (min-width:761px){
+  .bf.bf--home .trio .hero__cta{gap:8px 20px}
+  .bf.bf--home .trio .hero__cta .tlink{padding-left:0;padding-right:0}
 }
