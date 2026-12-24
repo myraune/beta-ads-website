@@ -96,14 +96,12 @@
             return;
           }
           if (/[?&]enter=1/.test(q) || (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-            // Held (first frame of every piece) until React has mounted, so the
-            // bundle's start-up work can't freeze it halfway. HomeFinal releases it.
-            // If the app is slow, play over the prerendered page after 1.5 s anyway.
-            h.classList.add('ba-enter', 'ba-hold');
-            window.__beHold = setTimeout(function () {
-              h.classList.remove('ba-hold');
-              window.__beT0 = performance.now();
-            }, 1500);
+            // Starts at first paint, in CSS only, so the product window fades in
+            // while the bundle loads instead of waiting for it. React replaces
+            // the prerendered hero when it mounts; HomeFinal gives the new
+            // elements the time already played (--he-off), so nothing restarts.
+            h.classList.add('ba-enter');
+            window.__beT0 = performance.now();
           }
         } catch (e) {}
       })();

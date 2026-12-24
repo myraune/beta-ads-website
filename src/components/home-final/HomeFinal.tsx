@@ -85,19 +85,12 @@ export const HomeFinal: React.FC = () => {
   // so coming back to "/" inside the site gets the normal page transition.
   // (A timer, not an unmount cleanup: StrictMode remounts in development.)
   useLayoutEffect(() => {
-    const w = window as Window & { __beT0?: number; __beHold?: number };
+    const w = window as Window & { __beT0?: number };
     const h = document.documentElement;
     if (!h.classList.contains("ba-enter")) return;
-    let off = 0;
-    if (h.classList.contains("ba-hold")) {
-      // Normal case: start now, from the first frame.
-      window.clearTimeout(w.__beHold);
-      h.classList.remove("ba-hold");
-    } else if (h.dataset.pre && w.__beT0 != null) {
-      // The 1.5 s fallback already started it on the prerendered page.
-      off = Math.round(performance.now() - w.__beT0);
-      h.style.setProperty("--he-off", `${off}ms`);
-    }
+    // Continue the entrance where the prerendered page already got to.
+    const off = h.dataset.pre && w.__beT0 != null ? Math.round(performance.now() - w.__beT0) : 0;
+    if (off) h.style.setProperty("--he-off", `${off}ms`);
     window.setTimeout(() => { h.classList.remove("ba-enter"); h.style.removeProperty("--he-off"); }, Math.max(0, 2000 - off));
   }, []);
 

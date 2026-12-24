@@ -10,6 +10,4 @@
 html.ba-enter .bf .hp-stage .hp{animation:heFade .9s calc(.15s - var(--he-off, 0ms)) ease-out backwards}
 /* The soft top light belongs to the window: it fades in with it, never alone. */
 html.ba-enter .bf .hp-light{animation:heFade .9s calc(.15s - var(--he-off, 0ms)) ease-out backwards}
-/* Held on the first frame until React mounts (index.html, HomeFinal). */
-html.ba-hold .bf .hp-stage .hp,
-html.ba-hold .bf .hp-light{animation-play-state:paused}
+

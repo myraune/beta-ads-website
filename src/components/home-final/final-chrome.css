@@ -187,23 +187,22 @@
 /* Beta peeking over the product window (HeroPeek). The window edge cuts the
    picture at 86% of its height (upper chest), so --pw sets how much shows. */
 .bf .hp-stage .hp{z-index:1}
-.bf .xpeek{--pw:200px;position:absolute;z-index:0;top:calc(var(--pw) * -0.858);left:calc(var(--gut, 24px) + 12% - var(--pw) * .548);width:var(--pw);aspect-ratio:420/418;pointer-events:none;user-select:none}
+.bf .xpeek{--pw:200px;position:absolute;z-index:0;top:calc(var(--pw) * -0.858);left:calc(var(--gut, 24px) + 12% - var(--pw) * .548);width:var(--pw);aspect-ratio:420/418;pointer-events:none;user-select:none;opacity:0}
+.bf .xpeek.ready{opacity:1}
 .bf .xpeek img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .bf .xpeek__arm{transform-origin:26.7% 78.2%}
 .bf .xpeek__eye--l{transform-origin:41.4% 47.4%}
 .bf .xpeek__eye--r{transform-origin:60.8% 47.4%}
 html.dark .bf .xpeek,.bf .dui .xpeek{filter:drop-shadow(0 -6px 24px rgba(232,57,74,.18))}
 @media (prefers-reduced-motion:no-preference){
-  /* Fades in with the product window (enter.css: .15s, .9s) while rising
-     from behind its edge, so he never shows through it on his own. Paused
-     with the window while the page is held. */
-  .bf .xpeek{animation:xpeek .9s cubic-bezier(.2,.8,.25,1) calc(.15s - var(--he-off, 0ms)) backwards}
-  html.ba-hold .bf .xpeek{animation-play-state:paused}
+  /* Rises from behind the window edge once his images are in and the window
+     itself has finished coming in (HeroPeek adds .ready), never before it. */
+  .bf .xpeek.ready{animation:xpeek .6s cubic-bezier(.2,.8,.25,1) backwards}
   @keyframes xpeek{from{opacity:0;transform:translateY(45%)}}
   /* After the rise: wave (3 swings, ~2 s), blink, then a wink, every 8 s. */
-  .bf .xpeek__arm{animation:xwave 8s ease-in-out 1.1s infinite}
-  .bf .xpeek__eye--l{animation:xblink 8s ease-in-out 1.1s infinite}
-  .bf .xpeek__eye--r{animation:xwink 8s ease-in-out 1.1s infinite}
+  .bf .xpeek.ready .xpeek__arm{animation:xwave 8s ease-in-out .7s infinite}
+  .bf .xpeek.ready .xpeek__eye--l{animation:xblink 8s ease-in-out .7s infinite}
+  .bf .xpeek.ready .xpeek__eye--r{animation:xwink 8s ease-in-out .7s infinite}
   @keyframes xwave{0%,30%,100%{transform:none}4%{transform:rotate(-13deg)}9%{transform:rotate(12deg)}14%{transform:rotate(-13deg)}19%{transform:rotate(12deg)}25%{transform:rotate(-6deg)}}
   @keyframes xblink{0%,40%,42%,100%{transform:none}41%{transform:scaleY(.08)}}
   @keyframes xwink{0%,40%,42%,54%,58%,100%{transform:none}41%,55.5%,56.5%{transform:scaleY(.08)}}

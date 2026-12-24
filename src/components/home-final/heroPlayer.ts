@@ -89,6 +89,7 @@ export function startHeroPlayer(
     frame.style.top = (g.oy - pad) / dpr + "px";
     frame.style.width = (g.ow + pad * 2) / dpr + "px";
     frame.style.height = Math.min(g.oh + pad * 2, H - g.oy + pad - 8 * dpr) / dpr + "px";
+    if (!(window as Window & { __BA_PRERENDER__?: boolean }).__BA_PRERENDER__) frame.classList.add("placed");
     draw();
   };
 

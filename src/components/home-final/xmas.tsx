@@ -10,6 +10,8 @@ const isSeason = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 
 export function useXmas(): boolean {
   const [on, setOn] = useState(false);
   useEffect(() => {
+    // Never in the prerendered HTML: the capture would bake December in.
+    if ((window as Window & { __BA_PRERENDER__?: boolean }).__BA_PRERENDER__) return;
     setOn(isSeason() || new URLSearchParams(window.location.search).has("snow"));
   }, []);
   return on;
@@ -114,10 +116,27 @@ export const HeroSnow: React.FC = () => {
    waving arm, each glowing eye) instead of one heavy animated image. */
 export const HeroPeek: React.FC = () => {
   const on = useXmas();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!on || !el) return;
+    let live = true;
+    const imgs = Array.from(el.querySelectorAll("img"));
+    const win = document.querySelector(".hp-stage .hp");
+    // The hero stream frame too: he comes after the window has its picture.
+    const poster = new Image();
+    poster.src = "/home/samsung-s25-stream-loop-1280.avif";
+    Promise.all([
+      poster.decode().catch(() => undefined),
+      ...imgs.map((i) => i.decode().catch(() => undefined)),
+      ...(win ? win.getAnimations().map((a) => a.finished.catch(() => undefined)) : []),
+    ]).then(() => { if (live) el.classList.add("ready"); });
+    return () => { live = false; };
+  }, [on]);
   if (!on) return null;
   const img = (n: string, c: string) => <img className={c} src={`/home/beta-santa-${n}.webp`} alt="" width={420} height={418} decoding="async" />;
   return (
-    <div className="xpeek" aria-hidden="true">
+    <div className="xpeek" aria-hidden="true" ref={ref}>
       {img("body", "xpeek__body")}
       {img("arm", "xpeek__arm")}
       {img("eye-l", "xpeek__eye xpeek__eye--l")}

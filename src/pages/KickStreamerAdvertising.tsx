@@ -72,7 +72,7 @@ const COPY = {
     primary: "Book a demo",
     secondary: "Kick's own formats",
     stats: [
-      { value: "4,179", label: "streamers who have run campaigns through the software (auto-accept)" },
+      { value: "4,179", label: "streamers who have run campaigns through the software" },
       { value: "800,185", label: "completed views across two Samsung campaigns" },
       { value: "5-20%", label: "of concurrent viewers typically answer a sponsored poll" },
       { value: "20.0%", label: "Kick's share of Kick + Twitch hours in Northern Europe (Kick, Q2 2026)" },
@@ -136,7 +136,7 @@ const COPY = {
     primary: "Book en demo",
     secondary: "Kicks egne formater",
     stats: [
-      { value: "4 179", label: "streamere som har kjørt kampanjer gjennom softwaren (auto-accept)" },
+      { value: "4 179", label: "streamere som har kjørt kampanjer gjennom softwaren" },
       { value: "800 185", label: "fullførte live-visninger over to Samsung-kampanjer" },
       { value: "5-20 %", label: "av seerne som ser på, svarer vanligvis på en sponset avstemning" },
       { value: "20,0 %", label: "Kicks andel av Kick + Twitch-timer i Nord-Europa (Kick, Q2 2026)" },
@@ -200,7 +200,7 @@ const COPY = {
     primary: "Boka en demo",
     secondary: "Kicks egna format",
     stats: [
-      { value: "4 179", label: "streamers som har kört kampanjer genom mjukvaran (auto-accept)" },
+      { value: "4 179", label: "streamers som har kört kampanjer genom mjukvaran" },
       { value: "800 185", label: "fullföljda livevisningar över två Samsung-kampanjer" },
       { value: "5-20 %", label: "av tittarna som är inne svarar oftast på en sponsrad omröstning" },
       { value: "20,0 %", label: "Kicks andel av Kick + Twitch-timmar i Nordeuropa (Kick, Q2 2026)" },
@@ -264,7 +264,7 @@ const COPY = {
     primary: "Book en demo",
     secondary: "Kicks egne formater",
     stats: [
-      { value: "4.179", label: "streamere, der har kørt kampagner gennem softwaren (auto-accept)" },
+      { value: "4.179", label: "streamere, der har kørt kampagner gennem softwaren" },
       { value: "800.185", label: "gennemførte live-visninger over to Samsung-kampagner" },
       { value: "5-20 %", label: "af seerne, der kigger med, svarer typisk på en sponsoreret afstemning" },
       { value: "20,0 %", label: "Kicks andel af Kick + Twitch-timer i Nordeuropa (Kick, Q2 2026)" },
@@ -328,7 +328,7 @@ const COPY = {
     primary: "Varaa demo",
     secondary: "Kickin omat formaatit",
     stats: [
-      { value: "4 179", label: "striimaajaa, jotka ovat ajaneet kampanjoita ohjelmiston kautta (auto-accept)" },
+      { value: "4 179", label: "striimaajaa, jotka ovat ajaneet kampanjoita ohjelmiston kautta" },
       { value: "800 185", label: "katsottua live-näyttöä kahdessa Samsung-kampanjassa" },
       { value: "5-20 %", label: "samanaikaisista katsojista vastaa tyypillisesti sponsoroituun äänestykseen" },
       { value: "20,0 %", label: "Kickin osuus Kick + Twitch -tunneista Pohjois-Euroopassa (Kick, Q2 2026)" },
