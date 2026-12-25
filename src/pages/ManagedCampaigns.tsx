@@ -211,8 +211,10 @@ const ManagedCampaigns: React.FC = () => {
                 </p>
               </div>
             </div>
-            <div className="bf wwu-panel mt-10 md:mt-12" style={{ background: "transparent" }}>
-              <ReportPanel reveal={false} />
+            <div className="mt-10 md:mt-12">
+              <div className="bf wwu-panel" style={{ background: "transparent" }}>
+                <ReportPanel reveal={false} />
+              </div>
             </div>
             <p className="mt-3 text-xs text-muted-foreground">Chat tracking in the end report. Example UI.</p>
           </div>
