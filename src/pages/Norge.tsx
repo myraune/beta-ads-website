@@ -16,10 +16,79 @@ import { MascotBand } from "@/components/sections/MascotBand";
  */
 
 const stats = [
-  { value: "39 000+", label: "Streamere i Streamer Explorer" },
+  { value: "100 000 kr", label: "Minste kampanje" },
+  { value: "100–300 kr", label: "Effektiv CPM, per 1 000 visninger" },
   { value: "800 000+", label: "Verifiserte visninger (Samsung)" },
-  { value: "2,4M+", label: "Visninger i publiserte caser" },
-  { value: "0%", label: "Adblock-impact" },
+  { value: "39 000+", label: "Streamere i Streamer Explorer" },
+];
+
+/* Facts on Twitch's own ads and streamer deals: same sources as TwitchAnnonseringPris.tsx. */
+const waysToBuy: { title: string; body: string; fits: string; price: string; link: [string, string] }[] = [
+  {
+    title: "Twitchs egne annonser",
+    body: "Video før og underveis i sendingen, og plasseringer på forsiden. De selges av Amazon. En adblocker kan stoppe videoannonsene.",
+    fits: "Du har en ferdig reklamefilm og vil ha bred rekkevidde.",
+    price: "Auksjon, uten offentlig prisliste.",
+    link: ["/ordbok#pre-roll-og-midroll", "Mer om pre-roll og midroll"],
+  },
+  {
+    title: "Avtale med én streamer",
+    body: "Streameren viser eller snakker om produktet i sin egen sending. Du avtaler innhold, varighet og rettigheter direkte eller gjennom et byrå.",
+    fits: "Du vet hvem du vil ha, og vil bli knyttet til den personen.",
+    price: "Fast sum per avtale, ofte ut fra antall samtidige seere.",
+    link: ["/sponse-streamer-pris", "Hva det koster å sponse en streamer"],
+  },
+  {
+    title: "Annonse i sendingen hos mange",
+    body: "Samme annonse ligger i bildet hos flere streamere samtidig, med en chat-kommando som gir seerne lenken. Det er dette Beta Ads gjør.",
+    fits: "Du vil nå mange norske seere uten å avbryte sendingen.",
+    price: "Fra 100 000 kr. Visninger som ikke blir levert, får du tilbake.",
+    link: ["/twitch-annonsering-pris", "Slik settes prisen"],
+  },
+];
+
+/* One list for both the page and the FAQPage schema, so they cannot drift apart. */
+const faqs: { q: string; a: string }[] = [
+  {
+    q: "Hva koster en Twitch-kampanje i Norge?",
+    a: "Kampanjer hos Beta Ads starter på 100 000 kr, og effektiv CPM er 100 til 300 kr. Du betaler per 1 000 visninger som faktisk ble spilt av, og visninger som ikke ble levert, får du tilbake.",
+  },
+  {
+    q: "Hvordan fungerer overlay-annonsering på Twitch?",
+    a: "En overlay er grafikk som ligger i selve videobildet mens streameren fortsetter sendingen. Den avbryter ikke, og en adblocker kan ikke fjerne den.",
+  },
+  {
+    q: "Hvem passer Twitch-annonsering for?",
+    a: "Merker som vil nå unge voksne og folk som spiller. Hos oss har teknologimerker, nettbutikker, skoler og apper kjørt kampanjer, blant annet Samsung, Komplett, Høyskolen Kristiania og Saily. Skal du bare nå folk over 50, eller trenger du salg fra første dag, er andre kanaler ofte riktigere.",
+  },
+  {
+    q: "Bør vi velge Twitch eller YouTube?",
+    a: "Twitch er direktesendinger, der seerne snakker med streameren mens det skjer. YouTube har både direktesendinger og vanlige videoer. Vanlige YouTube-annonser kjøper du i Google Ads. Vi legger annonser i direktesendinger på begge, så du kan også velge streamere fra begge plattformene i samme kampanje.",
+  },
+  {
+    q: "Kan vi målrette mot norske seere?",
+    a: "Ja, gjennom hvilke streamere som er med. Vi velger ut fra land, språk og spill eller kategori. En norsk streamer kan ha mange seere i andre land, så be alltid om å få se hvor seerne bor.",
+  },
+  {
+    q: "Hvem ser på Twitch i Norge?",
+    a: "Det varierer fra streamer til streamer. I Norstats kampanje med oss var hele publikummet menn, og 76 % var mellom 18 og 24 år. Be om fordelingen for streamerne du vurderer, ikke for Twitch som helhet.",
+  },
+  {
+    q: "Hvordan måles effekten?",
+    a: "Vi teller visninger som ble spilt helt ferdig, klikk og klikkrate per streamer, og stemmer hvis annonsen har en avstemning. Hver visning tas opp som et klipp. Salg og påmeldinger måler du på egen nettside, med en sporet lenke fra kampanjen.",
+  },
+  {
+    q: "Hvilke norske merkevarer har annonsert på Twitch?",
+    a: "Samsung, Shure, Komplett, Høyskolen Kristiania, NKI, Gokstad Akademiet og Saily har kjørt kampanjer med Beta Ads hos norske streamere. Resultatene ligger i kundesakene.",
+  },
+  {
+    q: "Hvor raskt kan en kampanje starte?",
+    a: "Vanligvis 5–10 virkedager etter at briefen er godkjent. Vi finner streamere, lager annonsen og setter opp det tekniske. Du godkjenner streamerlisten og designet.",
+  },
+  {
+    q: "Hva slags rapportering får vi?",
+    a: "Du følger visninger, klikk og klikkrate i dashbordet mens kampanjen går. Når den er ferdig, får du én rapport du kan sende videre.",
+  },
 ];
 
 const norwegianCaseStudies = [
@@ -110,7 +179,7 @@ const norwegianBlogPosts = [
   {
     slug: "gta-vi-nordisk-merkevareguide",
     title: "GTA VI: guide for nordiske merkevarer",
-    desc: "Hva GTA VI er før du planlegger rundt lanseringen 19. november.",
+    desc: "Hva spillet er, og hvorfor det er interessant for merkevarer.",
   },
 ];
 
@@ -157,14 +226,7 @@ const Norge: React.FC = () => {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             inLanguage: "no",
-            mainEntity: [
-              { "@type": "Question", name: "Hva koster en Twitch-kampanje i Norge?", acceptedAnswer: { "@type": "Answer", text: "Kampanjer starter på 100 000 kr. Du betaler per 1 000 visninger som faktisk ble spilt av, og visninger som ikke ble levert, får du tilbake." } },
-              { "@type": "Question", name: "Hvordan fungerer overlay-annonsering på Twitch?", acceptedAnswer: { "@type": "Answer", text: "Overlay-annonser er grafiske elementer som vises direkte i streamen, ikke som en pause eller avbrudd. De vises som en del av innholdet og omgår adblock helt. Seere ser annonsen mens de ser på favorittstreameren sin." } },
-              { "@type": "Question", name: "Hvilke norske merkevarer har annonsert på Twitch?", acceptedAnswer: { "@type": "Answer", text: "Samsung, Shure, Komplett, Høyskolen Kristiania, NKI, Gokstad Akademiet og Saily er blant merkene som har kjørt kampanjer via Beta Ads på norske Twitch-streamere. Se våre case studies for verifiserte resultater." } },
-              { "@type": "Question", name: "Hvem er Twitch-publikummet i Norge?", acceptedAnswer: { "@type": "Answer", text: "Norske Twitch-seere er primært mellom 18–34 år, med høy kjøpekraft og lav eksponering for tradisjonell TV-reklame. Mange bruker adblock, som fjerner pre-roll og vanlige annonseformater. En overlay som vises inne i selve streamen, kan ikke blokkeres." } },
-              { "@type": "Question", name: "Hvor raskt kan en kampanje gå live?", acceptedAnswer: { "@type": "Answer", text: "Fra godkjent brief til live kampanje tar det vanligvis 5–10 virkedager. Vi håndterer streamervalg, kreativproduksjon og teknisk oppsett, og du godkjenner streamerlisten og designet." } },
-              { "@type": "Question", name: "Hva slags rapportering får vi?", acceptedAnswer: { "@type": "Answer", text: "Du får tilgang til sanntidsdata på visninger, klikkrate (CTR), skjermtid og engasjement via vårt dashboard. Når kampanjen er ferdig, får du én rapport du kan videresende." } },
-            ],
+            mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
           },
           {
             "@context": "https://schema.org",
@@ -250,6 +312,42 @@ const Norge: React.FC = () => {
                 <div className="text-xs uppercase tracking-widest text-muted-foreground">
                   {s.label}
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TRE MÅTER Å KJØPE ── */}
+      <section className="relative border-t border-foreground/[0.06]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 py-24 lg:py-32">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground mb-4 font-semibold">
+            Slik kjøper du
+          </p>
+          <h2 className="text-3xl lg:text-4xl font-light tracking-tight text-foreground mb-14 max-w-2xl">
+            Tre måter å annonsere på Twitch
+          </h2>
+          <div className="grid lg:grid-cols-3 gap-x-12 gap-y-12">
+            {waysToBuy.map((w) => (
+              <div key={w.title} className="flex flex-col border-t border-foreground/[0.08] pt-6">
+                <h3 className="text-lg font-medium text-foreground tracking-tight mb-3">{w.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-5">{w.body}</p>
+                <dl className="m-0 mb-6 grid gap-4 text-sm leading-relaxed">
+                  <div>
+                    <dt className="font-medium text-foreground">Passer når</dt>
+                    <dd className="m-0 text-muted-foreground">{w.fits}</dd>
+                  </div>
+                  <div>
+                    <dt className="font-medium text-foreground">Pris</dt>
+                    <dd className="m-0 text-muted-foreground">{w.price}</dd>
+                  </div>
+                </dl>
+                <Link
+                  to={w.link[0]}
+                  className="mt-auto inline-flex items-center gap-2 text-xs font-medium text-foreground/70 hover:text-primary hover:gap-3 transition-all"
+                >
+                  {w.link[1]} <ArrowRight size={12} />
+                </Link>
               </div>
             ))}
           </div>
@@ -369,32 +467,7 @@ const Norge: React.FC = () => {
               Vanlige spørsmål om Twitch-annonsering
             </h2>
             <div className="divide-y divide-border/50">
-              {[
-                {
-                  q: "Hva koster en Twitch-kampanje i Norge?",
-                  a: "Kampanjer starter på 100 000 kr. Du betaler per 1 000 visninger som faktisk ble spilt av, og visninger som ikke ble levert, får du tilbake.",
-                },
-                {
-                  q: "Hvordan fungerer overlay-annonsering på Twitch?",
-                  a: "Overlay-annonser er grafiske elementer som vises direkte i streamen, ikke som en pause eller avbrudd. De vises som en del av innholdet og omgår adblock helt. Seere ser annonsen mens de ser på favorittstreameren sin.",
-                },
-                {
-                  q: "Hvilke norske merkevarer har annonsert på Twitch?",
-                  a: "Samsung, Shure, Komplett, Høyskolen Kristiania, NKI, Gokstad Akademiet og Saily er blant merkene som har kjørt kampanjer via Beta Ads på norske Twitch-streamere. Se våre case studies for verifiserte resultater.",
-                },
-                {
-                  q: "Hvem er Twitch-publikummet i Norge?",
-                  a: "Norske Twitch-seere er primært mellom 18–34 år, med høy kjøpekraft og lav eksponering for tradisjonell TV-reklame. Mange bruker adblock, som fjerner pre-roll og vanlige annonseformater. En overlay som vises inne i selve streamen, kan ikke blokkeres.",
-                },
-                {
-                  q: "Hvor raskt kan en kampanje gå live?",
-                  a: "Fra godkjent brief til live kampanje tar det vanligvis 5–10 virkedager. Vi håndterer streamervalg, kreativproduksjon og teknisk oppsett, og du godkjenner streamerlisten og designet.",
-                },
-                {
-                  q: "Hva slags rapportering får vi?",
-                  a: "Du får tilgang til sanntidsdata på visninger, klikkrate (CTR), skjermtid og engasjement via vårt dashboard. Når kampanjen er ferdig, får du én rapport du kan videresende.",
-                },
-              ].map(({ q, a }) => (
+              {faqs.map(({ q, a }) => (
                 <details key={q} className="group py-5">
                   <summary className="flex items-center justify-between cursor-pointer text-sm font-medium text-foreground hover:text-primary transition-colors select-none list-none">
                     {q}
@@ -419,7 +492,7 @@ const Norge: React.FC = () => {
               <h2
                 className="text-3xl lg:text-4xl font-light tracking-tight text-foreground"
               >
-                Skal du kjøre en norsk Twitch-kampanje i 2026?
+                Skal du kjøre en norsk Twitch-kampanje?
               </h2>
               <p className="text-base text-muted-foreground mt-6 leading-relaxed">
                 Vi booker 4–6 uker i forveien i de mest ettertraktede vinduene
