@@ -175,3 +175,4 @@
 .bf .hp-msgs.swap li:nth-child(9){animation-delay:1.1s}
 .bf .hp-msgs.swap li:nth-child(10){animation-delay:2s}
 @keyframes bf-fade{from{opacity:0}to{opacity:1}}
+.bf .hp-live--concept{padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--ink-3);font-size:10.5px}

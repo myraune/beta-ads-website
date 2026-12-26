@@ -226,7 +226,7 @@ export const HomeFinal: React.FC = () => {
               ref={hpRef}
               role="group"
               aria-roledescription="carousel"
-              aria-label="The Beta Ads platform: animated brand overlays running inside Twitch streams, verified on stream, with a viewer's chat command answered in chat."
+              aria-label="The Beta Ads platform, with concept overlays we made: animated brand overlays running inside Twitch streams, verified on stream, with a viewer's chat command answered in chat."
             >
               <aside className="hp-side" aria-hidden="true">
                 <div className="hp-brand">
@@ -255,7 +255,7 @@ export const HomeFinal: React.FC = () => {
                   <span className="hp-crumb">Campaigns</span>
                   <span className="hp-sep">/</span>
                   <span className="hp-title" aria-live="polite">{b.name}</span>
-                  <span className="hp-live"><span className="live-dot" />LIVE</span>
+                  <span className="hp-live hp-live--concept">CONCEPT</span>
                   <span className="hp-right">Rendered in OBS</span>
                 </div>
                 <div className="hp-body">
