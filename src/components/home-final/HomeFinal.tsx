@@ -1,7 +1,7 @@
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { A, Arrow, BookDemo, FinalFooter, FinalNav, LOGO_DARK, LOGO_LIGHT } from "./FinalChrome";
-import { HERO_POSTER, HERO_VIDEO, startHeroPlayer } from "./heroPlayer";
+import { HERO_POSTER, startHeroPlayer } from "./heroPlayer";
 import "./home-final.css";
 import "./home-fix.css";
 import "./home-story.css";
@@ -50,6 +50,32 @@ const LOGOS: [string, string, number][] = [
   ["saily", "Saily", 26],
 ];
 
+/** The three hero films, in HERO_CLIPS order (heroPlayer.ts): the workspace,
+    the campaign and the stream chat that go with each. Chat rows are
+    illustrative; the !command answer carries the brand's real site. */
+type Chat = [string, string];
+const HERO_BRANDS: { ws: string; name: string; chat: Chat[]; cmd: string; answer: string; url: string; late: Chat }[] = [
+  {
+    ws: "T", name: "Tørst",
+    chat: [["flash", "hey"], ["erraa", "yoooo"], ["effects25", "hi chat"], ["yaklama", "that looks so clean"], ["lafter", "insane"], ["kva3w", "what drink is that?"], ["matlaksen", "W"]],
+    cmd: "!torst", answer: "Tørst, the Norwegian energy drink", url: "torstdrikke.no", late: ["spacegamer98", "getting one after stream"],
+  },
+  {
+    ws: "B", name: "Battery",
+    chat: [["nordicnils", "evening chat"], ["s4ra", "hii"], ["mikkel_tv", "LETS GO"], ["pixelpia", "that splash tho"], ["frostbyte", "clean"], ["jonas88", "what energy is that?"], ["kaisa", "0 to 100 lol"]],
+    cmd: "!battery", answer: "Battery Energy Drink, from 0 to 100", url: "battery.fi", late: ["lumi", "need one before the raid"],
+  },
+  {
+    ws: "A", name: "AORUS",
+    chat: [["headshothenrik", "gg"], ["vexa", "nice round"], ["cs_ola", "ez"], ["r0nja", "that GPU just flew in"], ["bluefox", "sheesh"], ["marius", "is that a 5090?"], ["clutchkid", "W setup"]],
+    cmd: "!aorus", answer: "AORUS GeForce RTX 5090 INFINITY", url: "aorus.com", late: ["tobias", "my 2070 is crying"],
+  },
+];
+
+const Chevron: React.FC<{ left?: boolean }> = ({ left }) => (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={left ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+
 /** "none" for the build-time prerender (headless Chrome reports
     navigator.webdriver), so the static HTML is the finished page. "calm" under
     prefers-reduced-motion: the story still plays as fades, typing and counting,
@@ -75,6 +101,14 @@ export const HomeFinal: React.FC = () => {
   const spotRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const drawRef = useRef<() => void>(() => {});
+  const goRef = useRef<(i: number) => void>(() => {});
+  const hpRef = useRef<HTMLDivElement>(null);
+  const [clip, setClip] = useState(0);
+  // Counts switches, so the chat re-mounts (and plays in) even when the films
+  // come back round to the first one.
+  const [turn, setTurn] = useState(0);
+  const [canSwitch, setCanSwitch] = useState(false);
+  const b = HERO_BRANDS[clip];
   const bgRef = useRef<HTMLCanvasElement>(null);
   const { resolvedTheme } = useTheme();
 
@@ -120,8 +154,13 @@ export const HomeFinal: React.FC = () => {
 
     const canvas = canvasRef.current, spot = spotRef.current, hv = heroVideoRef.current;
     if (canvas && spot && hv) {
-      const player = startHeroPlayer(canvas, spot, hv, level !== "none");
+      const player = startHeroPlayer(canvas, spot, hv, level !== "none", hpRef.current, (i) => {
+        setClip(i);
+        setTurn((t) => t + 1);
+      });
       drawRef.current = player.draw;
+      goRef.current = player.go;
+      setCanSwitch(level !== "none");
       cleanups.push(player.destroy);
     }
 
@@ -184,23 +223,28 @@ export const HomeFinal: React.FC = () => {
             <HeroPeek />
             <div
               className="hp dui"
-              role="img"
-              aria-label="The Beta Ads platform: a live Samsung Galaxy S25 campaign. The animated overlay runs inside a Twitch stream, verified on stream, and a viewer's !samsung command is answered in chat."
+              ref={hpRef}
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="The Beta Ads platform: animated brand overlays running inside Twitch streams, verified on stream, with a viewer's chat command answered in chat."
             >
-              <aside className="hp-side">
+              <aside className="hp-side" aria-hidden="true">
                 <div className="hp-brand">
                   <img className="for-light" src={LOGO_LIGHT} alt="" width={74} height={18} />
                   <img className="for-dark" src={LOGO_DARK} alt="" width={74} height={18} />
                 </div>
                 <div className="hp-ws">
-                  <span className="ws__tile">S</span>Samsung<span className="hp-ws-caret" />
+                  <span className="ws__tile">{b.ws}</span>{b.name}<span className="hp-ws-caret" />
                 </div>
                 <ul className="hp-nav">
                   <li><i />Dashboard</li>
                   <li><i />Streamer Explorer</li>
                   <li className="on"><i />Campaigns</li>
-                  <li className="sub"><span className="live-dot" />Galaxy S25</li>
-                  <li className="sub dim">Z Fold7</li>
+                  {HERO_BRANDS.map((x, i) => (
+                    <li key={x.name} className={i === clip ? "sub cur" : "sub dim"}>
+                      {i === clip && <span className="live-dot" />}{x.name}
+                    </li>
+                  ))}
                   <li><i />Streamer lists</li>
                   <li><i />Reports</li>
                 </ul>
@@ -210,7 +254,7 @@ export const HomeFinal: React.FC = () => {
                 <div className="hp-bar">
                   <span className="hp-crumb">Campaigns</span>
                   <span className="hp-sep">/</span>
-                  <span className="hp-title">Galaxy S25</span>
+                  <span className="hp-title" aria-live="polite">{b.name}</span>
                   <span className="hp-live"><span className="live-dot" />LIVE</span>
                   <span className="hp-right">Rendered in OBS</span>
                 </div>
@@ -222,33 +266,34 @@ export const HomeFinal: React.FC = () => {
                       ref={heroVideoRef}
                       muted
                       playsInline
-                      loop
                       preload="none"
                       poster={HERO_POSTER}
                       aria-hidden="true"
                       tabIndex={-1}
-                    >
-                      <source src={HERO_VIDEO} type="video/mp4" />
-                    </video>
+                    />
                     <canvas id="hp-stream" ref={canvasRef} aria-hidden="true" />
-                    <div className="hp-spot" id="hp-spot" ref={spotRef} aria-hidden="true">
+                    <div className="hp-spot off" id="hp-spot" ref={spotRef} aria-hidden="true">
                       <Corners />
                       <span className="hp-spot-l"><span className="live-dot" />Overlay verified on stream</span>
                     </div>
+                    {canSwitch && (
+                      <>
+                        <button type="button" className="hp-arrow hp-arrow--prev" aria-label={`Previous: ${HERO_BRANDS[(clip + 2) % 3].name}`} onClick={() => goRef.current(clip - 1)}>
+                          <Chevron left />
+                        </button>
+                        <button type="button" className="hp-arrow hp-arrow--next" aria-label={`Next: ${HERO_BRANDS[(clip + 1) % 3].name}`} onClick={() => goRef.current(clip + 1)}>
+                          <Chevron />
+                        </button>
+                      </>
+                    )}
                   </div>
-                  <aside className="hp-chat">
+                  <aside className="hp-chat" aria-hidden="true">
                     <div className="hp-chat-h">Stream chat</div>
-                    <ol className="hp-msgs">
-                      <li><b>flash</b>hei</li>
-                      <li><b>erraa</b>yoooo</li>
-                      <li><b>effects25</b>hey</li>
-                      <li><b>yaklama</b>gud å stilig</li>
-                      <li><b>lafter</b>rått!</li>
-                      <li><b>kva3w</b>hva er det for en telefon?</li>
-                      <li><b>matlaksen</b>deilig</li>
-                      <li className="cmd ask"><b>queendr82</b><code>!samsung</code></li>
-                      <li className="cmd answer"><b className="bot">beta ads</b>Sjekk ut nye Galaxy S25 Ultra <span className="url">samsung.com/no</span></li>
-                      <li className="late"><b>spacegamer98</b>trenger faktisk en ny tlf</li>
+                    <ol className={turn ? "hp-msgs swap" : "hp-msgs"} key={turn}>
+                      {b.chat.map(([u, m]) => <li key={u}><b>{u}</b>{m}</li>)}
+                      <li className="cmd ask"><b>queendr82</b><code>{b.cmd}</code></li>
+                      <li className="cmd answer"><b className="bot">beta ads</b>{b.answer} <span className="url">{b.url}</span></li>
+                      <li className="late"><b>{b.late[0]}</b>{b.late[1]}</li>
                     </ol>
                     <div className="hp-input">Send a message</div>
                   </aside>

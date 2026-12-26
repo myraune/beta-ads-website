@@ -1,21 +1,33 @@
 /**
- * Hero player (from design 11/31): the real Samsung stream drawn into a canvas,
+ * Hero player: three overlay films on real streams, drawn into a canvas,
  * dimmed and slightly desaturated, with the overlay area spotlit and framed by
- * corner brackets. Plays the real clip only when motion is allowed; otherwise
- * the poster frame is drawn once and the page stays static.
+ * corner brackets. The films play one after another (each one hands over to
+ * the next when it ends) and the page can jump to any of them with go().
+ * Plays only when motion is allowed; otherwise the first poster frame is drawn
+ * once and the page stays static.
  *
- * Returns { draw, destroy } so the page can redraw on theme change and clean up.
+ * Returns { draw, destroy, go } so the page can redraw on theme change, switch
+ * film and clean up.
  */
-// 1280x720 AVIF of the same frame as samsung-s25-stream-a.jpg (43 KB, against
-// 65 KB for the WebP and 128 KB for the JPEG, at about the WebP's quality).
-// It is the mobile LCP, so its weight is the LCP load time on a slow connection.
-// The clip is a seamless loop (its last half second crossfades into its first
-// frame), and the poster is that first frame, so neither the start nor the
-// loop point jumps. A browser without AVIF (Safari before 16.4) skips the typed
-// preload, and the canvas falls back to the WebP.
-export const HERO_POSTER = "/home/samsung-s25-stream-loop-1280.avif";
-export const HERO_POSTER_WEBP = "/home/samsung-s25-stream-loop-1280.webp";
-export const HERO_VIDEO = "/home/samsung-s25-stream-loop.mp4";
+// 1280x720 AVIF of the first frame of the first film (19 KB). It is the mobile
+// LCP, so its weight is the LCP load time on a slow connection. A browser
+// without AVIF (Safari before 16.4) skips the typed preload, and the canvas
+// falls back to the WebP.
+export const HERO_POSTER = "/home/hero-torst-1280.avif";
+export const HERO_POSTER_WEBP = "/home/hero-torst-1280.webp";
+
+type Box = { x: number; y: number; w: number; h: number };
+/** One film. `ov` is where the product settles, in the 1920x1080 frame, and
+ *  `spot` the seconds in which the spotlight frame is shown around it (outside
+ *  that window the product is flying in or out, larger than the frame). */
+export type HeroClip = { src: string; ov: Box; spot: [number, number] };
+
+// Boxes measured from the alpha channel of each overlay render.
+export const HERO_CLIPS: HeroClip[] = [
+  { src: "/home/hero-torst.mp4", ov: { x: 1410, y: 610, w: 400, h: 460 }, spot: [1.1, 13.3] },
+  { src: "/home/hero-battery.mp4", ov: { x: 1400, y: 500, w: 360, h: 520 }, spot: [4.6, 13.8] },
+  { src: "/home/hero-aorus.mp4", ov: { x: 1080, y: 530, w: 740, h: 380 }, spot: [5.0, 13.2] },
+];
 
 type G = { W: number; H: number; dx: number; dy: number; dw: number; dh: number; ox: number; oy: number; ow: number; oh: number };
 
@@ -24,23 +36,39 @@ export function startHeroPlayer(
   frame: HTMLElement,
   video: HTMLVideoElement,
   motion: boolean,
+  /** Gets the playback share (0-1) of the current film as --p, for a progress line. */
+  meter: HTMLElement | null,
+  onClip: (i: number) => void,
 ) {
   const ctx = canvas.getContext("2d");
   const off = document.createElement("canvas");
   const octx = off.getContext("2d");
-  if (!ctx || !octx) return { draw: () => {}, destroy: () => {} };
+  if (!ctx || !octx) return { draw: () => {}, destroy: () => {}, go: () => {} };
 
   const poster = new Image();
   poster.onerror = () => { poster.onerror = null; poster.src = HERO_POSTER_WEBP; };
   poster.src = HERO_POSTER;
-  const SRC_W = 1280, SRC_H = 720;
-  const OV = { x: 62, y: 398, w: 280, h: 262 }; // overlay (badge + phones) in the source frame
+  const SRC_W = 1920, SRC_H = 1080;
+  let cur = 0;
+  // True from a switch until the next film has a frame: the canvas keeps the
+  // last frame of the old film (faded) instead of flashing the poster.
+  let swapping = false;
+  let started = false;
   let g: G | null = null;
   let alive = true;
 
+  const source = (): CanvasImageSource | null => {
+    if (motion && !swapping && video.readyState >= 2) return video;
+    if (cur === 0 && !swapping && poster.complete && poster.naturalWidth) return poster;
+    return null;
+  };
 
-  const source = (): CanvasImageSource | null =>
-    motion && video.readyState >= 2 ? video : poster.complete && poster.naturalWidth ? poster : null;
+  const spotOn = () => {
+    const [a, b] = HERO_CLIPS[cur].spot;
+    const t = motion && video.readyState >= 2 ? video.currentTime : 0;
+    frame.classList.toggle("off", swapping || t < a || t > b);
+    if (meter && motion && video.duration) meter.style.setProperty("--p", String(Math.min(1, video.currentTime / video.duration)));
+  };
 
   const draw = () => {
     const src = source();
@@ -57,7 +85,7 @@ export function startHeroPlayer(
     octx.clearRect(0, 0, g.W, g.H);
     octx.drawImage(src, g.dx, g.dy, g.dw, g.dh);
     octx.globalCompositeOperation = "destination-in";
-    const cx = g.ox + g.ow * 0.55, cy = g.oy + g.oh * 0.56, rx = g.ow * 0.6, ry = g.oh * 0.52;
+    const cx = g.ox + g.ow * 0.5, cy = g.oy + g.oh * 0.5, rx = g.ow * 0.62, ry = g.oh * 0.56;
     octx.save();
     octx.translate(cx, cy);
     octx.scale(1, ry / rx);
@@ -68,8 +96,12 @@ export function startHeroPlayer(
     octx.fillRect(-rx, -rx, rx * 2, rx * 2);
     octx.restore();
     ctx.drawImage(off, 0, 0);
+    spotOn();
   };
 
+  // The products sit in the lower right of every film, so the frame is
+  // anchored there: the overlay stays in view and the left edge (webcam,
+  // minimap) is what gets cropped on a wide or narrow window.
   const layout = () => {
     const r = canvas.getBoundingClientRect();
     if (!r.width) return;
@@ -79,11 +111,13 @@ export function startHeroPlayer(
     off.width = canvas.width;
     off.height = canvas.height;
     const W = canvas.width, H = canvas.height, phone = r.width < 600;
-    let dw = phone ? W * 1.9 : W * 1.24, dh = (dw * SRC_H) / SRC_W;
+    let dw = W * (phone ? 1.75 : 1.12), dh = (dw * SRC_H) / SRC_W;
     if (dh < H) { dh = H * 1.04; dw = (dh * SRC_W) / SRC_H; }
-    const dx = phone ? -W * 0.03 : -W * 0.012, k = dw / SRC_W;
-    const dy = Math.min(0, Math.max(H - dh, H * 0.9 - 660 * k));
-    g = { W, H, dx, dy, dw, dh, ox: dx + OV.x * k, oy: dy + OV.y * k, ow: OV.w * k, oh: OV.h * k };
+    const k = dw / SRC_W, ov = HERO_CLIPS[cur].ov;
+    const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+    const dx = clamp(W * (phone ? 0.5 : 0.66) - (ov.x + ov.w / 2) * k, W - dw, 0);
+    const dy = clamp(H * 0.96 - (ov.y + ov.h) * k, H - dh, 0);
+    g = { W, H, dx, dy, dw, dh, ox: dx + ov.x * k, oy: dy + ov.y * k, ow: ov.w * k, oh: ov.h * k };
     const pad = 10 * dpr;
     frame.style.left = (g.ox - pad) / dpr + "px";
     frame.style.top = (g.oy - pad) / dpr + "px";
@@ -108,28 +142,53 @@ export function startHeroPlayer(
     if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(loop);
     else requestAnimationFrame(loop);
   };
-  const onPlaying = () => { if (!running) { running = true; loop(); } };
-  // The clip is 1.5 MB. It starts only once the page has loaded, so it never
-  // shares the connection with the poster, which is the mobile LCP element.
-  // On a slow device hydration lands after load, and the clip starts at once.
+  const onPlaying = () => {
+    if (swapping) { swapping = false; canvas.classList.remove("swap"); layout(); }
+    if (!running) { running = true; loop(); }
+  };
+
+  const go = (i: number) => {
+    if (!alive || !motion) return;
+    started = true;
+    const n = HERO_CLIPS.length, next = ((i % n) + n) % n;
+    if (next === cur && !video.ended) return;
+    cur = next;
+    swapping = true;
+    canvas.classList.add("swap");
+    frame.classList.add("off");
+    meter?.style.setProperty("--p", "0");
+    onClip(cur);
+    video.src = HERO_CLIPS[cur].src;
+    video.play().catch(() => {});
+  };
+  const onEnded = () => go(cur + 1);
+
+  // The first film starts only once the page has loaded, so it never shares
+  // the connection with the poster, which is the mobile LCP element. On a slow
+  // device hydration lands after load, and the film starts at once.
   const begin = () => {
-    if (!alive) return;
+    if (!alive || started) return;
+    started = true;
+    video.src = HERO_CLIPS[0].src;
     video.preload = "auto";
     video.muted = true;
     video.play().catch(() => {});
   };
   if (motion) {
     video.addEventListener("playing", onPlaying);
+    video.addEventListener("ended", onEnded);
     if (document.readyState === "complete") begin();
     else window.addEventListener("load", begin, { once: true });
   }
 
   return {
     draw,
+    go,
     destroy: () => {
       alive = false;
       ro.disconnect();
       video.removeEventListener("playing", onPlaying);
+      video.removeEventListener("ended", onEnded);
       window.removeEventListener("load", begin);
       poster.onload = null;
     },

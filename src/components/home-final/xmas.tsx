@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { HERO_POSTER } from "./heroPlayer";
 
 /* Christmas easter egg: a santa hat on the logo mark in the nav and light snow
    over the whole homepage (a fixed layer above the page, under the nav), from 1 December to 6 January (Norwegian
@@ -127,7 +128,7 @@ export const HeroPeek: React.FC = () => {
     const win = document.querySelector(".hp-stage .hp");
     // The hero stream frame too: he comes after the window has its picture.
     const poster = new Image();
-    poster.src = "/home/samsung-s25-stream-loop-1280.avif";
+    poster.src = HERO_POSTER;
     Promise.all([
       poster.decode().catch(() => undefined),
       ...imgs.map((i) => i.decode().catch(() => undefined)),
