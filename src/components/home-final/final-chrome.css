@@ -142,7 +142,7 @@
   .bf .nav__in{gap:16px}
   .bf .nav__logo{flex:none}
   .bf .nav__logo img{height:22px;width:auto;max-width:none}
-  .bf .nav__in > .theme,.bf .nav__in > .btn{display:none}
+  .bf .nav__in > .theme,.bf .nav__in > .btn,.bf .nav__in > .nav__side{display:none}
   .bf .nav__burger{margin-left:auto}
 }
 .bf .nav__menu-actions{display:none}
