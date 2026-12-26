@@ -26,7 +26,7 @@ export type HeroClip = { src: string; ov: Box; spot: [number, number] };
 export const HERO_CLIPS: HeroClip[] = [
   { src: "/home/hero-torst.mp4", ov: { x: 1410, y: 610, w: 400, h: 460 }, spot: [1.1, 13.3] },
   { src: "/home/hero-battery.mp4", ov: { x: 1400, y: 500, w: 360, h: 520 }, spot: [4.6, 13.8] },
-  { src: "/home/hero-aorus.mp4", ov: { x: 1080, y: 530, w: 740, h: 380 }, spot: [5.0, 13.2] },
+  { src: "/home/hero-aorus.mp4", ov: { x: 1288, y: 686, w: 592, h: 304 }, spot: [5.0, 13.2] },
 ];
 
 type G = { W: number; H: number; dx: number; dy: number; dw: number; dh: number; ox: number; oy: number; ow: number; oh: number };

@@ -63,11 +63,11 @@ const HERO_BRANDS: { ws: string; name: string; chat: Chat[]; cmd: string; answer
   {
     ws: "B", name: "Battery",
     chat: [["nordicnils", "evening chat"], ["s4ra", "hii"], ["mikkel_tv", "LETS GO"], ["pixelpia", "that splash tho"], ["frostbyte", "clean"], ["jonas88", "what energy is that?"], ["kaisa", "0 to 100 lol"]],
-    cmd: "!battery", answer: "Battery Energy Drink, from 0 to 100", url: "battery.fi", late: ["lumi", "need one before the raid"],
+    cmd: "!battery", answer: "Battery Energy Drink, from 0 to 100", url: "battery.fi", late: ["lumi", "need one for this stream"],
   },
   {
     ws: "A", name: "AORUS",
-    chat: [["headshothenrik", "gg"], ["vexa", "nice round"], ["cs_ola", "ez"], ["r0nja", "that GPU just flew in"], ["bluefox", "sheesh"], ["marius", "is that a 5090?"], ["clutchkid", "W setup"]],
+    chat: [["henrik_tv", "back again"], ["vexa", "hi chat"], ["ola_g", "o7"], ["r0nja", "that GPU just flew in"], ["bluefox", "sheesh"], ["marius", "is that a 5090?"], ["kid_k", "W setup"]],
     cmd: "!aorus", answer: "AORUS GeForce RTX 5090 INFINITY", url: "aorus.com", late: ["tobias", "my 2070 is crying"],
   },
 ];
