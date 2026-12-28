@@ -72,7 +72,7 @@ const Phone: React.FC<{ n: number; play?: boolean; ui?: { who: string; cap: stri
 const FEEDS = [
   { n: 2, p: "TikTok", ui: { who: "@streamclips", cap: "his face when he tried it 💀", likes: "48K" } },
   { n: 7, p: "Instagram Reels", ui: { who: "@gamingmoments", cap: "chat was not ready for this", likes: "12K" } },
-  { n: 1, p: "YouTube Shorts", ui: { who: "@clipdaily", cap: "rating the new drink 10/10", likes: "9.1K" } },
+  { n: 8, p: "YouTube Shorts", ui: { who: "@clipdaily", cap: "chat made him drink THIS", likes: "9.1K" } },
 ];
 
 const Flow: React.FC = () => {
@@ -167,7 +167,7 @@ const STEPS = [
   ) },
   { t: "Thousands of clips", d: "Clip creators post them across TikTok, Instagram Reels and YouTube Shorts, so far more people see it.", v: (
     <div className="lc-card lc-card--dark lc-card--three">
-      {([[3, "TikTok"], [7, "Instagram Reels"], [4, "YouTube Shorts"]] as const).map(([n, p]) => (
+      {([[3, "TikTok"], [7, "Instagram Reels"], [8, "YouTube Shorts"]] as const).map(([n, p]) => (
         <div key={p} className="lc-p">
           <Phone n={n} play={false} />
           <span className="lc-badge">{React.createElement(MARK[p])}</span>
