@@ -207,11 +207,11 @@ const Blog: React.FC = () => {
 
               {/* Remaining posts grid */}
               {filteredPosts.length > 1 && (
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 border-t border-border pt-14">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-8 border-t border-border pt-10 md:pt-14">
                   {filteredPosts.slice(1).map((post) => (
                     <Link to={`/blog/${post.slug}`} key={post.id} className="group">
-                      <article>
-                        <div className="aspect-[16/10] rounded-xl overflow-hidden mb-4 bg-muted">
+                      <article className="grid grid-cols-[112px_minmax(0,1fr)] gap-4 items-start md:block">
+                        <div className="aspect-[16/10] rounded-lg md:rounded-xl overflow-hidden md:mb-4 bg-muted">
                           <img
                             src={getBlogImage(post)}
                             alt={post.title}
@@ -223,7 +223,8 @@ const Blog: React.FC = () => {
                             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                           />
                         </div>
-                        <div className="flex items-center gap-2 mb-2">
+                        <div>
+                        <div className="flex flex-wrap items-center gap-x-2 mb-1 md:mb-2">
                           <span className="text-[11px] font-semibold text-primary">{post.category}</span>
                           <span className="text-[11px] text-muted-foreground">· {formatPostDate(post.dateISO, resolvePostLocale(post))}</span>
                           {post.readTime && (
@@ -233,9 +234,10 @@ const Blog: React.FC = () => {
                         <h2 className="text-base font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors leading-snug">
                           {post.title}
                         </h2>
-                        <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                        <p className="hidden md:block text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                           {post.excerpt}
                         </p>
+                        </div>
                       </article>
                     </Link>
                   ))}

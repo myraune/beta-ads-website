@@ -54,6 +54,7 @@ const COPY = {
     example: "Eksempel: ",
     caseLink: "Kundesaken",
     seeAlso: "Se også",
+    readMore: "Les mer",
     faqTitle: "Spørsmål og svar",
     ctaH: "Vil du se hvordan det ser ut i en ekte sending?",
     ctaP: "Fortell oss hva du vil oppnå, så viser vi deg kampanjer fra norske streamere og hva de kostet.",
@@ -101,6 +102,7 @@ const COPY = {
     example: "Example: ",
     caseLink: "Case study",
     seeAlso: "See also",
+    readMore: "Read more",
     faqTitle: "Questions and answers",
     ctaH: "Want to see it in a real stream?",
     ctaP: "Tell us what you want to achieve, and we will show you campaigns from Nordic streamers and what they cost.",
@@ -189,24 +191,30 @@ const StreamFigure: React.FC<{ c: Copy; sorted: Term[] }> = ({ c, sorted }) => (
   </figure>
 );
 
-const TermCard: React.FC<{ t: Term; c: Copy }> = ({ t, c }) => (
-  <div id={slug(t.term)} className="scroll-mt-40 flex flex-col rounded-[12px] border border-border p-6 transition-colors hover:border-foreground/25 target:border-signal">
+const TermCard: React.FC<{ t: Term; c: Copy }> = ({ t, c }) => {
+  // Phone: the card shows the one-line definition; the rest opens on tap so 69 terms
+  // stay scannable. Desktop always shows everything. A term linked by #hash opens.
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && window.location.hash === `#${slug(t.term)}`);
+  const extra = Boolean(t.more || t.eks || t.rel?.length || t.link);
+  const hid = open ? "" : "hidden md:";
+  return (
+  <div id={slug(t.term)} className="scroll-mt-40 flex flex-col rounded-[12px] border border-border p-5 md:p-6 transition-colors hover:border-foreground/25 target:border-signal">
     <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">{t.cat}</div>
     <dt className="mt-2 text-xl font-semibold tracking-tight">
       <a href={`#${slug(t.term)}`} className="hover:underline underline-offset-4">{t.term}</a>
       {t.aka && <span className="ml-2 text-[13px] font-normal text-muted-foreground">{t.aka}</span>}
     </dt>
     <dd className="m-0 mt-2 text-[15px] leading-relaxed text-foreground/90">{t.short}</dd>
-    {t.more && <dd className="m-0 mt-2 text-[15px] leading-relaxed text-muted-foreground">{t.more}</dd>}
+    {t.more && <dd className={`${hid}block m-0 mt-2 text-[15px] leading-relaxed text-muted-foreground`}>{t.more}</dd>}
     {t.eks && (
-      <dd className="m-0 mt-4 border-l-2 border-signal pl-3 text-[14px] leading-relaxed">
+      <dd className={`${hid}block m-0 mt-4 border-l-2 border-signal pl-3 text-[14px] leading-relaxed`}>
         <span className="font-semibold">{c.example}</span>
         <span className="text-muted-foreground">{t.eks[0]} </span>
         <Link to={t.eks[1]} className="whitespace-nowrap underline underline-offset-2 hover:opacity-80">{c.caseLink}</Link>
       </dd>
     )}
     {(t.rel?.length || t.link) && (
-      <dd className="m-0 mt-auto pt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <dd className={`${hid}flex m-0 mt-auto pt-5 flex-wrap items-center gap-x-4 gap-y-2`}>
         {t.link && (
           <Link to={t.link[0]} className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-foreground hover:gap-2.5 transition-all">
             {t.link[1]} <ArrowRight className="h-3.5 w-3.5" />
@@ -222,8 +230,14 @@ const TermCard: React.FC<{ t: Term; c: Copy }> = ({ t, c }) => (
         )}
       </dd>
     )}
+    {extra && !open && (
+      <button type="button" onClick={() => setOpen(true)} className="md:hidden mt-3 self-start text-[14px] font-semibold text-foreground underline underline-offset-4">
+        {c.readMore}
+      </button>
+    )}
   </div>
-);
+  );
+};
 
 const GlossaryPage: React.FC<{ lang: Lang }> = ({ lang }) => {
   const c = COPY[lang];

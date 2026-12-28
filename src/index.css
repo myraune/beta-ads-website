@@ -497,3 +497,19 @@ html[data-nav] main#main-content {
   main .bf .sec{padding-left:var(--gut);padding-right:var(--gut)}
   main .bf .sec > *{max-width:none;padding-left:0;padding-right:0}
 }
+
+/* Phone: the coded product panel under a subpage hero is a preview, not the page.
+   Show its top and fade it out, so the reader gets to the content in one swipe. */
+@media (max-width: 767px) {
+  .hero-peek > :first-child { max-height: 340px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); pointer-events: none; }
+}
+
+/* Phone: subpage bands keep desktop rhythm (80-96px each side), which adds up
+   to several empty screens on a long page. Halve it below md. */
+@media (max-width: 767px) {
+  main section:is(.py-20,.py-24,.py-16):not(section section) { padding-top: 52px; padding-bottom: 52px; }
+  main :is(.mt-20,.mt-16,.mt-14) { margin-top: 2.5rem; }
+  main .space-y-24 > * + * { margin-top: 3.5rem; }
+  /* Captions and spec labels in coded panels: never below 12px on a phone. */
+  main :is(.text-\[10px\],.text-\[10\.5px\],.text-\[11px\]) { font-size: 12px; }
+}
