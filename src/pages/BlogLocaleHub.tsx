@@ -193,9 +193,9 @@ const BlogLocaleHub: React.FC<{ hubSlug?: string }> = ({ hubSlug }) => {
                     <h2 className="text-base font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors leading-snug">
                       {post.title}
                     </h2>
-                    <p className="hidden md:block text-sm text-muted-foreground line-clamp-2 leading-relaxed mb-2">
+                    <div className="hidden md:block"><p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed mb-2">
                       {post.excerpt}
-                    </p>
+                    </p></div>
                     <span className="hidden md:inline-flex items-center gap-1 text-xs font-medium text-primary">
                       {copy.readMore} <ArrowRight className="w-3 h-3" />
                     </span>

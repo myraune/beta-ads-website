@@ -234,9 +234,9 @@ const Blog: React.FC = () => {
                         <h2 className="text-base font-bold text-foreground mb-1.5 group-hover:text-primary transition-colors leading-snug">
                           {post.title}
                         </h2>
-                        <p className="hidden md:block text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                        <div className="hidden md:block"><p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                           {post.excerpt}
-                        </p>
+                        </p></div>
                         </div>
                       </article>
                     </Link>
