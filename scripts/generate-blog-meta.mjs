@@ -48,7 +48,7 @@ delete require.cache[require.resolve(TMP)];
 const { blogPostsAll } = require(TMP);
 
 const metaPosts = blogPostsAll.map(
-  ({ content, seoTitle, seoDescription, ...rest }) => rest
+  ({ content, seoTitle, seoDescription, modifiedISO, ...rest }) => rest
 );
 
 // 3. Serialize to TypeScript source

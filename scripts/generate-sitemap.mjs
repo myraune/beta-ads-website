@@ -135,7 +135,7 @@ async function parseBlogPosts() {
 
   const posts = blogPosts.map((p) => ({
     slug:    p.slug,
-    dateISO: (p.dateISO || TODAY).split("T")[0],
+    dateISO: (p.modifiedISO || p.dateISO || TODAY).split("T")[0],
     image:   p.image || null,
     title:   esc(p.title),
   }));

@@ -465,6 +465,7 @@ const EN: KickCopy = {
     href: "/kick-streamer-advertising",
   },
   faq: [
+    { q: "Does Kick have ads?", a: "Yes. Kick's help center says ads may appear on any stream, and that how often you see them depends on the category, channel, country and language. The formats are video ads inside the player (mid-roll in live streams, pre-roll on VODs, and post-roll), plus banners and native tiles on the homepage and category pages. Streamers can delay a scheduled ad break, but they can't opt out." },
     { q: "Can I advertise on Kick in Norway only?", a: "Yes, both ways. Kick's own formats are geo-targeted by country and language-gated per category. Beta Ads campaigns are built creator by creator, so a Norway-only, Norwegian-language campaign is the normal case, not a special request." },
     { q: "What does Kick advertising cost?", a: "Kick's own inventory is priced in USD CPM and sold direct, programmatic or on the open exchange; the media kit publishes no rate card. Beta Ads prices on a CPM for verified overlay views, with three budget tiers. Our cost page walks through both." },
     { q: "Is Kick brand-safe?", a: "It depends on the tier you pick. Standard, the default, is M-rated gaming and everyday content, and streams under active moderation are removed from inventory automatically. The 18+ tier is a separate, direct-only product. With Beta Ads you also choose the specific creators, which is the strongest brand-safety control there is." },
@@ -479,6 +480,7 @@ const EN: KickCopy = {
       "DataReportal / DesignRush 2025-26, SimilarWeb 2025-26, Nielsen 2025, PwC Global E&M Outlook 2026: audience age by platform",
       "Edelman Gen Z Trust Report 2026: creator vs celebrity trust (3.2x)",
       "Kick Advertising Solutions, email to Beta Ads, 1 September 2026: Nordic watch hours and monthly active users",
+      "Kick Help Center, Advertising on KICK, read 28 December 2026: where ads appear, how often, and what streamers can control",
       "Beta Ads Streamer Explorer, September 2026: 39,445 streamers indexed, 37,599 recently active and open to collaborations, 4,179 have run campaigns",
     ],
   },
