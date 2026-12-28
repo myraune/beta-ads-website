@@ -330,7 +330,7 @@ const SamsungCaseStudy: React.FC = () => {
             </div>
 
             {/* Right: video */}
-            <div className="rounded-2xl overflow-hidden bg-black border border-border shadow-2xl aspect-video">
+            <div className="rounded-2xl overflow-hidden bg-black bg-cover bg-center border border-border shadow-2xl aspect-video" style={{ backgroundImage: "url(/lovable-uploads/home-case-samsung.webp)" }}>
               <iframe
                 src={DRIVE_VIDEO_EMBED}
                 className="w-full h-full"
