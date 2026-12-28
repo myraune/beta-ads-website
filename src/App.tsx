@@ -54,6 +54,7 @@ const TikTokLiveAdvertising = lazy(() => import("./pages/TikTokLiveAdvertising")
 const ForMarketingExecutives = lazy(() => import("./pages/ForMarketingExecutives"));
 const YouTubeAdvertising = lazy(() => import("./pages/YouTubeAdvertising"));
 const KickAdvertising = lazy(() => import("./pages/KickAdvertising"));
+const LivestreamClipping = lazy(() => import("./pages/LivestreamClipping"));
 const KickAnnonsering = lazy(() => import("./pages/KickAnnonsering"));
 const KickAnnonseringSverige = lazy(() => import("./pages/KickAnnonseringSverige"));
 const KickAnnoncering = lazy(() => import("./pages/KickAnnoncering"));
@@ -274,6 +275,7 @@ const App = () => {
               <Route path="/for-marketing-executives" element={<ForMarketingExecutives />} />
               <Route path="/youtube-advertising" element={<YouTubeAdvertising />} />
               <Route path="/kick-advertising" element={<KickAdvertising />} />
+              <Route path="/livestream-clipping" element={<LivestreamClipping />} />
               <Route path="/kick-annonsering" element={<KickAnnonsering />} />
               <Route path="/kick-annonsering-sverige" element={<KickAnnonseringSverige />} />
               <Route path="/kick-annoncering" element={<KickAnnoncering />} />
