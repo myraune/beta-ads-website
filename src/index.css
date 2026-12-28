@@ -513,3 +513,12 @@ html[data-nav] main#main-content {
   /* Captions and spec labels in coded panels: never below 12px on a phone. */
   main :is(.text-\[10px\],.text-\[10\.5px\],.text-\[11px\]) { font-size: 12px; }
 }
+
+/* Phone: blocks that sit side by side on desktop (streamer reactions, the three
+   demographics panels, top lists, parallel campaigns) become one swipe row
+   instead of a stack several screens tall. */
+@media (max-width: 767px) {
+  .phone-rail { display: flex !important; gap: 12px !important; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; margin-left: -24px; margin-right: -24px; padding: 0 24px 8px; scrollbar-width: none; }
+  .phone-rail::-webkit-scrollbar { display: none; }
+  .phone-rail > * { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; scroll-margin-left: 24px; }
+}

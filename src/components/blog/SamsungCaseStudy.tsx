@@ -283,7 +283,7 @@ const SamsungCaseStudy: React.FC = () => {
             <ArrowLeft className="w-4 h-4" /> Back to campaigns
           </Link>
 
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             {/* Left: headline */}
             <div>
               <div className="flex items-center gap-4 mb-8">
@@ -353,7 +353,7 @@ const SamsungCaseStudy: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 phone-rail">
 
             {/* ── S25 Ultra ── */}
             <div className="flex flex-col gap-6">
@@ -471,7 +471,7 @@ const SamsungCaseStudy: React.FC = () => {
           </div>
 
           {/* Ad creative - one per campaign */}
-          <div className="grid md:grid-cols-2 gap-5 mb-12">
+          <div className="grid grid-cols-2 gap-3 md:gap-5 mb-12">
             <button
               onClick={() => setActiveTab("s25")}
               className={`group text-left rounded-2xl overflow-hidden border bg-black transition-all duration-300 ${isS25 ? "border-primary/60 shadow-[0_0_0_1px_hsl(var(--primary)/0.3)]" : "border-border hover:border-foreground/30"}`}
@@ -523,7 +523,7 @@ const SamsungCaseStudy: React.FC = () => {
           </div>
 
           {/* iOS-style chart cards - campaign-aware */}
-          <div className="grid lg:grid-cols-2 gap-5 mb-5">
+          <div className="grid lg:grid-cols-2 gap-5 mb-5 phone-rail">
 
             {/* Card 1 - Reach (views-based, both campaigns) */}
             <div className="rounded-3xl border border-border/60 p-7 md:p-8">
@@ -583,7 +583,7 @@ const SamsungCaseStudy: React.FC = () => {
           </div>
 
           {/* Audience + top streamers row */}
-          <div className="grid lg:grid-cols-2 gap-5 mb-5">
+          <div className="grid lg:grid-cols-2 gap-5 mb-5 phone-rail">
 
             {/* Audience Profile */}
             <div className="rounded-3xl border border-border/60 p-7 md:p-8">
@@ -683,7 +683,7 @@ const SamsungCaseStudy: React.FC = () => {
       {/* ── MICRO-INFLUENCER SECTION ── */}
       <section className="relative overflow-hidden py-24 md:py-32 border-t border-border">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div ref={microRef} className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center transition-all duration-700 ${microVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <div ref={microRef} className={`grid lg:grid-cols-2 gap-8 lg:gap-16 items-center transition-all duration-700 ${microVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
             <div>
               <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3 block">Fold7 · Micro-Influencer Effect</span>
               <h2 className="text-3xl md:text-4xl font-light tracking-tight text-foreground mb-6">
@@ -722,7 +722,7 @@ const SamsungCaseStudy: React.FC = () => {
             <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3 block">Key Takeaways</span>
             <h2 className="text-3xl md:text-4xl font-light tracking-tight text-foreground">What two campaigns prove</h2>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 phone-rail">
             {insights.map((item, i) => (
               <div
                 key={item.title}

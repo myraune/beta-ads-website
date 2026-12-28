@@ -221,7 +221,7 @@ const SurfsharkFinlandCaseStudy: React.FC = () => {
 
       {/* ───────────── 02 + 03 Delivery and verification side by side ───────────── */}
       <Section id="delivery">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
           <div className="min-w-0">
             <SectionHead
               n="02"
@@ -296,7 +296,7 @@ const SurfsharkFinlandCaseStudy: React.FC = () => {
           title={<>We asked Finnish Twitch <Light>if they use a VPN</Light></>}
           lede={`The poll ran ${fmt(headline.polls)} times in the creators' own chats. Answering takes one click and nobody leaves the stream. ${fmt(headline.votes)} votes came in, and ${fmt(headline.chatMessagesDuringAds)} chat messages from ${fmt(headline.chatPeopleDuringAds)} people landed while the ad was on screen.`}
         />
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
           <div className="min-w-0">
             <blockquote className="mb-7">
               <p lang="fi" className="text-2xl md:text-[2rem] leading-[1.15] text-foreground">
@@ -359,7 +359,7 @@ const SurfsharkFinlandCaseStudy: React.FC = () => {
           title={<>The audience wrote <Light>the sales FAQ</Light></>}
           lede="We read every viewer message that mentioned Surfshark or VPN in the creators' chats, removed the bots and translated them from Finnish."
         />
-        <div className="grid md:grid-cols-2 xl:grid-cols-[0.9fr_0.9fr_1.4fr] gap-10 xl:gap-12 items-start">
+        <div className="grid md:grid-cols-2 xl:grid-cols-[0.9fr_0.9fr_1.4fr] gap-10 xl:gap-12 items-start phone-rail">
           <Panel>
             <div className="grid grid-cols-2 gap-x-6 gap-y-6 pb-7 border-b border-border">
               <Big size="text-3xl md:text-4xl" v={fmt(chat.messages)} l="viewer messages" />
@@ -436,7 +436,7 @@ const SurfsharkFinlandCaseStudy: React.FC = () => {
           title={<>A PC gaming audience, <Light>98% of it in Finland</Light></>}
           lede={`Every click is logged. Device, operating system and browser resolve on 99% of them (${fmt(clickAudience.resolvedOn)} click-log rows). Location resolves on ${geo.locatedShare} (${fmt(geo.located)} clicks), city on ${fmt(geo.cityResolved)}; geography shares are of the located clicks.`}
         />
-        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-10">
+        <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-x-10 gap-y-10 phone-rail">
           <Panel>
             <RankedBars title="Device" rows={clickAudience.device} scaleTo={100} labelWidth="4.5rem" />
             <div className="mt-7 rounded-[16px] bg-muted/60 p-5">
@@ -505,7 +505,7 @@ const SurfsharkFinlandCaseStudy: React.FC = () => {
 
       {/* ───────────── 08 Banner reach + 09 Takeaways side by side ───────────── */}
       <Section id="banner-reach">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
           <div className="min-w-0">
             <SectionHead
               n="08"
