@@ -155,7 +155,7 @@ const StreamFigure: React.FC<{ c: Copy; sorted: Term[] }> = ({ c, sorted }) => (
         <a
           key={s.n}
           href={`#${slug(s.term)}`}
-          className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+          className="group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none before:absolute before:-inset-[10px] before:content-['']"
           style={{ left: `${s.x}%`, top: `${s.y}%` }}
           aria-label={`${s.n}. ${s.term}`}
         >
