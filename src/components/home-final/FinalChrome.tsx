@@ -141,6 +141,15 @@ const NavDropdown: React.FC<{ label: string; id: string; panelClass?: string; ch
   const [armed, setArmed] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
+  // Also arm once the page has finished loading and gone quiet, so the media is
+  // already there on the first open instead of an empty frame filling in.
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 1101px)").matches) return;
+    let t = 0;
+    const later = () => { t = window.setTimeout(() => setArmed(true), 2500); };
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+    return () => { window.removeEventListener("load", later); clearTimeout(t); };
+  }, []);
   const close = () => setOpen(false);
   const arm = () => { if (!armed) setArmed(true); };
   return (
