@@ -20,7 +20,7 @@
 .bf.lc .lc-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
 .bf.lc .lc-steps>li{position:relative;display:flex;flex-direction:column}
 .bf.lc .lc-track{position:relative;display:block;margin-top:24px;height:24px}
-.bf.lc .lc-track:before{content:"";position:absolute;left:0;right:-32px;top:50%;height:1.5px;margin-top:-.75px;background:var(--sw)}
+.bf.lc .lc-track:before{content:"";position:absolute;left:0;right:-32px;top:50%;height:1.5px;margin-top:-.75px;background:var(--sw);opacity:.55}
 .bf.lc .lc-steps>li:last-child .lc-track:before{right:0;background:linear-gradient(90deg,var(--sw),transparent)}
 .bf.lc .lc-card{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
 .bf.lc .lc-card--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -134,3 +134,41 @@
   .bf.lc .lc-feedui p{font-size:9px;left:6px;right:26px;bottom:6px}
   .bf.lc .lc-feedui small{display:none}
 }
+
+/* Step track: a light runs 1 > 2 > 3 > 4, each dot lights as it arrives */
+.bf.lc .lc-track:after{content:"";position:absolute;left:0;top:50%;width:64px;height:3px;margin-top:-1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,#ff6b78,transparent);filter:drop-shadow(0 0 6px var(--sw));opacity:0}
+.bf.lc .lc-dot:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--sw);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .bf.lc .lc-track:after{animation:lcRun 4.8s linear infinite;animation-delay:calc(var(--i) * 1.2s)}
+  .bf.lc .lc-dot:after{animation:lcPing 4.8s ease-out infinite;animation-delay:calc(var(--i) * 1.2s)}
+  .bf.lc .lc-steps>li:last-child .lc-track:after{display:none}
+  .bf.lc .lc-mini li{animation:lcChat 4.8s ease-out infinite both}
+  .bf.lc .lc-mini li:nth-child(2){animation-delay:.5s}
+  .bf.lc .lc-mini li:nth-child(3){animation-delay:1s}
+  .bf.lc .lc-crop{animation:lcCrop 4.8s ease-in-out infinite}
+}
+@keyframes lcRun{0%{transform:translateX(0);opacity:0}4%{opacity:1}22%{transform:translateX(calc(var(--w,300px)));opacity:1}25%,100%{transform:translateX(calc(var(--w,300px)));opacity:0}}
+@keyframes lcPing{0%{transform:scale(.8);opacity:.9}20%{transform:scale(1.7);opacity:0}100%{opacity:0}}
+@keyframes lcChat{0%,6%{opacity:0;transform:translateY(6px)}12%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes lcCrop{0%,15%{left:20%}45%,65%{left:52%}95%,100%{left:20%}}
+.bf.lc .lc-steps>li{--w:calc(100% + 32px)}
+.bf.lc .lc-track{container-type:inline-size}
+.bf.lc .lc-track:after{--w:calc(100cqw + 32px - 64px)}
+
+/* Step cards */
+.bf.lc .lc-card--img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bf.lc .lc-count{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:7px;background:rgba(10,10,12,.78);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:11.5px;font-weight:600}
+.bf.lc .lc-count b{color:#fff;margin-right:3px}
+.bf.lc .lc-mini{left:auto;right:8px;bottom:8px;width:62%;padding:8px 10px;font-size:11.5px}
+.bf.lc .lc-crop{position:absolute;top:6%;bottom:6%;left:36%;aspect-ratio:9/16;border-radius:8px;border:2px solid var(--sw);box-shadow:0 0 0 999px rgba(6,6,8,.62),0 0 24px rgba(232,57,74,.45)}
+.bf.lc .lc-crop i{position:absolute;left:6px;top:6px;padding:1px 5px;border-radius:4px;background:var(--sw);color:#fff;font-style:normal;font-size:10px;font-weight:700}
+.bf.lc .lc-card--three{gap:3%}
+.bf.lc .lc-p{position:relative;height:72%}
+.bf.lc .lc-p .lc-phone{height:100%;border-radius:10px}
+.bf.lc .lc-badge{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#111114;border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.bf.lc .lc-badge .mark,.bf.lc .lc-badge .lc-tt{width:17px;height:17px}
+.bf.lc .lc-tt{display:inline-grid;color:#fff}
+.bf.lc .lc-tt .mark{width:100%;height:100%;filter:drop-shadow(-1px -1px 0 #25F4EE) drop-shadow(1px 1px 0 #FE2C55)}
+.bf.lc .lc-flow__feed em{display:flex;align-items:center;gap:8px}
+.bf.lc .lc-flow__feed em .mark,.bf.lc .lc-flow__feed em .lc-tt{width:18px;height:18px;flex:none}
+.bf.lc .lc-flow__feed em .lc-tt{color:var(--ink)}

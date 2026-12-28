@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { SEO } from "@/components/SEO";
 import { faqLd } from "@/components/working/shared";
 import { A, Arrow } from "@/components/home-final/FinalChrome";
+import { TikTokMark } from "@/components/home-final/marks";
 import "@/components/home-final/home-final.css";
 import "@/components/home-final/home-wide.css";
 import "./livestream-clipping.css";
@@ -15,6 +16,29 @@ import "./livestream-clipping.css";
 
 const C = "/lovable-uploads/clipping";
 const PLAN = "mailto:sales@beta-ads.no?subject=" + encodeURIComponent("Clipping plan for our next campaign") + "&body=" + encodeURIComponent("Product:\nMarket:\nLaunch date:\n");
+
+/* Platform marks. TikTok is the homepage glyph; Instagram and YouTube Shorts
+   are drawn on the same 24 grid in their brand colours. */
+const InstaMark = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="mark">
+    <defs><linearGradient id="lcIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FEDA75" /><stop offset=".35" stopColor="#FA7E1E" /><stop offset=".6" stopColor="#D62976" /><stop offset="1" stopColor="#4F5BD5" /></linearGradient></defs>
+    <rect width="24" height="24" rx="6.5" fill="url(#lcIg)" />
+    <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" strokeWidth="1.8" />
+    <circle cx="16.3" cy="7.7" r="1" fill="#fff" />
+  </svg>
+);
+const ShortsMark = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="mark">
+    <g fill="#FF0000">
+      <rect x="6.5" y="1.2" width="11" height="13" rx="5.5" transform="rotate(-30 12 7.7)" />
+      <rect x="6.5" y="9.8" width="11" height="13" rx="5.5" transform="rotate(-30 12 16.3)" />
+    </g>
+    <path fill="#fff" d="M10 8.6v6.8l5.6-3.4z" />
+  </svg>
+);
+const TikTok = () => <span className="lc-tt"><TikTokMark /></span>;
+const MARK: Record<string, React.FC> = { TikTok, "Instagram Reels": InstaMark, "YouTube Shorts": ShortsMark };
 
 /* A vertical clip dressed like a short video feed: caption, account, the
    right-hand action rail and a paid-partnership label. */
@@ -102,7 +126,7 @@ const Flow: React.FC = () => {
           {FEEDS.map((f, i) => (
             <li key={f.p} ref={(el) => { phones.current[i] = el; }}>
               <Phone n={f.n} ui={f.ui} />
-              <em>{f.p}</em>
+              <em>{React.createElement(MARK[f.p])}{f.p}</em>
             </li>
           ))}
         </ol>
@@ -123,15 +147,34 @@ const Flow: React.FC = () => {
 };
 
 const STEPS = [
-  { t: "Send the product", d: "We ship your product to 20+ streamers in your market, and your animation runs on every stream.", v: <div className="lc-card lc-card--img"><img src={`${C}/stream-battery.webp`} alt="" loading="lazy" /></div> },
+  { t: "Send the product", d: "We ship your product to 20+ streamers in your market, and your animation runs on every stream.", v: (
+    <div className="lc-card lc-card--img">
+      <video src={`${C}/stream-battery.mp4`} poster={`${C}/stream-battery.webp`} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
+      <span className="lc-count"><b>20+</b> streams</span>
+    </div>
+  ) },
   { t: "Tested live", d: "Each streamer opens it on stream and reacts for real, while chat joins in and types your command.", v: (
     <div className="lc-card lc-card--img">
       <img src={`${C}/taste-react.webp`} alt="" loading="lazy" />
       <ol className="lc-mini" aria-hidden="true"><li><b>erraa</b>his FACE</li><li><b>kva3w</b>W drink</li><li className="ask"><b>queendr82</b><code>!taste</code></li></ol>
     </div>
   ) },
-  { t: "Clipped", d: "We cut the best moments from every stream into vertical clips, ready to post.", v: <div className="lc-card lc-card--dark"><Phone n={2} play={false} /></div> },
-  { t: "Thousands of clips", d: "Clip creators post them across TikTok, Instagram Reels and YouTube Shorts, so far more people see it.", v: <div className="lc-card lc-card--dark lc-card--three"><Phone n={3} play={false} /><Phone n={7} play={false} /><Phone n={4} play={false} /></div> },
+  { t: "Clipped", d: "We cut the best moments from every stream into vertical clips, ready to post.", v: (
+    <div className="lc-card lc-card--img lc-card--cut">
+      <img src={`${C}/taste-react.webp`} alt="" loading="lazy" />
+      <span className="lc-crop" aria-hidden="true"><i>9:16</i></span>
+    </div>
+  ) },
+  { t: "Thousands of clips", d: "Clip creators post them across TikTok, Instagram Reels and YouTube Shorts, so far more people see it.", v: (
+    <div className="lc-card lc-card--dark lc-card--three">
+      {([[3, "TikTok"], [7, "Instagram Reels"], [4, "YouTube Shorts"]] as const).map(([n, p]) => (
+        <div key={p} className="lc-p">
+          <Phone n={n} play={false} />
+          <span className="lc-badge">{React.createElement(MARK[p])}</span>
+        </div>
+      ))}
+    </div>
+  ) },
 ];
 
 const FAQS = [
@@ -177,7 +220,7 @@ const LivestreamClipping: React.FC = () => (
       </header>
       <ol className="lc-steps">
         {STEPS.map((s, i) => (
-          <li key={s.t}>
+          <li key={s.t} style={{ "--i": i } as React.CSSProperties}>
             {s.v}
             <span className="lc-track"><span className="lc-dot">{i + 1}</span></span>
             <b>{s.t}</b>
