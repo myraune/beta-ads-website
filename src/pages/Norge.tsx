@@ -1,37 +1,61 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, Clapperboard, PenTool, RotateCcw, Users } from "lucide-react";
+import { ArrowRight, BarChart3, Check, Clapperboard, PenTool, Radio, Target, Users, Wallet, type LucideIcon } from "lucide-react";
 import { SEO } from "@/components/SEO";
-import { LazyVideo } from "@/components/home/LazyVideo";
 import { KickMark, TwitchMark, YouTubeMark } from "@/components/home-final/marks";
 
 /**
- * Norwegian landing page and hreflang twin of the homepage. It shows the
- * product before it explains it: a real campaign in the hero, the Samsung wall,
- * then every Norwegian campaign with a frame from the stream. Red marks the ad,
- * and only the ad, in the hero and in the three drawings.
+ * Norwegian landing page. The homepage shows the product; this page explains
+ * Twitch advertising to someone who has never bought it. Every section heading
+ * is a question people ask, answered in one or two lines with a picture.
+ * Agency and price queries belong to /twitch-byra-norge and
+ * /twitch-annonsering-pris, so this page links there instead of competing.
+ * Red marks the ad: in the numbered picture and in the three drawings.
  */
 
 const BOOKING = "https://calendar.app.google/coW5NLQJtLxfRer19";
 
-const logos = [
-  ["Samsung", "/lovable-uploads/logo-samsung.png"],
-  ["Shure", "/lovable-uploads/logo-shure.png"],
-  ["Komplett", "/lovable-uploads/logo-komplett.png"],
-  ["Høyskolen Kristiania", "/lovable-uploads/logo-kristiania-mark.svg"],
-  ["NKI", "/lovable-uploads/logo-nki.svg"],
-  ["Gokstad Akademiet", "/lovable-uploads/logo-gokstad.webp"],
-  ["Saily", "/lovable-uploads/logo-saily.png"],
+/* Marker positions are per cent of the 1280x720 picture. */
+const steps: { x: number; y: number; t: string; d: string }[] = [
+  { x: 36, y: 24, t: "En streamer sender direkte", d: "Her er det DannizTV. Seerne ser på og chatter samtidig." },
+  { x: 25, y: 45, t: "Annonsen din ligger i bildet", d: "Den avbryter ikke sendingen, og seerne kan ikke hoppe over den." },
+  { x: 38.5, y: 64.5, t: "Seeren skriver en kommando", d: "I denne kampanjen er det !kristiania." },
+  { x: 77.5, y: 86.7, t: "Lenken din kommer i chatten", d: "Seeren trykker og havner på nettsiden din." },
+];
+
+const you: [LucideIcon, string][] = [
+  [Target, "Forteller hvem dere vil nå"],
+  [Wallet, "Setter budsjettet"],
+  [Check, "Godkjenner annonsen og streamerne"],
+];
+const we: [LucideIcon, string][] = [
+  [Users, "Finner streamere som passer"],
+  [PenTool, "Lager annonsen"],
+  [Radio, "Får den inn i sendingene"],
+  [Clapperboard, "Tar opp hver visning som et klipp"],
+  [BarChart3, "Viser visninger og klikk mens det går"],
+];
+
+/* Followers: Twitch, rounded, from src/data/norskeStreamere.ts. Not imported:
+   the full data file is far too heavy for six names. */
+const streamers: [handle: string, name: string, followers: string][] = [
+  ["mrsavage", "MrSavage", "4,6 mill. følgere"],
+  ["knut", "Knut", "419 000 følgere"],
+  ["thomaspaste", "thomasPASTE", "52 000 følgere"],
+  ["jonieboi", "Jonieboi", "24 000 følgere"],
+  ["miiebiie", "MiieBiie", "9 800 følgere"],
+  ["linktona", "Linktona", "7 700 følgere"],
 ];
 
 /* Headline results as published on each case page. */
-const campaigns: { brand: string; to: string; result: string; img: string; video?: string }[] = [
-  { brand: "Høyskolen Kristiania", to: "/case-study/kristiania", result: "599 252 visninger", img: "/home/gal-kristiania.webp", video: "/home/gal-kristiania.mp4" },
-  { brand: "NKI", to: "/case-study/nki", result: "220 003 visninger", img: "/home/gal-nki.webp", video: "/home/gal-nki.mp4" },
-  { brand: "Shure", to: "/case-study/shure", result: "182 554 visninger", img: "/lovable-uploads/home-case-shure.webp" },
-  { brand: "Komplett", to: "/case-study/komplett", result: "151 278 visninger", img: "/home/komplett-stream.webp", video: "/home/komplett-stream.mp4" },
-  { brand: "Saily", to: "/case-study/saily", result: "102 794 visninger", img: "/lovable-uploads/home-case-saily.webp" },
-  { brand: "Gokstad Akademiet", to: "/case-study/gokstad", result: "Over 100 000 visninger", img: "/home/gal-gokstad.webp", video: "/home/gal-gokstad.mp4" },
+const campaigns: { brand: string; to: string; views: number; label: string; logo: string }[] = [
+  { brand: "Samsung", to: "/case-study/samsung", views: 800185, label: "800 185", logo: "/lovable-uploads/logo-samsung.png" },
+  { brand: "Høyskolen Kristiania", to: "/case-study/kristiania", views: 599252, label: "599 252", logo: "/lovable-uploads/logo-kristiania-mark.svg" },
+  { brand: "NKI", to: "/case-study/nki", views: 220003, label: "220 003", logo: "/lovable-uploads/logo-nki.svg" },
+  { brand: "Shure", to: "/case-study/shure", views: 182554, label: "182 554", logo: "/lovable-uploads/logo-shure.png" },
+  { brand: "Komplett", to: "/case-study/komplett", views: 151278, label: "151 278", logo: "/lovable-uploads/logo-komplett.png" },
+  { brand: "Saily", to: "/case-study/saily", views: 102794, label: "102 794", logo: "/lovable-uploads/logo-saily.png" },
+  { brand: "Gokstad Akademiet", to: "/case-study/gokstad", views: 100000, label: "100 000+", logo: "/lovable-uploads/logo-gokstad.webp" },
 ];
 
 /* Line drawings of a stream. `text-signal` is the ad, everything else is the stream. */
@@ -106,14 +130,6 @@ const waysToBuy: { title: string; body: string; price: string; link: [string, st
   },
 ];
 
-const included = [
-  { icon: Users, t: "Streamerne", d: "Vi finner dem ut fra land, språk og spill. Du godkjenner listen." },
-  { icon: PenTool, t: "Annonsen", d: "Vi designer og animerer den. Du godkjenner før den går ut." },
-  { icon: Clapperboard, t: "Beviset", d: "Hver visning tas opp som et klipp." },
-  { icon: BarChart3, t: "Rapporten", d: "Visninger, klikk og klikkrate per streamer, mens kampanjen går." },
-  { icon: RotateCcw, t: "Pengene tilbake", d: "Du får igjen for visninger som ikke blir levert." },
-];
-
 const reading: [string, string][] = [
   ["/blog/twitch-annonsering-norge-guide", "Guide til Twitch-annonsering i Norge"],
   ["/twitch-byra-norge", "Slik velger du Twitch-byrå"],
@@ -122,6 +138,7 @@ const reading: [string, string][] = [
 
 const wrap = "max-w-7xl mx-auto px-6 lg:px-12";
 const h2 = "text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-foreground leading-[1.1]";
+const lead = "mt-4 text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl";
 const textLink = "inline-flex items-center gap-2 text-sm font-medium text-foreground hover:gap-3 transition-all";
 
 const BookButton = ({ inverted = false }: { inverted?: boolean }) => (
@@ -135,6 +152,24 @@ const BookButton = ({ inverted = false }: { inverted?: boolean }) => (
   >
     Book en prat <ArrowRight size={14} />
   </a>
+);
+
+const Numeral = ({ n, className = "" }: { n: number; className?: string }) => (
+  <span className={`grid place-items-center w-6 h-6 lg:w-8 lg:h-8 rounded-full bg-signal text-white text-xs lg:text-sm font-bold ${className}`}>{n}</span>
+);
+
+const TaskList = ({ title, items }: { title: string; items: [LucideIcon, string][] }) => (
+  <div>
+    <h3 className="text-lg font-semibold text-foreground pb-4 border-b border-foreground">{title}</h3>
+    <ul className="list-none m-0 p-0">
+      {items.map(([Icon, t]) => (
+        <li key={t} className="flex items-center gap-4 py-4 border-b border-border text-base text-foreground">
+          <Icon className="w-6 h-6 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          {t}
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
 /* One list for both the page and the FAQPage schema, so they cannot drift apart. */
@@ -184,8 +219,8 @@ const faqs: { q: string; a: string }[] = [
 const Norge: React.FC = () => (
     <div className="min-h-screen">
       <SEO
-        title="Twitch-byrå og Twitch-annonsering i Norge | Beta Ads"
-        description="Twitch-annonsering for norske merkevarer. Samsung, Shure, Komplett og NKI har kjørt kampanjer via Beta Ads, med streamere fra 39 000+ i Streamer Explorer."
+        title="Twitch i Norge: slik fungerer reklame i livestreams | Beta Ads"
+        description="Hva Twitch er, hvem som ser på i Norge, og hvordan en annonse havner i en direktesending. Med ekte kampanjer, priser fra 100 000 kr og svar på vanlige spørsmål."
         canonical="/norge"
         locale="no"
         ogImageAlt="Beta Ads - native Twitch-annonsering for norske merkevarer"
@@ -198,9 +233,9 @@ const Norge: React.FC = () => (
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Twitch-annonsering i Norge - Beta Ads",
+            name: "Slik fungerer reklame på Twitch i Norge",
             description:
-              "Norsk markeds-landingsside for native Twitch-annonsering. Verifiserte kampanjer for Samsung, Shure, Komplett, Kristiania og NKI.",
+              "Forklarer hvordan reklame i direktesendinger på Twitch fungerer i Norge, med eksempler, publikumstall og pris.",
             url: "https://beta-ads.no/norge",
             inLanguage: "no",
             isPartOf: { "@id": "https://beta-ads.no/#website" },
@@ -232,115 +267,153 @@ const Norge: React.FC = () => (
         ]}
       />
 
-      {/* ── TOPP: en ekte kampanje ── */}
-      <section className={`${wrap} pt-28 lg:pt-36 pb-14 lg:pb-20`}>
-        <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-14 items-center">
-          <div>
-            <h1 className="text-[2.1rem] sm:text-5xl xl:text-[3.3rem] font-bold leading-[1.06] tracking-tight text-foreground mb-5">
-              <span className="whitespace-nowrap">Twitch-annonsering</span>{" "}
-              <span className="hl">for norske merkevarer.</span>
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed mb-8 max-w-md">
-              Annonsen ligger i bildet mens streameren sender. Seerne kan ikke hoppe over den.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <BookButton />
-              <Link to="/twitch-annonsering-pris" className={textLink}>
-                Fra 100 000 kr <ArrowRight size={14} />
-              </Link>
-            </div>
-          </div>
+      {/* ── SLIK FUNGERER DET ── */}
+      <section className={`${wrap} pt-28 lg:pt-32 pb-16 lg:pb-24`}>
+        <h1 className="text-[2.1rem] sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight text-foreground max-w-4xl">
+          Slik fungerer reklame <span className="hl whitespace-nowrap">på Twitch i Norge</span>
+        </h1>
+        <p className="mt-5 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+          På Twitch sender folk direkte, og seerne chatter med dem. Vi legger annonsen din inn i sendingen.
+        </p>
+        <div className="mt-10 lg:mt-12 grid lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-center">
           <figure className="m-0">
-            <div className="relative aspect-video rounded-2xl overflow-hidden bg-muted">
-              <LazyVideo
-                src="/home/samsung-s25-stream-loop.mp4"
-                poster="/home/samsung-s25-stream-loop-1280.webp"
-                label="Samsung-annonse nede til venstre i en norsk Twitch-sending"
-                className="w-full h-full object-cover"
+            <div className="relative -mx-6 sm:mx-0 sm:rounded-2xl overflow-hidden">
+              <img
+                src="/lovable-uploads/home-case-kristiania.webp"
+                alt="En Twitch-side der Høyskolen Kristianias annonse ligger nederst i sendingen, med kommandoen !kristiania under og svaret i chatten"
+                width={1280}
+                height={720}
+                loading="eager"
+                className="block w-full h-auto"
               />
-              <div className="absolute left-[4%] top-[55%] w-[24%] h-[38%] rounded-lg border-2 border-signal pointer-events-none" aria-hidden="true">
-                <span className="absolute left-[-2px] bottom-full mb-1.5 rounded-md bg-signal px-2 py-0.5 text-xs font-semibold text-white">
-                  Annonsen
+              {steps.map((s, i) => (
+                <span key={s.t} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${s.x}%`, top: `${s.y}%` }} aria-hidden="true">
+                  <Numeral n={i + 1} className="ring-2 ring-white" />
                 </span>
-              </div>
+              ))}
             </div>
             <figcaption className="mt-3 text-sm text-muted-foreground">
-              Samsung Galaxy S25 Ultra i en norsk sending
+              Eksempel: Høyskolen Kristiania hos en norsk streamer
             </figcaption>
           </figure>
-        </div>
-        <ul className="list-none m-0 p-0 mt-14 lg:mt-20 grid grid-cols-4 lg:grid-cols-7 gap-x-6 gap-y-8 items-center">
-          {logos.map(([name, src]) => (
-            <li key={name} className="flex justify-center lg:justify-start">
-              <img
-                src={src}
-                alt={name}
-                className="max-h-5 lg:max-h-7 max-w-[64px] lg:max-w-[84px] w-auto object-contain opacity-70 [filter:brightness(0)] dark:[filter:brightness(0)_invert(1)]"
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* ── SAMSUNG ── */}
-      <section className={`${wrap} py-14 lg:py-20`}>
-        <Link to="/case-study/samsung" className="group dark block rounded-3xl overflow-hidden bg-card">
-          <LazyVideo
-            src="/home/samsung-s25-wall-loop.mp4"
-            poster="/home/samsung-s25-wall-loop-1280.webp"
-            label="25 norske sendinger med Samsung-annonsen samtidig"
-            className="block w-full aspect-video lg:aspect-[2/1] object-cover"
-          />
-          <div className="p-6 md:p-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <h2 className="text-2xl md:text-4xl font-light tracking-tight text-foreground leading-[1.1]">
-                Samsung, i mange sendinger samtidig
-              </h2>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-foreground group-hover:gap-3 transition-all">
-                Se hele kampanjen <ArrowRight size={14} />
-              </span>
-            </div>
-            <dl className="m-0 flex gap-8 md:gap-12 shrink-0">
-              {[["800 185", "fullførte visninger"], ["71", "streamerplasser"]].map(([v, l]) => (
-                <div key={l} className="flex flex-col-reverse">
-                  <dt className="text-sm text-muted-foreground">{l}</dt>
-                  <dd className="m-0 text-3xl md:text-5xl font-bold tracking-tight text-foreground">{v}</dd>
+          <ol className="list-none m-0 p-0 grid gap-6">
+            {steps.map((s, i) => (
+              <li key={s.t} className="flex gap-4">
+                <Numeral n={i + 1} className="shrink-0 mt-0.5" />
+                <div>
+                  <h2 className="text-base lg:text-lg font-semibold text-foreground leading-snug">{s.t}</h2>
+                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{s.d}</p>
                 </div>
-              ))}
-            </dl>
-          </div>
-        </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      {/* ── KAMPANJENE ── */}
-      <section className={`${wrap} py-14 lg:py-20`}>
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-          <h2 className={h2}>Seks andre kampanjer i Norge</h2>
-          <Link to="/case-studies" className={textLink}>
-            Alle kampanjer <ArrowRight size={14} />
-          </Link>
+      {/* ── HVA GJØR VI ── */}
+      <section className="border-t border-border">
+        <div className={`${wrap} py-16 lg:py-24 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-start`}>
+          <div>
+            <h2 className={h2}>Hva gjør Beta Ads?</h2>
+            <p className={lead}>
+              Vi er et norsk byrå som bare jobber med reklame i direktesendinger. Dere tar tre valg, og vi gjør resten.
+            </p>
+            <div className="mt-8">
+              <BookButton />
+            </div>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-10">
+            <TaskList title="Dere" items={you} />
+            <TaskList title="Vi" items={we} />
+          </div>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 lg:gap-x-6 lg:gap-y-10">
-          {campaigns.map((c) => (
-            <Link key={c.brand} to={c.to} className="group block">
-              <div className="aspect-video rounded-xl lg:rounded-2xl overflow-hidden bg-muted">
-                {c.video ? (
-                  <LazyVideo src={c.video} poster={c.img} label={`${c.brand} i en sending`} className="w-full h-full object-cover" />
-                ) : (
-                  <img src={c.img} alt={`${c.brand} i en sending`} loading="lazy" width={1280} height={720} className="w-full h-full object-cover" />
-                )}
-              </div>
-              <h3 className="mt-3 text-base font-semibold text-foreground group-hover:underline underline-offset-4">{c.brand}</h3>
-              <p className="text-sm text-muted-foreground">{c.result}</p>
+      </section>
+
+      {/* ── HVEM SENDER ── */}
+      <section className="border-t border-border">
+        <div className={`${wrap} py-16 lg:py-24`}>
+          <h2 className={h2}>Hvem sender på Twitch i Norge?</h2>
+          <p className={lead}>
+            Det sendes rundt 504 000 timer på norsk i året. Noen spiller, andre prater, trener eller reiser. Her er seks av navnene.
+          </p>
+          <ul className="list-none m-0 p-0 mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-8 lg:gap-x-6">
+            {streamers.map(([handle, name, followers]) => (
+              <li key={handle}>
+                <Link to={`/streamere/${handle}`} className="group block">
+                  <img
+                    src={`/lovable-uploads/creators/sm/${handle}.jpg`}
+                    alt={name}
+                    loading="lazy"
+                    width={300}
+                    height={300}
+                    className="block w-full aspect-square object-cover rounded-2xl bg-muted"
+                  />
+                  <h3 className="mt-3 text-base font-semibold text-foreground group-hover:underline underline-offset-4">{name}</h3>
+                  <p className="text-sm text-muted-foreground">{followers}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-10 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
+            <Link to="/blog/norske-twitch-streamere-2026" className={textLink}>
+              Flere norske streamere <ArrowRight size={14} />
             </Link>
-          ))}
+            <p className="text-xs text-muted-foreground max-w-xl">
+              Et utvalg, ikke streamere vi representerer. Timer: SullyGnome, juli 2026. Følgere: Twitch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── HVEM SER PÅ, OG HVOR MANGE ── */}
+      <section className="border-t border-border">
+        <div className={`${wrap} py-16 lg:py-24 grid lg:grid-cols-2 gap-16 lg:gap-20 items-start`}>
+          <div>
+            <h2 className={h2}>Hvem ser på?</h2>
+            <p className={lead}>
+              Da Norstat annonserte med oss, var 76 av 100 seere mellom 18 og 24 år. Fordelingen varierer fra streamer til streamer.
+            </p>
+            <svg viewBox="0 0 400 200" className="mt-8 block w-full max-w-md h-auto text-foreground" role="img" aria-label="76 av 100 seere var mellom 18 og 24 år">
+              {Array.from({ length: 100 }, (_, i) => (
+                <g key={i} transform={`translate(${(i % 20) * 20 + 10} ${Math.floor(i / 20) * 40 + 9})`} fill="currentColor" opacity={i < 76 ? 1 : 0.2}>
+                  <circle r="5" />
+                  <path d="M-7 21v-7a7 7 0 0 1 14 0v7z" />
+                </g>
+              ))}
+            </svg>
+            <Link to="/case-study/norstat" className={`${textLink} mt-8`}>
+              Se Norstat-kampanjen <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div>
+            <h2 className={h2}>Hvor mange ser annonsen?</h2>
+            <p className={lead}>Visninger i sju norske kampanjer vi har kjørt.</p>
+            <ul className="list-none m-0 p-0 mt-8">
+              {campaigns.map((c) => (
+                <li key={c.brand}>
+                  <Link to={c.to} className="group grid grid-cols-[72px_minmax(0,1fr)_78px] sm:grid-cols-[96px_minmax(0,1fr)_84px] items-center gap-4 py-3" aria-label={`${c.brand}: ${c.label} visninger`}>
+                    <img
+                      src={c.logo}
+                      alt=""
+                      loading="lazy"
+                      className="max-h-6 max-w-full w-auto object-contain [filter:brightness(0)] dark:[filter:brightness(0)_invert(1)]"
+                    />
+                    <span className="h-3 rounded-full bg-muted overflow-hidden">
+                      <span className="block h-full rounded-full bg-foreground" style={{ width: `${(c.views / 800185) * 100}%` }} />
+                    </span>
+                    <span className="text-sm font-semibold text-foreground tabular-nums text-right group-hover:underline underline-offset-4">{c.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* ── TRE MÅTER ── */}
       <section className="border-t border-border">
         <div className={`${wrap} py-16 lg:py-24`}>
-          <h2 className={`${h2} mb-3`}>Tre måter å annonsere på Twitch</h2>
+          <h2 className={`${h2} mb-3`}>Hvilke måter kan du annonsere på Twitch?</h2>
           <p className="flex items-center gap-2 text-sm text-muted-foreground mb-10 lg:mb-12">
             <span className="w-3 h-3 rounded-sm bg-signal" aria-hidden="true" /> Rødt er annonsen
           </p>
@@ -362,32 +435,26 @@ const Norge: React.FC = () => (
 
       {/* ── PRIS ── */}
       <section className="border-t border-border">
-        <div className={`${wrap} py-16 lg:py-24 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-12 lg:gap-20 items-start`}>
+        <div className={`${wrap} py-16 lg:py-24 grid lg:grid-cols-2 gap-10 lg:gap-20 items-end`}>
           <div>
-            <h2 className={h2}>En kampanje starter på</h2>
-            <p className="mt-2 text-5xl md:text-7xl font-bold tracking-tight text-foreground">100 000 kr</p>
-            <p className="mt-5 text-base text-muted-foreground leading-relaxed max-w-md">
-              Det blir 100 til 300 kr per 1 000 visninger, og du betaler bare for dem som faktisk ble spilt av.
-            </p>
-            <ul className="list-none m-0 p-0 mt-8 flex flex-wrap gap-x-7 gap-y-4">
-              {([["Twitch", TwitchMark], ["YouTube", YouTubeMark], ["Kick", KickMark]] as [string, React.FC][]).map(([name, Mark]) => (
-                <li key={name} className="flex items-center gap-2.5 text-sm font-medium text-foreground [&_svg]:w-6 [&_svg]:h-6">
-                  <Mark /> {name}
-                </li>
-              ))}
-            </ul>
+            <h2 className={h2}>Hva koster det?</h2>
+            <p className="mt-4 text-5xl md:text-7xl font-bold tracking-tight text-foreground">Fra 100 000 kr</p>
           </div>
-          <ul className="list-none m-0 p-0">
-            {included.map(({ icon: Icon, t, d }) => (
-              <li key={t} className="flex gap-5 py-5 border-b border-border first:pt-0 last:border-b-0">
-                <Icon className="w-6 h-6 shrink-0 text-foreground" strokeWidth={1.5} aria-hidden="true" />
-                <div>
-                  <h3 className="text-base font-semibold text-foreground">{t}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
+              Det blir 100 til 300 kr per 1 000 visninger. Du betaler bare for visninger som faktisk ble spilt av.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
+              {([["Twitch", TwitchMark], ["YouTube", YouTubeMark], ["Kick", KickMark]] as [string, React.FC][]).map(([name, Mark]) => (
+                <span key={name} className="flex items-center gap-2.5 text-sm font-medium text-foreground [&_svg]:w-6 [&_svg]:h-6">
+                  <Mark /> {name}
+                </span>
+              ))}
+            </div>
+            <Link to="/twitch-annonsering-pris" className={`${textLink} mt-8`}>
+              Slik settes prisen <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
       </section>
 
