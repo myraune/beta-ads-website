@@ -16,6 +16,7 @@ import { EngineSection } from "./EngineSection";
 import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
 import { FormatsSection } from "./FormatsSection";
+import { ClipSection } from "./ClipSection";
 import { ChapterNav } from "./ChapterNav";
 import "./enter.css";
 import { SiteIntro } from "./SiteIntro";
@@ -102,6 +103,8 @@ export const HomeFinal: React.FC = () => {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const drawRef = useRef<() => void>(() => {});
   const goRef = useRef<(i: number) => void>(() => {});
+  // Touch start point on the hero player, for a sideways swipe to switch concept.
+  const swipeRef = useRef<{ x: number; y: number } | null>(null);
   const hpRef = useRef<HTMLDivElement>(null);
   const [clip, setClip] = useState(0);
   // Counts switches, so the chat re-mounts (and plays in) even when the films
@@ -259,7 +262,16 @@ export const HomeFinal: React.FC = () => {
                   <span className="hp-right">Rendered in OBS</span>
                 </div>
                 <div className="hp-body">
-                  <div className="hp-player">
+                  <div
+                    className="hp-player"
+                    onTouchStart={(e) => { const t = e.touches[0]; swipeRef.current = { x: t.clientX, y: t.clientY }; }}
+                    onTouchEnd={(e) => {
+                      const s = swipeRef.current; swipeRef.current = null;
+                      if (!s || !canSwitch) return;
+                      const t = e.changedTouches[0]; const dx = t.clientX - s.x, dy = t.clientY - s.y;
+                      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goRef.current(clip + (dx < 0 ? 1 : -1));
+                    }}
+                  >
                     <video
                       id="hp-src"
                       className="hp-src"
@@ -328,6 +340,7 @@ export const HomeFinal: React.FC = () => {
         <div className="band band--light band--paper band--from-page">
           <EngineSection />
           <FormatsSection />
+          <ClipSection />
         </div>
 
         <div className="band band--light band--paper band--from-paper">

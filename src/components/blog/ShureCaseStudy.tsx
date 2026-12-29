@@ -196,7 +196,7 @@ const ShureCaseStudy: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div
             ref={bodyRef}
-            className={`grid lg:grid-cols-2 gap-16 items-start transition-all duration-700 ${
+            className={`grid lg:grid-cols-2 gap-8 lg:gap-16 items-start transition-all duration-700 ${
               bodyVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -272,7 +272,7 @@ const ShureCaseStudy: React.FC = () => {
               throughout the run.
             </p>
 
-            <div className="grid md:grid-cols-2 gap-12 mb-12">
+            <div className="grid md:grid-cols-2 gap-12 mb-12 phone-rail">
               <div>
                 <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-4 block">
                   Streamer breakdown
@@ -362,7 +362,7 @@ const ShureCaseStudy: React.FC = () => {
               Depth beats breadth - 48K unique creators &amp; creator-curious reached
             </h2>
 
-            <div className="grid lg:grid-cols-3 gap-10 lg:gap-14">
+            <div className="grid lg:grid-cols-3 gap-10 lg:gap-14 phone-rail">
               <div>
                 <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-5 block">
                   Top regions (NO)
@@ -474,7 +474,7 @@ const ShureCaseStudy: React.FC = () => {
               <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-6 block">
                 Campaign moments
               </span>
-              <div className="grid md:grid-cols-4 gap-6 overflow-hidden">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6 md:gap-6 overflow-hidden">
                 {timeline.map((m, i) => (
                   <div key={m.date} className="relative">
                     {i < timeline.length - 1 && (
@@ -504,7 +504,7 @@ const ShureCaseStudy: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
             <div>
               <span
                 className="text-xs font-semibold tracking-widest uppercase mb-3 block"

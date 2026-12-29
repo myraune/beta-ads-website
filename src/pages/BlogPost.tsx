@@ -263,7 +263,10 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
   const isDentsuGamingReport = post.translationGroup === "dentsu-2025-gaming-trends-report-nordic-twitch-advertising";
   const postLocale = resolvePostLocale(post);
   const uiLabels = blogUiLabels(postLocale);
-  const displayDate = formatPostDate(post.dateISO, postLocale);
+  const UPDATED_LABEL: Record<string, string> = { en: "Updated", no: "Oppdatert", sv: "Uppdaterad", da: "Opdateret", fi: "Päivitetty" };
+  const displayDate = post.modifiedISO
+    ? `${UPDATED_LABEL[postLocale] ?? UPDATED_LABEL.en} ${formatPostDate(post.modifiedISO, postLocale)}`
+    : formatPostDate(post.dateISO, postLocale);
   // hreflang cluster: link every language version of this article (posts that
   // share a translationGroup) so Google serves the right language per country.
   // Read from blogPostsMeta, not blogPosts: blogPosts only holds the locales
@@ -297,7 +300,7 @@ const BlogPostView: React.FC<{ post: BlogPost; slug: string }> = ({ post, slug }
   // (schema overhaul, internal-link additions, etc.) so dateModified / sitemap
   // lastmod signals are consistent.
   const GLOBAL_MODIFIED = "2026-05-11";
-  const dateModified = post.dateISO > GLOBAL_MODIFIED ? post.dateISO : GLOBAL_MODIFIED;
+  const dateModified = [post.dateISO, post.modifiedISO ?? "", GLOBAL_MODIFIED].sort().pop()!;
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
   const handleShare = (platform: string) => {

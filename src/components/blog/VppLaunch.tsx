@@ -121,17 +121,17 @@ export const VppLaunch: React.FC<{ lang?: Lang }> = ({ lang = "en" }) => {
         </div>
       </section>
 
-      <section className="border-t border-border py-16 md:py-24 bg-foreground text-background">
+      <section className="border-t border-border py-16 md:py-24">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-6">{t.clipsH}</h2>
-            <p className="text-[17px] leading-relaxed text-background/70">{t.clipsP}</p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-6">{t.clipsH}</h2>
+            <p className="text-[17px] leading-relaxed text-muted-foreground">{t.clipsP}</p>
           </div>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
             {STILLS.map((s, i) => (
               <figure key={s} className="m-0">
                 <img src={`${V}/${s}.webp`} alt={`${t.scenes[i]}`} width={1280} height={720} loading="lazy" className="w-full h-auto rounded-lg" />
-                <figcaption className="text-xs text-background/60 mt-2">{t.scenes[i]}</figcaption>
+                <figcaption className="text-xs text-muted-foreground mt-2">{t.scenes[i]}</figcaption>
               </figure>
             ))}
           </div>

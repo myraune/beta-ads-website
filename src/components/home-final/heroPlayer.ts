@@ -24,7 +24,7 @@ export type HeroClip = { src: string; ov: Box; spot: [number, number] };
 
 // Boxes measured from the alpha channel of each overlay render.
 export const HERO_CLIPS: HeroClip[] = [
-  { src: "/home/hero-torst.mp4", ov: { x: 1410, y: 610, w: 400, h: 460 }, spot: [1.1, 13.3] },
+  { src: "/home/hero-torst.mp4", ov: { x: 1350, y: 520, w: 300, h: 480 }, spot: [4.5, 13.5] },
   { src: "/home/hero-battery.mp4", ov: { x: 1400, y: 500, w: 360, h: 520 }, spot: [4.6, 13.8] },
   { src: "/home/hero-aorus.mp4", ov: { x: 1288, y: 686, w: 592, h: 304 }, spot: [5.0, 13.2] },
 ];
@@ -172,7 +172,14 @@ export function startHeroPlayer(
     video.src = HERO_CLIPS[0].src;
     video.preload = "auto";
     video.muted = true;
-    video.play().catch(() => {});
+    // Wait until the browser expects to play the film through without
+    // stalling: started at once it fought the page's own start-up for the
+    // connection and the decoder, and the first film stuttered. A slow
+    // connection still gets it after 4 s.
+    let played = false;
+    const play = () => { if (played || !alive) return; played = true; video.play().catch(() => {}); };
+    if (video.readyState >= 4) play();
+    else { video.addEventListener("canplaythrough", play, { once: true }); window.setTimeout(play, 4000); }
   };
   if (motion) {
     video.addEventListener("playing", onPlaying);

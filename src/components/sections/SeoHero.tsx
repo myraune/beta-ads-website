@@ -51,7 +51,7 @@ export const SeoHero: React.FC<{
     </header>
 
     <div className={`${W} pb-20 md:pb-28`}>
-      <figure className="m-0">
+      <figure className="m-0 hero-peek">
         {visual}
         {caption && <figcaption className="mt-3 text-xs text-muted-foreground">{caption}</figcaption>}
       </figure>

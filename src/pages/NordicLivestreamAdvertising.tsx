@@ -218,14 +218,14 @@ const NordicLivestreamAdvertising: React.FC = () => {
       </section>
 
       {/* ── The opportunity ── */}
-      <section className="py-24 md:py-32 border-t border-border bg-foreground text-background">
+      <section className="py-24 md:py-32 border-t border-border">
         <div ref={gapRef.ref} className={`max-w-7xl mx-auto px-6 lg:px-12 grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 items-center transition-all duration-700 ${gapRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="text-[120px] md:text-[180px] font-bold leading-none tracking-tighter text-background">
+          <div className="text-[120px] md:text-[180px] font-bold leading-none tracking-tighter text-foreground">
             &lt;5<span className="text-[0.5em] align-top">%</span>
           </div>
           <div className="max-w-lg">
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-5">of media budgets reach an audience this size</h2>
-            <p className="text-base text-background/70 leading-relaxed">
+            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-foreground mb-5">of media budgets reach an audience this size</h2>
+            <p className="text-base text-muted-foreground leading-relaxed">
               Gaming and live streaming still take less than 5% of overall media investment, per eMarketer data cited in Dentsu's 2025 Gaming Trends Report, despite reaching billions of hours of the exact demographic brands say they want. That gap is the entire opportunity, and it closes a little every quarter.
             </p>
           </div>

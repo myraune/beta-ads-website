@@ -53,6 +53,7 @@ const STATIC_PAGES = [
   { path: "/brand-safety", priority: "0.9", changefreq: "monthly" },
   { path: "/pricing", priority: "0.95", changefreq: "monthly" },
   { path: "/creative-library", priority: "0.8", changefreq: "weekly" },
+  { path: "/livestream-clipping", priority: "0.8", changefreq: "monthly" },
   { path: "/campaign-builder", priority: "0.9", changefreq: "monthly" },
   { path: "/virtual-product-placement", priority: "0.9", changefreq: "monthly" },
   { path: "/streamer-explorer", priority: "0.9", changefreq: "monthly" },
@@ -135,7 +136,7 @@ async function parseBlogPosts() {
 
   const posts = blogPosts.map((p) => ({
     slug:    p.slug,
-    dateISO: (p.dateISO || TODAY).split("T")[0],
+    dateISO: (p.modifiedISO || p.dateISO || TODAY).split("T")[0],
     image:   p.image || null,
     title:   esc(p.title),
   }));

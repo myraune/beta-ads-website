@@ -220,7 +220,8 @@ const GloriousCaseStudy: React.FC = () => {
           <div className="relative w-full rounded-2xl overflow-hidden bg-black" style={{ aspectRatio: "16/9" }}>
             <video
               controls
-              preload="metadata"
+              preload="none"
+              poster="/lovable-uploads/case-studies/glorious-film-poster.webp"
               aria-label="Glorious gaming mouse campaign on Norwegian Twitch streams"
               className="absolute inset-0 w-full h-full"
             >

@@ -98,7 +98,7 @@ export const FeaturePage: React.FC<FeaturePageProps> = (p) => (
         {"src" in p.hero ? (
           <Shot src={p.hero.src} alt={p.hero.alt} caption={p.hero.caption} eager />
         ) : (
-          <figure className="m-0">
+          <figure className="m-0 hero-peek">
             {p.hero.visual}
             {p.hero.caption && <figcaption className="mt-3 text-xs text-muted-foreground">{p.hero.caption}</figcaption>}
           </figure>

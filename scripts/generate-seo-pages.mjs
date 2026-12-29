@@ -506,6 +506,13 @@ const STATIC_PAGES = [
     locale: "en",
   },
   {
+    route: "/livestream-clipping",
+    title: "Livestream + clipping campaigns | Beta Ads",
+    description:
+      "Add clipping to your livestream campaign: 20+ streamers test your product live, and the best moments become thousands of clips on TikTok, Reels and Shorts.",
+    locale: "en",
+  },
+  {
     route: "/pricing",
     title: "Pricing: Pay Per View That Played | Beta Ads",
     description:

@@ -302,13 +302,14 @@ const KickAdvertising: React.FC<{ lang?: KickLang }> = ({ lang = "en" }) => {
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">{t.routes.intro}</p>
           </div>
 
-          <div className="mt-20 space-y-24">
+          <div className="mt-12 md:mt-20 space-y-14 md:space-y-24">
             {t.routes.kick.formats.map((f) => (
-              <Reveal key={f.key} className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-center">
+              <Reveal key={f.key} className="grid lg:grid-cols-[0.8fr_1.2fr] gap-5 md:gap-10 lg:gap-16 items-center">
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight uppercase leading-tight mb-8">{f.name}</h3>
+                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight uppercase leading-tight mb-4 md:mb-8">{f.name}</h3>
                   <h4 className="text-sm font-bold tracking-wide uppercase mb-1.5" style={{ color: brandInk(KICK_GREEN) }}>{t.routes.kick.whatLabel}</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">{f.desc}</p>
+                  <div className="hidden md:block">
                   <h4 className="text-sm font-bold tracking-wide uppercase mb-1.5" style={{ color: brandInk(KICK_GREEN) }}>{t.routes.kick.whyLabel}</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed mb-6">{f.why}</p>
                   <h4 className="text-sm font-bold tracking-wide uppercase mb-3" style={{ color: brandInk(KICK_GREEN) }}>{t.routes.kick.specsLabel}</h4>
@@ -320,6 +321,7 @@ const KickAdvertising: React.FC<{ lang?: KickLang }> = ({ lang = "en" }) => {
                       </div>
                     ))}
                   </dl>
+                  </div>
                 </div>
                 <img
                   src={FORMAT_IMAGES[f.key]}
@@ -327,13 +329,13 @@ const KickAdvertising: React.FC<{ lang?: KickLang }> = ({ lang = "en" }) => {
                   width={1600}
                   height={1288}
                   loading="lazy"
-                  className="w-full h-auto rounded-2xl"
+                  className="w-full h-auto rounded-2xl order-first lg:order-none"
                 />
               </Reveal>
             ))}
           </div>
 
-          <div className="mt-24 border-t border-border pt-10 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
+          <div className="mt-14 md:mt-24 border-t border-border pt-10 grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16">
             <p className="text-lg md:text-xl font-bold tracking-tight uppercase leading-tight m-0" style={{ color: brandInk(KICK_GREEN) }}>{t.routes.kick.title}</p>
             <div>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-xl mb-0">{t.routes.kick.lead}</p>

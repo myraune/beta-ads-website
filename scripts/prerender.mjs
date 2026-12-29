@@ -81,6 +81,7 @@ const STATIC_ROUTES = [
   "/brand-safety",
   "/pricing",
   "/creative-library",
+  "/livestream-clipping",
   "/campaign-builder",
   "/virtual-product-placement",
   "/streamer-explorer",
