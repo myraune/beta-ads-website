@@ -16,6 +16,7 @@ import { EngineSection } from "./EngineSection";
 import { ShowSection } from "./ShowSection";
 import { GallerySection } from "./GallerySection";
 import { FormatsSection } from "./FormatsSection";
+import { ClipSection } from "./ClipSection";
 import { ChapterNav } from "./ChapterNav";
 import "./enter.css";
 import { SiteIntro } from "./SiteIntro";
@@ -339,6 +340,7 @@ export const HomeFinal: React.FC = () => {
         <div className="band band--light band--paper band--from-page">
           <EngineSection />
           <FormatsSection />
+          <ClipSection />
         </div>
 
         <div className="band band--light band--paper band--from-paper">

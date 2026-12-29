@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from "react";
 import { SEO } from "@/components/SEO";
 import { faqLd } from "@/components/working/shared";
 import { A, Arrow } from "@/components/home-final/FinalChrome";
-import { TikTokMark } from "@/components/home-final/marks";
+import { InstaMark, ShortsMark, TikTokMark } from "@/components/home-final/marks";
 import "@/components/home-final/home-final.css";
 import "@/components/home-final/home-wide.css";
 import "./livestream-clipping.css";
@@ -17,26 +17,6 @@ import "./livestream-clipping.css";
 const C = "/lovable-uploads/clipping";
 const PLAN = "mailto:sales@beta-ads.no?subject=" + encodeURIComponent("Clipping plan for our next campaign") + "&body=" + encodeURIComponent("Product:\nMarket:\nLaunch date:\n");
 
-/* Platform marks. TikTok is the homepage glyph; Instagram and YouTube Shorts
-   are drawn on the same 24 grid in their brand colours. */
-const InstaMark = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className="mark">
-    <defs><linearGradient id="lcIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#FEDA75" /><stop offset=".35" stopColor="#FA7E1E" /><stop offset=".6" stopColor="#D62976" /><stop offset="1" stopColor="#4F5BD5" /></linearGradient></defs>
-    <rect width="24" height="24" rx="6.5" fill="url(#lcIg)" />
-    <rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" strokeWidth="1.8" />
-    <circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" strokeWidth="1.8" />
-    <circle cx="16.3" cy="7.7" r="1" fill="#fff" />
-  </svg>
-);
-const ShortsMark = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className="mark">
-    <g fill="#FF0000">
-      <rect x="6.5" y="1.2" width="11" height="13" rx="5.5" transform="rotate(-30 12 7.7)" />
-      <rect x="6.5" y="9.8" width="11" height="13" rx="5.5" transform="rotate(-30 12 16.3)" />
-    </g>
-    <path fill="#fff" d="M10 8.6v6.8l5.6-3.4z" />
-  </svg>
-);
 const TikTok = () => <span className="lc-tt"><TikTokMark /></span>;
 const MARK: Record<string, React.FC> = { TikTok, "Instagram Reels": InstaMark, "YouTube Shorts": ShortsMark };
 
