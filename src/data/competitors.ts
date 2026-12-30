@@ -248,7 +248,7 @@ export const competitors: Competitor[] = [
     summary: "inStreamly runs livestream sponsorships across a large global streamer network from Warsaw. Beta Ads runs custom overlay campaigns on Nordic streams, with a published price from 100,000 NOK and a refund for undelivered views.",
     rows: [
       ["Company", "BETA AGENCY AS, Oslo, Norway", "inStreamly P.S.A., Warsaw, Poland"],
-      ["Network", "39,000+ streamers in the Streamer Explorer, 37,599 recently active", "150k+ streamers, as stated on its site"],
+      ["Network", "75,000 creators", "150k+ streamers, as stated on its site"],
       ["Markets", BETA.markets, "Global, with partner campaigns from Japan to Brazil and agency partners in Norway and Denmark"],
       ["Pricing", BETA.pricing, "CPC or CPV rates set per contract, plus setup and artwork fees"],
       ["If it under-delivers", BETA.guarantee, "No refund clause in its brand terms; advance payments are non-refundable on cancellation"],
@@ -389,7 +389,7 @@ export const competitors: Competitor[] = [
       ["Company", "BETA AGENCY AS, Oslo, Norway", "The Monocular ApS, Denmark (Juno for brands, Adlab for creators; cavea.io now redirects to Juno)"],
       ["Platforms", BETA.platforms, "Twitch, Kick, TikTok and YouTube Live"],
       ["Creative", "Custom animation designed for your brand", "Static and pop-up overlays; a 20-second visual in the 2023 Philips campaign"],
-      ["Network", "39,000+ streamers in the Streamer Explorer", "10,000+ influencers in 20+ markets, as stated by Juno"],
+      ["Network", "75,000 creators", "10,000+ influencers in 20+ markets, as stated by Juno"],
       ["Pricing", BETA.pricing, "Priced by CPM, CPC, follower, action or channel; no rates published"],
       ["If it under-delivers", BETA.guarantee, "No refund terms published"],
     ],

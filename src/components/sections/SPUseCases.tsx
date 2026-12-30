@@ -275,10 +275,10 @@ export const SPUseCases: React.FC = () => {
         <div className={`mb-4 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
           <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3 block">Platform Reach</span>
           <h2 className="text-3xl md:text-4xl font-light tracking-tight text-foreground mb-3 max-w-xl">
-            39,000+ streamers. 3 platforms. One dashboard.
+            75,000 creators. 4 platforms. One dashboard.
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-            Our Streamer Explorer covers 39,000+ streamers across Twitch, YouTube and Kick, with 37,599 recently active and open to brand collaborations. Launch native overlay ads from a single dashboard.
+            Pick from a network of 75,000 creators across Twitch, YouTube Live, Kick and TikTok. Launch native overlay ads from a single dashboard.
           </p>
         </div>
 

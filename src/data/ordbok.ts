@@ -6,7 +6,7 @@
          formats and specs: src/components/home-final/FormatsSection.tsx
          Kick's own ads: src/data/kickAds.ts
          clip review, profanity: src/pages/BrandSafety.tsx
-         Streamer Explorer count: src/components/home-final (39,000+)
+         Streamer Explorer count: src/components/home-final (a network of 75,000 creators)
          case numbers: each /case-study page's description;
      - links only to routes that exist in App.tsx;
      - `rel` names other terms exactly as written in `term`. */
@@ -103,7 +103,7 @@ export const terms: GlossaryTerm[] = [
   { term: "Geomålretting", cat: "Kjøp", short: "Geomålretting betyr at annonsen bare vises for seere i bestemte land.", more: "Kick lar deg målrette sine egne annonser per land. Hos Beta Ads velges landet gjennom hvilke streamere som er med.", rel: ["Publikum per land", "Målgruppe"] },
   { term: "Programmatisk kjøp", cat: "Kjøp", short: "Programmatisk kjøp er annonser kjøpt automatisk gjennom en kjøpsplattform, der prisen settes i en auksjon.", rel: ["Auksjon", "Amazon DSP"], link: ["/programmatic", "Programmatisk kjøp hos Beta Ads"] },
   { term: "Amazon DSP", cat: "Kjøp", short: "Amazon DSP er Amazons kjøpsplattform, der du blant annet kan kjøpe Twitchs egne annonser.", rel: ["Programmatisk kjøp", "Pre-roll og midroll"] },
-  { term: "Streamer Explorer", cat: "Kjøp", short: "Streamer Explorer er Beta Ads' database der du søker blant over 39 000 streamere og lager lister.", rel: ["Streamer", "Publikum per land"], link: ["/streamer-explorer", "Åpne Streamer Explorer"] },
+  { term: "Streamer Explorer", cat: "Kjøp", short: "Streamer Explorer er Beta Ads' database der du søker i et nettverk på 75 000 skapere og lager lister.", rel: ["Streamer", "Publikum per land"], link: ["/streamer-explorer", "Åpne Streamer Explorer"] },
 ];
 
 export const faqs: { q: string; a: string }[] = [

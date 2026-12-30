@@ -32,7 +32,7 @@ const cases: { brand: string; n: string; k: string; to: string }[] = [
 
 const faqs: { q: string; a: string }[] = [
   { q: "What is the minimum budget?", a: "Campaigns start at 100,000 NOK, priced per 1,000 views that fully played. Undelivered views are refunded pro rata." },
-  { q: "Which markets can we run in?", a: "Norway, Sweden, Denmark and Finland with local streamers, on Twitch, YouTube and Kick. The Streamer Explorer covers 39,000+ streamers worldwide if a campaign goes wider." },
+  { q: "Which markets can we run in?", a: "Norway, Sweden, Denmark and Finland with local streamers, on Twitch, YouTube and Kick. If a campaign goes wider, we book from a network of 75,000 creators worldwide." },
   { q: "Can our media agency run it?", a: "Yes. Agencies get their own self-serve login, or buy it programmatically: we set up a private deal on Adform or Magnite and they target the deal ID in their own DSP. Or we run it for you, managed." },
   { q: "What do we get at the end?", a: "A report with delivery per streamer and per stream, clicks, chat tracking, brand safety and the verification clips, as a live dashboard and a PDF." },
   { q: "How do we know the numbers are real?", a: "Every ad play leaves a recorded clip you can open, and every stream is checked on air. You follow it in your own dashboard login while it runs." },

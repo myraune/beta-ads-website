@@ -43,8 +43,8 @@ const av = (h: string) => `/home/builder/av-${h}.webp`;
 
 const GloriousOnStream: React.FC<{ tag?: string }> = ({ tag }) => (
   <div className="b-stream">
-    <img className="b-stream-bg" src="/home/build-stream-bg.webp" alt="" />
-    <img className="b-stream-ov" src="/home/glorious-poster.webp" alt="" />
+    <img className="b-stream-bg" src="/home/build-stream-bg-2.webp" alt="" />
+    <img className="b-stream-ov" src="/home/glorious-overlay.webp" alt="" />
     {tag && <span className="pv-tag">{tag}</span>}
   </div>
 );
@@ -130,8 +130,8 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
           <>
             <div className="preview">
               <div className="pv-bg" ref={pvRef} aria-hidden="true" data-defer={pvNear ? undefined : ""} />
-              <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster="/home/glorious-poster.webp" aria-hidden="true" tabIndex={-1}>
-                <source src="/home/glorious-v3-loop.webm" type="video/webm" />
+              <PosterVideo lazy={lazyMedia} className="pv-ov" muted playsInline loop preload="none" poster="/home/glorious-overlay.webp" aria-hidden="true" tabIndex={-1}>
+                <source src="/home/glorious-overlay.webm" type="video/webm" />
               </PosterVideo>
               <span className="pv-tag">Preview on stream</span>
             </div>
@@ -143,11 +143,11 @@ export const BuildPanel: React.FC<{ reveal?: boolean; step?: number; lazyMedia?:
             <div className="b-canvas">
               <div className="b-safe"><span>1920 × 1080</span></div>
               <div className="b-corner"><span>Corner placement</span></div>
-              <img src="/home/glorious-poster.webp" alt="" />
+              <img src="/home/glorious-overlay.webp" alt="" />
             </div>
             <div className="b-file">
               <div className="b-fico">WEBM</div>
-              <div className="b-fmeta"><b>glorious-v3.webm</b><span className="b-bar"><i /></span></div>
+              <div className="b-fmeta"><b>glorious-o3.webm</b><span className="b-bar"><i /></span></div>
               <span className="b-ok">Checked</span>
             </div>
           </div>

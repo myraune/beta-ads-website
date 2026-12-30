@@ -67,7 +67,7 @@ const COPY = {
   en: {
     seoTitle: "Advertise Through Kick Streamers in the Nordics | Beta Ads",
     seoDescription:
-      "Beta Ads places brands inside Nordic Kick streams, picked from 39,000+ creators in Streamer Explorer: native overlays, voice-triggered ads and polls.",
+      "Beta Ads places brands inside Nordic Kick streams, picked from a network of 75,000 creators: native overlays, voice-triggered ads and polls.",
     badge: "Beta Ads on Kick",
     h1Accent: "Inside the stream,",
     h1Rest: "not around it.",
@@ -75,7 +75,7 @@ const COPY = {
     primary: "Book a demo",
     secondary: "Kick's own formats",
     stats: [
-      { value: "4,179", label: "streamers who have run campaigns through the software" },
+      { value: "75,000", label: "creators in the network" },
       { value: "800,185", label: "completed views across two Samsung campaigns" },
       { value: "5-20%", label: "of concurrent viewers typically answer a sponsored poll" },
       { value: "20.0%", label: "Kick's share of Kick + Twitch hours in Northern Europe (Kick, Q2 2026)" },
@@ -102,7 +102,7 @@ const COPY = {
         { n: "03", title: "Live", desc: "Creators install nothing new; the overlay runs through the software they already stream with. Ads fire during agreed moments, not around the clock." },
         { n: "04", title: "Report", desc: "Completed views, CTR, poll answers, per-channel brand safety. Kick and Twitch campaigns land in the same report." },
       ],
-      figureCaption: "Streamer Explorer in the Beta Ads dashboard: 39,445 streamers across Twitch, YouTube and Kick, 37,599 of them recently active and open to collaborations. The same search covers all three platforms, filtered by platform, country and language.",
+      figureCaption: "Streamer Explorer in the Beta Ads dashboard, with a network of 75,000 creators. The same search covers all three platforms, filtered by platform, country and language.",
     },
     why: {
       label: "Why creators",
@@ -131,7 +131,7 @@ const COPY = {
   no: {
     seoTitle: "Annonser gjennom Kick-strømmere i Norden | Beta Ads",
     seoDescription:
-      "Beta Ads plasserer merkevarer i nordiske Kick-strømmer, med 39 000+ skapere i Streamer Explorer: native overlays, stemmestyrte annonser og avstemninger.",
+      "Beta Ads plasserer merkevarer i nordiske Kick-strømmer, med et nettverk på 75 000 skapere: native overlays, stemmestyrte annonser og avstemninger.",
     badge: "Beta Ads på Kick",
     h1Accent: "Inne i strømmen,",
     h1Rest: "ikke rundt den.",
@@ -139,7 +139,7 @@ const COPY = {
     primary: "Book en demo",
     secondary: "Kicks egne formater",
     stats: [
-      { value: "4 179", label: "streamere som har kjørt kampanjer gjennom softwaren" },
+      { value: "75 000", label: "skapere i nettverket" },
       { value: "800 185", label: "fullførte live-visninger over to Samsung-kampanjer" },
       { value: "5-20 %", label: "av seerne som ser på, svarer vanligvis på en sponset avstemning" },
       { value: "20,0 %", label: "Kicks andel av Kick + Twitch-timer i Nord-Europa (Kick, Q2 2026)" },
@@ -166,7 +166,7 @@ const COPY = {
         { n: "03", title: "Live", desc: "Skaperne installerer ingenting nytt; overlayet går gjennom programvaren de allerede strømmer med. Annonsene går i avtalte øyeblikk, ikke døgnet rundt." },
         { n: "04", title: "Rapport", desc: "Fullførte visninger, CTR, svar på avstemninger, brand safety per kanal. Kick- og Twitch-kampanjer havner i samme rapport." },
       ],
-      figureCaption: "Streamer Explorer i Beta Ads-dashbordet: 39 445 streamere på Twitch, YouTube og Kick, 37 599 av dem nylig aktive og åpne for samarbeid. Det samme søket dekker alle tre plattformene, filtrert på plattform, land og språk.",
+      figureCaption: "Streamer Explorer i Beta Ads-dashbordet, med et nettverk på 75 000 skapere. Det samme søket dekker alle tre plattformene, filtrert på plattform, land og språk.",
     },
     why: {
       label: "Hvorfor skapere",
@@ -195,7 +195,7 @@ const COPY = {
   sv: {
     seoTitle: "Annonsera genom Kick-streamers i Norden | Beta Ads",
     seoDescription:
-      "Beta Ads placerar varumärken i nordiska Kick-streams, med över 39 000 kreatörer i Streamer Explorer: native overlays, röststyrda annonser och omröstningar.",
+      "Beta Ads placerar varumärken i nordiska Kick-streams, med ett nätverk på 75 000 kreatörer: native overlays, röststyrda annonser och omröstningar.",
     badge: "Beta Ads på Kick",
     h1Accent: "Inne i streamen,",
     h1Rest: "inte runt den.",
@@ -203,7 +203,7 @@ const COPY = {
     primary: "Boka en demo",
     secondary: "Kicks egna format",
     stats: [
-      { value: "4 179", label: "streamers som har kört kampanjer genom mjukvaran" },
+      { value: "75 000", label: "kreatörer i nätverket" },
       { value: "800 185", label: "fullföljda livevisningar över två Samsung-kampanjer" },
       { value: "5-20 %", label: "av tittarna som är inne svarar oftast på en sponsrad omröstning" },
       { value: "20,0 %", label: "Kicks andel av Kick + Twitch-timmar i Nordeuropa (Kick, Q2 2026)" },
@@ -230,7 +230,7 @@ const COPY = {
         { n: "03", title: "Live", desc: "Kreatörerna installerar inget nytt; overlayen går genom programvaran de redan streamar med. Annonserna går i avtalade ögonblick, inte dygnet runt." },
         { n: "04", title: "Rapport", desc: "Fullföljda visningar, CTR, svar på omröstningar, brand safety per kanal. Kick- och Twitch-kampanjer landar i samma rapport." },
       ],
-      figureCaption: "Streamer Explorer i Beta Ads-dashboarden: 39 445 streamers på Twitch, YouTube och Kick, 37 599 av dem nyligen aktiva och öppna för samarbeten. Samma sökning täcker alla tre plattformarna, filtrerat på plattform, land och språk.",
+      figureCaption: "Streamer Explorer i Beta Ads-dashboarden, med ett nätverk på 75 000 kreatörer. Samma sökning täcker alla tre plattformarna, filtrerat på plattform, land och språk.",
     },
     why: {
       label: "Varför kreatörer",
@@ -259,7 +259,7 @@ const COPY = {
   da: {
     seoTitle: "Annoncer gennem Kick-streamere i Norden | Beta Ads",
     seoDescription:
-      "Beta Ads placerer brands inde i nordiske Kick-streams, med 39.000+ creators i Streamer Explorer: native overlays, stemmestyrede annoncer og afstemninger.",
+      "Beta Ads placerer brands inde i nordiske Kick-streams, med et netværk på 75.000 creators: native overlays, stemmestyrede annoncer og afstemninger.",
     badge: "Beta Ads på Kick",
     h1Accent: "Inde i streamen,",
     h1Rest: "ikke rundt om den.",
@@ -267,7 +267,7 @@ const COPY = {
     primary: "Book en demo",
     secondary: "Kicks egne formater",
     stats: [
-      { value: "4.179", label: "streamere, der har kørt kampagner gennem softwaren" },
+      { value: "75.000", label: "creators i netværket" },
       { value: "800.185", label: "gennemførte live-visninger over to Samsung-kampagner" },
       { value: "5-20 %", label: "af seerne, der kigger med, svarer typisk på en sponsoreret afstemning" },
       { value: "20,0 %", label: "Kicks andel af Kick + Twitch-timer i Nordeuropa (Kick, Q2 2026)" },
@@ -294,7 +294,7 @@ const COPY = {
         { n: "03", title: "Live", desc: "Creatorerne installerer intet nyt; overlayet kører gennem den software, de allerede streamer med. Annoncerne kører i aftalte øjeblikke, ikke døgnet rundt." },
         { n: "04", title: "Rapport", desc: "Gennemførte visninger, CTR, svar på afstemninger, brand safety per kanal. Kick- og Twitch-kampagner lander i samme rapport." },
       ],
-      figureCaption: "Streamer Explorer i Beta Ads-dashboardet: 39.445 streamere på Twitch, YouTube og Kick, 37.599 af dem nyligt aktive og åbne for samarbejde. Den samme søgning dækker alle tre platforme, filtreret på platform, land og sprog.",
+      figureCaption: "Streamer Explorer i Beta Ads-dashboardet, med et netværk på 75.000 creators. Den samme søgning dækker alle tre platforme, filtreret på platform, land og sprog.",
     },
     why: {
       label: "Hvorfor creators",
@@ -323,7 +323,7 @@ const COPY = {
   fi: {
     seoTitle: "Mainosta Kick-striimaajien kautta Pohjoismaissa | Beta Ads",
     seoDescription:
-      "Beta Ads tuo brändit pohjoismaisiin Kick-lähetyksiin yli 39 000 tekijän Streamer Explorerista: native overlayt, ääniohjatut mainokset, äänestykset.",
+      "Beta Ads tuo brändit pohjoismaisiin Kick-lähetyksiin 75 000 tekijän verkostosta: native overlayt, ääniohjatut mainokset, äänestykset.",
     badge: "Beta Ads Kickissä",
     h1Accent: "Lähetyksen sisällä,",
     h1Rest: "ei sen ympärillä.",
@@ -331,7 +331,7 @@ const COPY = {
     primary: "Varaa demo",
     secondary: "Kickin omat formaatit",
     stats: [
-      { value: "4 179", label: "striimaajaa, jotka ovat ajaneet kampanjoita ohjelmiston kautta" },
+      { value: "75 000", label: "tekijää verkostossa" },
       { value: "800 185", label: "katsottua live-näyttöä kahdessa Samsung-kampanjassa" },
       { value: "5-20 %", label: "samanaikaisista katsojista vastaa tyypillisesti sponsoroituun äänestykseen" },
       { value: "20,0 %", label: "Kickin osuus Kick + Twitch -tunneista Pohjois-Euroopassa (Kick, Q2 2026)" },
@@ -358,7 +358,7 @@ const COPY = {
         { n: "03", title: "Live", desc: "Tekijät eivät asenna mitään uutta; overlay kulkee ohjelmiston läpi, jolla he jo striimaavat. Mainokset näkyvät sovittuina hetkinä, eivät kellon ympäri." },
         { n: "04", title: "Raportti", desc: "Katsotut näytöt, CTR, äänestysvastaukset, bränditurvallisuus kanavaa kohti. Kick- ja Twitch-kampanjat päätyvät samaan raporttiin." },
       ],
-      figureCaption: "Streamer Explorer Beta Adsin hallintapaneelissa: 39 445 striimaajaa Twitchissä, YouTubessa ja Kickissä, joista 37 599 äskettäin aktiivisia ja avoimia yhteistyölle. Sama haku kattaa kaikki kolme alustaa, ja tulokset suodatetaan alustan, maan ja kielen mukaan.",
+      figureCaption: "Streamer Explorer Beta Adsin hallintapaneelissa: 75 000 tekijän verkosto. Sama haku kattaa kaikki kolme alustaa, ja tulokset suodatetaan alustan, maan ja kielen mukaan.",
     },
     why: {
       label: "Miksi tekijät",

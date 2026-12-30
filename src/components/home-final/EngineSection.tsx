@@ -14,7 +14,7 @@ import { KickMark, TwitchMark, YouTubeMark } from "./marks";
    its section, and the same numbered dot marks that section. */
 const STEPS: { t: string; art: string; d: string; li: string[]; href: string }[] = [
   { t: "Format", art: "format", d: "Pick one of seven formats inside the stream.", li: ["Overlay, VPP, sidebar, snipe", "Video, polls and trivia"], href: "#formats" },
-  { t: "Streamers", art: "streamers", d: "Pick the streamers for your market.", li: ["39,000+ in Streamer Explorer", "Approve the list first"], href: "#network" },
+  { t: "Streamers", art: "streamers", d: "Pick the streamers for your market.", li: ["A network of 75,000 creators", "Approve the list first"], href: "#network" },
   { t: "Verify", art: "verify", d: "Every stream is checked on air.", li: ["Overlay found on screen", "Each play clipped", "Speech rated for risk"], href: "#verification" },
   { t: "Report", art: "report", d: "Live dashboard, then one PDF.", li: ["Completed views", "Clicks and chat mentions"], href: "#tour" },
 ];

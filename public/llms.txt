@@ -47,7 +47,7 @@ What Beta Ads (BETA AGENCY AS) is and who it serves.
 
 ## Services by platform
 
-- [Twitch Advertising Agency: Norway and the Nordics](https://beta-ads.no/twitch-advertising): Beta Ads is a Norwegian Twitch advertising agency running native overlays with 39,000+ streamers in Streamer Explorer. Ads that bypass ad blockers.
+- [Twitch Advertising Agency: Norway and the Nordics](https://beta-ads.no/twitch-advertising): Beta Ads is a Norwegian Twitch advertising agency running native overlays with a network of 75,000 creators. Ads that bypass ad blockers.
 - [Kick Advertising in the Nordics: Formats and Prices](https://beta-ads.no/kick-advertising): Kick's 2026 media kit says one in five Kick and Twitch hours in Northern Europe is watched on Kick. Formats, prices and how Beta Ads puts brands on Kick.
 - [YouTube Live Advertising in the Nordics](https://beta-ads.no/youtube-advertising): Native overlay ads on YouTube Live streams across Norway, Sweden, Finland, and Denmark. Reach gaming and lifestyle audiences with ads that bypass ad blockers.
 - [TikTok LIVE Advertising: Ads Inside Creator Streams](https://beta-ads.no/tiktok-live-advertising): New on Beta Ads: animated brand overlays inside TikTok LIVE streams, next to Twitch, YouTube and Kick. Talk to us about running a first TikTok LIVE campaign.
@@ -87,7 +87,7 @@ Managed campaigns for brands, self-serve logins for agencies, and reporting for 
 What we check, what chat said, and what the stream kept earning after it ended.
 
 - [Campaign Builder: Livestream Ads in Five Steps](https://beta-ads.no/campaign-builder): Build a livestream ad campaign in one flow: objective, audience, format, asset and review. Your creative becomes an animated overlay with a chat command.
-- [Streamer Explorer: Search 39,000+ Streamers](https://beta-ads.no/streamer-explorer): Search and filter 39,000+ streamers on Twitch, YouTube and Kick by platform, country, language and category, and build the streamer list for your campaign.
+- [Streamer Explorer: A Network of 75,000 Creators](https://beta-ads.no/streamer-explorer): Search a network of 75,000 creators. Filter by platform, country, language and category, and build the streamer list for your campaign.
 - [Campaign Setup Verification](https://beta-ads.no/campaign-compliance): Check that every creator on a livestream campaign put the banner up, added the command to the title, went live and used a tracked link, on every channel.
 - [Brand Safety for Livestream Ads: Swearing Detected](https://beta-ads.no/brand-safety): Every ad play on Twitch, YouTube and Kick is recorded, transcribed, translated into English and checked for swearing, then rated no, low, medium or high risk.
 - [Chat Tracking for Livestream Campaigns](https://beta-ads.no/livestream-chat-engagement): See what live chat says about your brand during the campaign: keyword tracking on every channel, deduplicated counts, translation and tone scoring.
@@ -97,7 +97,7 @@ What we check, what chat said, and what the stream kept earning after it ended.
 
 ## For streamers
 
-- [Earn from Your Stream | Beta Ads Streamer Program](https://beta-ads.no/streamers): Get real brand deals on Twitch, YouTube & Kick. Accept offers you like, skip the rest. No minimum followers, no contracts. Join 39,000+ streamers on Beta Ads.
+- [Earn from Your Stream | Beta Ads Streamer Program](https://beta-ads.no/streamers): Get real brand deals on Twitch, YouTube & Kick. Accept offers you like, skip the rest. No minimum followers, no contracts. Join a network of 75,000 creators on Beta Ads.
 
 ## Reference
 
@@ -112,7 +112,6 @@ What we check, what chat said, and what the stream kept earning after it ended.
 - Full URL list: https://beta-ads.no/sitemap.xml
 - Campaign figures on this site are from Beta's own reporting on named client
   campaigns. Platform-level statistics are attributed inline where used.
-- Streamer Explorer database: 39,000+ streamers worldwide across Twitch, Kick and YouTube,
-  37,599 recently active and open to collaborations. 4,000+ have run campaigns through the
-  software. These are not Nordic-only figures.
+- Network: 75,000 creators worldwide across Twitch, YouTube Live, Kick and TikTok.
+  This is not a Nordic-only figure.
 - Trovo shut down livestreaming on 30 June 2026 and is no longer a supported platform.

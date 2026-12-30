@@ -11,7 +11,7 @@ const Streamers: React.FC<StreamersProps> = ({ t }) => {
     <div>
       <SEO
         title="Earn from Your Stream | Beta Ads Streamer Program"
-        description="Get real brand deals on Twitch, YouTube & Kick. Accept offers you like, skip the rest. No minimum followers, no contracts. Join 39,000+ streamers."
+        description="Get real brand deals on Twitch, YouTube & Kick. Accept offers you like, skip the rest. No minimum followers, no contracts. Join a network of 75,000 creators."
         canonical="/streamers"
         ogType="website"
         jsonLd={[

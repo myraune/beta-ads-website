@@ -219,7 +219,7 @@ export const ExplorerPanel: React.FC = () => {
         <div className="b-head">
           <div>
             <div className="b-title">Streamer Explorer</div>
-            <div className="b-k num">39,445 streamers · 37,599 recently active</div>
+            <div className="b-k num">A network of 75,000 creators</div>
           </div>
           <div className="field pp-search">Search streamers</div>
         </div>

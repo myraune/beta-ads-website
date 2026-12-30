@@ -79,7 +79,7 @@ const STATIC_PAGES = [
     route: "/streamers",
     title: "Earn from Your Stream | Beta Ads Streamer Program",
     description:
-      "Get real brand deals on Twitch, YouTube & Kick. Accept offers you like, skip the rest. No minimum followers, no contracts. Join 39,000+ streamers.",
+      "Get real brand deals on Twitch, YouTube & Kick. Accept offers you like, skip the rest. No minimum followers, no contracts. Join a network of 75,000 creators.",
     locale: "en",
   },
   {
@@ -107,7 +107,7 @@ const STATIC_PAGES = [
     route: "/twitch-advertising",
     title: "Twitch Advertising Agency: Norway and the Nordics | Beta Ads",
     description:
-      "Beta Ads is a Norwegian Twitch advertising agency running native overlays with 39,000+ streamers in Streamer Explorer. Ads that bypass ad blockers.",
+      "Beta Ads is a Norwegian Twitch advertising agency running native overlays with a network of 75,000 creators. Ads that bypass ad blockers.",
     locale: "en",
   },
   {
@@ -121,7 +121,7 @@ const STATIC_PAGES = [
     route: "/kick-streamer-advertising",
     title: "Advertise Through Kick Streamers in the Nordics | Beta Ads",
     description:
-      "Beta Ads places brands inside Nordic Kick streams, picked from 39,000+ creators in Streamer Explorer: native overlays, voice-triggered ads and polls.",
+      "Beta Ads places brands inside Nordic Kick streams, picked from a network of 75,000 creators: native overlays, voice-triggered ads and polls.",
     locale: "en",
     image: "/lovable-uploads/og/kick-streamer-advertising-en.png",
     ogImageWidth: 1200,
@@ -139,7 +139,7 @@ const STATIC_PAGES = [
     route: "/kick-streamer-annonsering",
     title: "Annonser gjennom Kick-strømmere i Norden | Beta Ads",
     description:
-      "Beta Ads plasserer merkevarer i nordiske Kick-strømmer, med 39 000+ skapere i Streamer Explorer: native overlays, stemmestyrte annonser og avstemninger.",
+      "Beta Ads plasserer merkevarer i nordiske Kick-strømmer, med et nettverk på 75 000 skapere: native overlays, stemmestyrte annonser og avstemninger.",
     locale: "no",
     image: "/lovable-uploads/og/kick-streamer-advertising-no.png",
     ogImageWidth: 1200,
@@ -157,7 +157,7 @@ const STATIC_PAGES = [
     route: "/kick-streamer-annonsering-sverige",
     title: "Annonsera genom Kick-streamers i Norden | Beta Ads",
     description:
-      "Beta Ads placerar varumärken i nordiska Kick-streams, med över 39 000 kreatörer i Streamer Explorer: native overlays, röststyrda annonser och omröstningar.",
+      "Beta Ads placerar varumärken i nordiska Kick-streams, med ett nätverk på 75 000 kreatörer: native overlays, röststyrda annonser och omröstningar.",
     locale: "sv",
     image: "/lovable-uploads/og/kick-streamer-advertising-sv.png",
     ogImageWidth: 1200,
@@ -175,7 +175,7 @@ const STATIC_PAGES = [
     route: "/kick-streamer-annoncering",
     title: "Annoncer gennem Kick-streamere i Norden | Beta Ads",
     description:
-      "Beta Ads placerer brands inde i nordiske Kick-streams, med 39.000+ creators i Streamer Explorer: native overlays, stemmestyrede annoncer og afstemninger.",
+      "Beta Ads placerer brands inde i nordiske Kick-streams, med et netværk på 75.000 creators: native overlays, stemmestyrede annoncer og afstemninger.",
     locale: "da",
     image: "/lovable-uploads/og/kick-streamer-advertising-da.png",
     ogImageWidth: 1200,
@@ -193,7 +193,7 @@ const STATIC_PAGES = [
     route: "/kick-streamer-mainonta",
     title: "Mainosta Kick-striimaajien kautta Pohjoismaissa | Beta Ads",
     description:
-      "Beta Ads tuo brändit pohjoismaisiin Kick-lähetyksiin yli 39 000 tekijän Streamer Explorerista: native overlayt, ääniohjatut mainokset, äänestykset.",
+      "Beta Ads tuo brändit pohjoismaisiin Kick-lähetyksiin 75 000 tekijän verkostosta: native overlayt, ääniohjatut mainokset, äänestykset.",
     locale: "fi",
     image: "/lovable-uploads/og/kick-streamer-advertising-fi.png",
     ogImageWidth: 1200,
@@ -472,9 +472,9 @@ const STATIC_PAGES = [
   },
   {
     route: "/streamer-explorer",
-    title: "Streamer Explorer: Search 39,000+ Streamers | Beta Ads",
+    title: "Streamer Explorer: A Network of 75,000 Creators | Beta Ads",
     description:
-      "Search and filter 39,000+ streamers on Twitch, YouTube and Kick by platform, country, language and category, and build the streamer list for your campaign.",
+      "Search a network of 75,000 creators. Filter by platform, country, language and category, and build the streamer list for your campaign.",
     locale: "en",
   },
   {
@@ -998,7 +998,7 @@ const HOME_CONTENT = `
           </div>
           <h1 style="font-size:2.25rem;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 1.25rem">Native Twitch and livestream advertising for Nordic brands</h1>
           <p style="color:#a8adb8;margin:0 0 1rem">Beta Ads is the trading name of Beta Agency AS (org. 933&nbsp;303&nbsp;136), a Norwegian livestream advertising agency based in Oslo with its registered office in Frosta, selling across Norway, Sweden, Denmark and Finland.</p>
-          <p style="color:#a8adb8;margin:0 0 2.5rem">We place native overlay ads inside live streams on Twitch, YouTube and Kick. Because the ad renders inside the broadcast feed, an ad blocker has nothing to remove. Campaigns run across more than 39,000 streamers in our Streamer Explorer database in Norway, Sweden, Denmark and Finland with verified per-impression reporting.</p>
+          <p style="color:#a8adb8;margin:0 0 2.5rem">We place native overlay ads inside live streams on Twitch, YouTube and Kick. Because the ad renders inside the broadcast feed, an ad blocker has nothing to remove. We book from a network of 75,000 creators and run campaigns in Norway, Sweden, Denmark and Finland with verified per-impression reporting.</p>
           <h2 style="font-size:.75rem;text-transform:uppercase;letter-spacing:.12em;color:#e94f37;margin:0 0 .75rem">What Beta Ads does</h2>
           <ul style="margin:0 0 2.5rem;padding-left:1.1rem;color:#a8adb8">
             <li>Native overlay advertising on Twitch, YouTube Live and Kick</li>

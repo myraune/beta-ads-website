@@ -47,7 +47,7 @@ const defaults = {
 
 /* What the 30 minutes cover. Same promise as the homepage close section. */
 const AGENDA = [
-  { t: "Your market", d: "We shortlist streamers for your market and audience from the 39,000+ in Streamer Explorer." },
+  { t: "Your market", d: "We shortlist streamers for your market and audience from a network of 75,000 creators." },
   { t: "Your creative", d: "We show the animated overlay running inside a live stream, with your brand on it." },
   { t: "Your budget", d: "We estimate delivery for your budget. Campaigns start at 100,000 NOK, priced per 1,000 views that played." },
 ];

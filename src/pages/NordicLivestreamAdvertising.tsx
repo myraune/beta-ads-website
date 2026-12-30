@@ -47,7 +47,7 @@ const proof = [
 
 const steps = [
   { step: "01", title: "The brief", desc: "Your goal, market and budget bracket. We tell you honestly whether the format fits before anyone spends." },
-  { step: "02", title: "The match", desc: "We filter 39,000+ creators in our Streamer Explorer database by category, language and verified CTR history, then you approve the shortlist." },
+  { step: "02", title: "The match", desc: "We filter a network of 75,000 creators by category, language and verified CTR history, then you approve the shortlist." },
   { step: "03", title: "The overlay", desc: "We produce the creative and it renders natively in each stream through OBS. No pre-roll, no pop-up, no ad-block." },
   { step: "04", title: "The proof", desc: "Real-time views, verified CTR and clip verification, broken down by streamer and day. Not a screenshot, a receipt." },
 ];
@@ -239,7 +239,7 @@ const NordicLivestreamAdvertising: React.FC = () => {
             <span className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-3 block">Proof, not promises</span>
             <h2 className="text-3xl md:text-4xl font-light tracking-tight text-foreground">What it delivers in the Nordics</h2>
             <p className="text-base text-muted-foreground leading-relaxed mt-4">
-              Beta Ads has run 29 campaigns with full reports, picking creators from 39,000+ in our Streamer Explorer. The numbers below come from real streams, and each one links to the full case study.
+              Beta Ads has run 29 campaigns with full reports, picking from a network of 75,000 creators. The numbers below come from real streams, and each one links to the full case study.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">

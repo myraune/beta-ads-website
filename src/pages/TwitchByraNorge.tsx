@@ -35,7 +35,7 @@ import { PanelFrame, DashboardPanel } from "@/components/home-final/product-pane
 const SIST_OPPDATERT = "2026-08-31";
 
 const heroStats = [
-  { value: "39 000+", label: "streamere i Streamer Explorer" },
+  { value: "75 000", label: "skapere i nettverket" },
   { value: "3", label: "plattformer" },
   { value: "0 %", label: "blokkert av adblock" },
   { value: "2024", label: "Beta Ads etablert" },

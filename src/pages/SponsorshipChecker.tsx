@@ -61,7 +61,7 @@ const KINDS = [
 ];
 
 const TOOLKIT = [
-  { t: "Streamer Explorer", d: "39,000+ streamers on Twitch, YouTube and Kick. Filter by country, language, category, audience and brand safety.", to: "/streamer-explorer",
+  { t: "Streamer Explorer", d: "A network of 75,000 creators. Filter by country, language, category, audience and brand safety.", to: "/streamer-explorer",
     rows: [["Platform", "Twitch, YouTube, Kick"], ["Country and language", "Every market"], ["Brand safety score", "Per streamer"]] },
   { t: "AI streamer search", d: "Describe the streamers you need or paste a brief, and get the list back. 5 Beta Credits a run.", to: "/streamer-explorer#plans",
     rows: [["Brief", "Norwegian FPS streamers, 18 to 24"], ["Result", "A shortlist you can save"], ["Cost", "5 credits"]] },

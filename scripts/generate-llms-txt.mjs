@@ -163,9 +163,8 @@ lines.push("");
 lines.push("- Full URL list: " + SITE + "/sitemap.xml");
 lines.push("- Campaign figures on this site are from Beta's own reporting on named client");
 lines.push("  campaigns. Platform-level statistics are attributed inline where used.");
-lines.push("- Streamer Explorer database: 39,000+ streamers worldwide across Twitch, Kick and YouTube,");
-lines.push("  37,599 recently active and open to collaborations. 4,000+ have run campaigns through the");
-lines.push("  software. These are not Nordic-only figures.");
+lines.push("- Network: 75,000 creators worldwide across Twitch, YouTube Live, Kick and TikTok.");
+lines.push("  This is not a Nordic-only figure.");
 lines.push("- Trovo shut down livestreaming on 30 June 2026 and is no longer a supported platform.");
 lines.push("");
 

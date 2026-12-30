@@ -61,13 +61,13 @@ const features = [
     icon: IconStreamers,
     title: "Find the perfect streamers",
     description:
-      "Browse 39,000+ streamers in our Streamer Explorer database, 37,500+ of them recently active and open to collaborations. Filter by game, audience size, engagement rate, language, and platform.",
+      "Browse a network of 75,000 creators. Filter by game, audience size, engagement rate, language, and platform.",
     bullets: [
       "Filter by game, language, platform",
       "Sort by viewer count, engagement, category",
       "Audience demographics & overlap data",
     ],
-    stat: { value: "37,599", label: "recently active and open to collabs" },
+    stat: { value: "75,000", label: "creators in the network" },
   },
   {
     id: "targeting",
@@ -200,7 +200,7 @@ const StreamerPreview: React.FC = () => {
       <div className="px-5 py-2.5 border-b border-border/40 dark:border-white/[0.07] bg-muted/20 dark:bg-white/[0.03] flex flex-wrap items-center gap-x-4 gap-y-1">
         <span className="text-[11px] text-muted-foreground">
           Showing <strong className="text-foreground font-semibold tabular-nums">
-            {activeGames.length === 0 ? "39,445" : `${visible.length * 3_412 + visible.length * 211}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
+            {activeGames.length === 0 ? "75,000" : `${visible.length * 3_412 + visible.length * 211}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}
           </strong> streamers
         </span>
         <span className="text-[11px] text-muted-foreground">Avg viewers: <strong className="text-foreground font-semibold">1,247</strong></span>

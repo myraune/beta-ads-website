@@ -31,7 +31,7 @@ import { PanelFrame, DashboardPanel } from "@/components/home-final/product-pane
 const LAST_UPDATED = "2026-08-31";
 
 const heroStats = [
-  { value: "39,000+", label: "streamers in Streamer Explorer" },
+  { value: "75,000", label: "creators in the network" },
   { value: "3", label: "platforms" },
   { value: "0%", label: "blocked by adblock" },
   { value: "NO/SE/DK/FI", label: "markets covered" },

@@ -10,7 +10,7 @@ import { PanelFrame, LiveMonitorPanel } from "@/components/home-final/product-pa
 
 
 const stats = [
-  { value: "37,599", label: "Streamers in Explorer, active and open to collabs" },
+  { value: "75,000", label: "Creators in the network" },
   { value: "3M+", label: "Completed Views Delivered" },
   { value: "90 min", label: "Avg. Session" },
   { value: "0%", label: "Ad Block Rate" },
@@ -54,7 +54,7 @@ const TwitchAdvertising: React.FC = () => {
     <MarketingPageLayout
       seo={{
         title: "Twitch Advertising Agency: Norway and the Nordics | Beta Ads",
-        description: "Beta Ads is a Norwegian Twitch advertising agency running native overlays with 39,000+ streamers in Streamer Explorer. Ads that bypass ad blockers.",
+        description: "Beta Ads is a Norwegian Twitch advertising agency running native overlays with a network of 75,000 creators. Ads that bypass ad blockers.",
         canonical: "/twitch-advertising",
         jsonLd: [
           { "@context": "https://schema.org", "@type": "Service", "@id": "https://beta-ads.no/twitch-advertising#service", name: "Twitch Advertising Agency - Beta Ads", serviceType: "Twitch advertising agency", description: "Native overlay ads on Twitch streams. 0% adblock rate, CTRs up to 9.12%. Managed campaigns from brief to broadcast.", provider: { "@id": "https://beta-ads.no/#organization" }, areaServed: ["Norway", "Sweden", "Denmark", "Finland"], url: "https://beta-ads.no/twitch-advertising" },
@@ -218,7 +218,7 @@ const TwitchAdvertising: React.FC = () => {
                 Not all Twitch viewers are the same. A FPS gaming community responds to different brands than a Just Chatting lifestyle audience. Our targeting lets you select exactly the right streamer categories for your campaign goals.
               </p>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-md">
-                Our Streamer Explorer covers 39,000+ streamers worldwide across Twitch, YouTube and Kick, filterable by country and language. You can target one Nordic market or run pan-Nordic campaigns from a single brief.
+                You pick from a network of 75,000 creators worldwide, filterable by country and language. You can target one Nordic market or run pan-Nordic campaigns from a single brief.
               </p>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -347,7 +347,7 @@ const TwitchAdvertising: React.FC = () => {
           <div className="grid md:grid-cols-4 gap-8">
             {[
               { step: "01", title: "Brief & Strategy", desc: "Tell us your goals, audience, and budget. We design a campaign strategy for the Nordic streaming market." },
-              { step: "02", title: "Streamer Selection", desc: "We match your brand with the right streamers from the 37,599 streamers in our Explorer who are recently active and open to collaborations, filtered by audience, category, and engagement." },
+              { step: "02", title: "Streamer Selection", desc: "We match your brand with the right streamers from a network of 75,000 creators, filtered by audience, category, and engagement." },
               { step: "03", title: "Creative & Launch", desc: "Our team creates overlay creatives that fit naturally in streams. Campaigns go live across selected streamers simultaneously." },
               { step: "04", title: "Report & Iterate", desc: "Track performance in real time - views, exposure time, engagement, chat mentions. Full campaign report delivered post-campaign." },
             ].map((s, i) => (
@@ -394,7 +394,7 @@ const TwitchAdvertising: React.FC = () => {
             {[
               { q: "How much does Twitch advertising cost?", a: "The blended effective CPM on a managed Nordic campaign runs about 100 to 300 kr per 1,000 verified impressions, and the final number depends on scope, number of streamers, and duration. We offer flexible pricing with no long-term contracts. See our full cost breakdown at /twitch-advertising-cost, or contact us for a custom quote." },
               { q: "How do overlay ads bypass ad blockers?", a: "Overlay ads are rendered inside the stream itself as part of the video feed - not browser-injected elements. Ad blocking software has nothing to detect or remove." },
-              { q: "Can I target specific countries or languages?", a: "Yes. Target by country (Norway, Sweden, Finland, Denmark), language, content category, audience size, and engagement metrics. Our Streamer Explorer covers 39,000+ streamers across Twitch, YouTube and Kick." },
+              { q: "Can I target specific countries or languages?", a: "Yes. Target by country (Norway, Sweden, Finland, Denmark), language, content category, audience size, and engagement metrics. You pick from a network of 75,000 creators." },
               { q: "What results can I expect?", a: "It depends on the brief. Our published case studies show what named campaigns delivered, from about 100,000 to 800,185 completed views, each with a full report. Twitch sessions average 90+ minutes of sustained brand exposure." },
               { q: "Do I need to create the ad creatives?", a: "No. Our managed service includes creative production. We design overlay graphics that match your brand and fit naturally in livestream content." },
               { q: "What is the minimum number of streamers for a campaign?", a: "We run campaigns with as few as 5 streamers for focused niche campaigns, up to 100+ streamers for large brand awareness pushes. We'll recommend the right reach for your goal." },

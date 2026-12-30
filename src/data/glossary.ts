@@ -84,7 +84,7 @@ export const termsEn: GlossaryTerm[] = [
   { term: "Geotargeting", cat: "Buying", short: "Geotargeting means the ad is shown only to viewers in chosen countries.", more: "Kick lets you target its own ads by country. At Beta Ads the country is chosen through which streamers take part.", rel: ["Audience by country", "Target audience"] },
   { term: "Programmatic buying", cat: "Buying", short: "Programmatic buying is ads bought automatically through a buying platform, priced in an auction.", rel: ["Auction", "Amazon DSP"], link: ["/programmatic", "Programmatic with Beta Ads"] },
   { term: "Amazon DSP", cat: "Buying", short: "Amazon DSP is Amazon's buying platform, where you can among other things buy Twitch's own ads.", rel: ["Programmatic buying", "Pre-roll and mid-roll"] },
-  { term: "Streamer Explorer", cat: "Buying", short: "Streamer Explorer is Beta Ads' database where you search more than 39,000 streamers and build lists.", rel: ["Streamer", "Audience by country"], link: ["/streamer-explorer", "Open Streamer Explorer"] },
+  { term: "Streamer Explorer", cat: "Buying", short: "Streamer Explorer is Beta Ads' database where you search a network of 75,000 creators and build lists.", rel: ["Streamer", "Audience by country"], link: ["/streamer-explorer", "Open Streamer Explorer"] },
 ];
 
 export const faqsEn: { q: string; a: string }[] = [

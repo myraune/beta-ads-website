@@ -157,7 +157,7 @@ export const StreamerStickyCTA: React.FC<StickyCTAProps> = ({ language }) => {
       <div className="bg-card p-5 flex flex-col gap-3">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <TrendingUp className="w-3.5 h-3.5 text-primary" />
-          <span>39,000+ streamers already earning</span>
+          <span>A network of 75,000 creators</span>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <Zap className="w-3.5 h-3.5 text-primary" />
@@ -234,7 +234,7 @@ export const StreamerInlineCTA: React.FC<StickyCTAProps> = ({ language }) => {
         <div className="flex-1 flex flex-col gap-1.5">
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <TrendingUp className="w-3.5 h-3.5 text-primary" />
-            <span>39,000+ streamers already earning</span>
+            <span>A network of 75,000 creators</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Zap className="w-3.5 h-3.5 text-primary" />

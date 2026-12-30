@@ -11,7 +11,7 @@ import { PanelFrame } from "@/components/home-final/product-panels";
 
 
 const stats = [
-  { value: "39,000+", label: "Streamers in Explorer, 3 platforms" },
+  { value: "75,000", label: "Creators in the network" },
   { value: "Live", label: "Overlay inside the stream" },
   { value: "1 report", label: "Twitch, YouTube and Kick together" },
   { value: "2B+", label: "Monthly Users" },
@@ -69,7 +69,7 @@ const YouTubeAdvertising: React.FC = () => {
           { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
             { "@type": "Question", name: "Can you advertise on YouTube Live streams?", acceptedAnswer: { "@type": "Answer", text: "Yes. Beta Ads places native overlay ads directly inside YouTube Live streams as part of the video content, bypassing ad blockers entirely. The ad appears within the stream feed, not as a browser-injected element." } },
             { "@type": "Question", name: "How is YouTube Live advertising different from regular YouTube ads?", acceptedAnswer: { "@type": "Answer", text: "Regular YouTube pre-rolls and mid-rolls can be skipped after 5 seconds and are blocked by ad blockers. Native overlay ads on YouTube Live are embedded in the stream - viewers can't skip them, and ad blockers can't detect or remove them." } },
-            { "@type": "Question", name: "How many YouTube Live streamers are there in the Nordics?", acceptedAnswer: { "@type": "Answer", text: "Beta Ads' Streamer Explorer indexes YouTube Live streamers across Norway, Sweden, Finland and Denmark alongside Twitch and Kick; 37,599 streamers in the database are recently active and open to collaborations, spanning gaming, esports, IRL, and creator content categories." } },
+            { "@type": "Question", name: "How many YouTube Live streamers are there in the Nordics?", acceptedAnswer: { "@type": "Answer", text: "Beta Ads' Streamer Explorer indexes YouTube Live streamers across Norway, Sweden, Finland and Denmark alongside Twitch and Kick, in a network of 75,000 creators worldwide, spanning gaming, esports, IRL, and creator content categories." } },
             { "@type": "Question", name: "How long do viewers watch YouTube Live streams?", acceptedAnswer: { "@type": "Answer", text: "YouTube Live viewers average 45+ minutes per session, with gaming streams often exceeding 90 minutes. This sustained viewing time means your brand gets repeated exposure throughout the session, not just a single impression." } },
             { "@type": "Question", name: "What game categories perform best for YouTube advertising in the Nordics?", acceptedAnswer: { "@type": "Answer", text: "Minecraft, FIFA/FC25, Fortnite, and Just Chatting content consistently generate the highest viewership on Nordic YouTube Live. Esports events and tournament streams also deliver large concentrated audiences." } },
           ] },

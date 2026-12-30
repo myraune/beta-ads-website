@@ -107,7 +107,7 @@ type NavItem = { t: string; d: string; to: string };
 /* Grouped by the order a buyer meets them: pick streamers, launch, then read results. */
 const PLATFORM_GROUPS: { h: string; items: NavItem[] }[] = [
   { h: "Plan", items: [
-    { t: "Streamer Explorer", d: "39,000+ streamers to search and shortlist", to: "/streamer-explorer" },
+    { t: "Streamer Explorer", d: "Shortlist from a network of 75,000 creators", to: "/streamer-explorer" },
     { t: "Sponsor checker", d: "Free: every brand a Twitch streamer works with", to: "/twitch-sponsorship-checker" },
   ] },
   { h: "Run", items: [

@@ -24,8 +24,7 @@ import {
 
 /* Self-serve: the second card on /working-with-us, for media agencies and
    partners. Facts confirmed by Andreas: own login to the same platform Beta Ads
-   uses, Streamer Explorer (39,000+ streamers, 37,599 recently active and open to
-   collaborations; never call them Nordic), build, launch, follow live, end report,
+   uses, Streamer Explorer (a network of 75,000 creators, LIVAD's number; never call them Nordic), build, launch, follow live, end report,
    programmatic private deals as described above, request access by email.
    Pricing (Andreas 2026-10-30): self-serve from 50,000 NOK per campaign (managed
    from 100,000 NOK), live a few days after booking, smaller and shorter campaigns
@@ -63,7 +62,7 @@ const faqs: { q: string; a: string }[] = [
   { q: "How fast can a campaign go live?", a: "A few days from booking." },
   { q: "Who is self-serve for?", a: "Media agencies and partners that want livestream in their own media plans and run campaigns for several clients. Brands and first test campaigns usually start managed." },
   { q: "Is it the same platform Beta Ads uses?", a: "Yes. You get your own login to the platform we use for our own campaigns: the Streamer Explorer, the campaign builder, live monitoring and the end report." },
-  { q: "How many streamers can we choose from?", a: "The Streamer Explorer has more than 39,000 streamers in the database, and 37,599 of them are recently active and open to collaborations." },
+  { q: "How many streamers can we choose from?", a: "You pick from a network of 75,000 creators across Twitch, YouTube Live, Kick and TikTok." },
   { q: "Can we buy it through our DSP?", a: "Yes. We set up a private deal on our SSP seat, on Adform or Magnite (Equativ is coming), and share the deal ID with you. Your team targets the deal ID in your DSP, and the overlay runs inside the streams." },
   { q: "Can we sell it to our clients as our own?", a: "Yes. You package livestream in your media plan and sell it to your client on your terms." },
   { q: "What counts as a view?", a: "One view is one viewer watching while the animation fully played on Twitch, YouTube or Kick, counted by the platform per stream." },
@@ -150,12 +149,12 @@ const SelfServe: React.FC = () => {
             </div>
             <dl className="m-0 grid sm:grid-cols-2 gap-x-10">
               <div className="border-t border-foreground pt-5 pb-6">
-                <dt className="text-sm text-muted-foreground">Streamers in the database</dt>
-                <dd className="m-0 mt-2 text-5xl md:text-6xl font-bold tracking-[-0.03em] tabular-nums">39,000+</dd>
+                <dt className="text-sm text-muted-foreground">Creators in the network</dt>
+                <dd className="m-0 mt-2 text-5xl md:text-6xl font-bold tracking-[-0.03em] tabular-nums">75,000</dd>
               </div>
               <div className="border-t border-border pt-5 pb-6">
-                <dt className="text-sm text-muted-foreground">Recently active and open to collaborations</dt>
-                <dd className="m-0 mt-2 text-5xl md:text-6xl font-light tracking-[-0.03em] tabular-nums">37,599</dd>
+                <dt className="text-sm text-muted-foreground">Platforms: Twitch, YouTube Live, Kick and TikTok</dt>
+                <dd className="m-0 mt-2 text-5xl md:text-6xl font-light tracking-[-0.03em] tabular-nums">4</dd>
               </div>
             </dl>
           </div>

@@ -179,7 +179,7 @@ const RequestAccess: React.FC = () => {
                 <div className="rounded-[24px] border border-white/12 bg-white/[0.04] p-6 md:p-7">
                   <p className="m-0 text-[15px] font-semibold">What you get</p>
                   <ul className="mt-3 mb-0 pl-0 list-none grid gap-2.5 text-sm leading-relaxed text-white/70">
-                    <li>Streamer Explorer with 39,000+ streamers</li>
+                    <li>Streamer Explorer, with a network of 75,000 creators</li>
                     <li>Build and launch overlay campaigns</li>
                     <li>A live report while the campaign runs</li>
                   </ul>

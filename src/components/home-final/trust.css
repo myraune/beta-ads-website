@@ -65,6 +65,9 @@
 .bf .tside__row .st em{font-style:normal}
 .bf .tside__row .on{color:#4FD39A}
 .bf .tside__row .off{position:absolute;right:0;top:0;color:#FF7A80;opacity:0}
+/* At rest (prerender, reduced motion) channel D shows its outcome; the loop overrides both. */
+.bf .tside__row.drift .on{opacity:0}
+.bf .tside__row.drift .off{opacity:1}
 .bf .tside__ex{margin-top:16px;font-size:13.5px;line-height:1.55;color:#8E9097}
 
 @media (max-width:1100px){
