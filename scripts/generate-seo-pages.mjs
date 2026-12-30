@@ -65,9 +65,9 @@ const STATIC_PAGES = [
   },
   {
     route: "/norge",
-    title: "Twitch-byrå og Twitch-annonsering i Norge | Beta Ads",
+    title: "Twitch i Norge: slik fungerer reklame i livestreams | Beta Ads",
     description:
-      "Twitch-annonsering for norske merkevarer. Samsung, Shure, Komplett og NKI har kjørt kampanjer via Beta Ads, med streamere fra 39 000+ i Streamer Explorer.",
+      "Hva Twitch er, hvem som ser på i Norge, og hvordan en annonse havner i en direktesending. Med ekte kampanjer, priser fra 100 000 kr og svar på vanlige spørsmål.",
     locale: "no",
     alternates: [
       { hreflang: "no", href: "/norge" },
